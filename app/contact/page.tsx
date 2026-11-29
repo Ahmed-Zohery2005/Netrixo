@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { LuMail, LuMessageCircle, LuPhone } from "react-icons/lu";
+import TextPage from "@/components/TextPage";
+import { getDictionary } from "@/lib/i18n/server";
+import { getSettings } from "@/lib/settings";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getDictionary();
+  return { title: t.pages.contactTitle };
+}
+
+export default async function ContactPage() {
+  const storeConfig = await getSettings();
+  const { t } = await getDictionary();
+  const items = [
+    { icon: LuMessageCircle, label: t.pages.whatsapp, value: `+${storeConfig.supportWhatsapp}`, href: `https://wa.me/${storeConfig.supportWhatsapp}` },
+    { icon: LuPhone, label: t.pages.phone, value: storeConfig.supportPhone, href: `tel:${storeConfig.supportPhone.replace(/\s/g, "")}` },
+    { icon: LuMail, label: t.pages.email, value: storeConfig.supportEmail, href: `mailto:${storeConfig.supportEmail}` },
+  ];
+  return (
+    <TextPage title={t.pages.contactTitle} paragraphs={[t.pages.contactText]}>
+      <ul className="mt-8 grid sm:grid-cols-3 gap-3">
+        {items.map((i) => (
+          <li key={i.label}>
+            <a href={i.href} target={i.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="panel p-5 flex flex-col gap-2 hover:border-ink/25">
+              <i.icon className="h-6 w-6 text-solder" />
+              <span className="text-sm text-ink-mute">{i.label}</span>
+              <span className="font-medium" dir="ltr">{i.value}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </TextPage>
+  );
+}

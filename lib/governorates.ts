@@ -1,0 +1,12 @@
+export const GOVERNORATES = [
+  "Cairo", "Giza", "Alexandria", "Qalyubia", "Sharqia", "Dakahlia", "Gharbia", "Monufia", "Beheira",
+  "Kafr El Sheikh", "Damietta", "Port Said", "Ismailia", "Suez", "Faiyum", "Beni Suef", "Minya", "Asyut",
+  "Sohag", "Qena", "Luxor", "Aswan", "Red Sea", "New Valley", "Matrouh", "North Sinai", "South Sinai",
+] as const;
+
+export function governorateLabel(value: string, localized: readonly string[]) {
+  const i = (GOVERNORATES as readonly string[]).indexOf(value);
+  return i >= 0 ? localized[i] ?? value : value;
+}
+
+export type Governorate = (typeof GOVERNORATES)[number];

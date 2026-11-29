@@ -1,0 +1,1859 @@
+[
+ {
+  "slug": "arduino-uno-r3-compatible",
+  "category": "boards",
+  "price": 450,
+  "compareAtPrice": 520,
+  "stock": 140,
+  "sku": "UNO-R3-CH340",
+  "brand": null,
+  "featured": true,
+  "title": "بوردة أونو R3 متوافقة مع أردوينو (CH340)",
+  "description": "أشهر بوردة لبداية أي مشروع إلكترونيات. شغالة مع Arduino IDE وكل المكتبات، ومعاها كابل USB للبرمجة والتغذية.",
+  "translations": {
+   "en": {
+    "title": "Arduino-compatible UNO R3 board (CH340)",
+    "description": "The go-to board for a first electronics project. Works with the Arduino IDE and every library, with a USB cable for programming and power."
+   }
+  },
+  "specs": [
+   {
+    "key": "المتحكم",
+    "keyEn": "Microcontroller",
+    "value": "ATmega328P"
+   },
+   {
+    "key": "جهد التشغيل",
+    "keyEn": "Operating voltage",
+    "value": "5V"
+   },
+   {
+    "key": "مداخل ومخارج رقمية",
+    "keyEn": "Digital I/O",
+    "value": "14 / 6 PWM"
+   },
+   {
+    "key": "مداخل تناظرية",
+    "keyEn": "Analog inputs",
+    "value": "6"
+   },
+   {
+    "key": "شريحة USB",
+    "keyEn": "USB chip",
+    "value": "CH340"
+   }
+  ],
+  "tags": "arduino,uno,اردوينو,أردوينو,board",
+  "image": "/img/photos/uno-compatible.webp"
+ },
+ {
+  "slug": "arduino-uno-r3-original",
+  "category": "boards",
+  "price": 1650,
+  "compareAtPrice": null,
+  "stock": 18,
+  "sku": "A000066",
+  "brand": "Arduino",
+  "featured": true,
+  "title": "أردوينو أونو R3 الأصلي (صناعة إيطاليا)",
+  "description": "البوردة الأصلية من Arduino بشريحة ATmega16U2 للـ USB. اختيار المعامل ومشاريع التخرج اللي محتاجة ثبات وضمان.",
+  "translations": {
+   "en": {
+    "title": "Arduino UNO R3 original (made in Italy)",
+    "description": "The original board from Arduino with an ATmega16U2 USB chip. The pick for labs and graduation projects that need reliability."
+   }
+  },
+  "specs": [
+   {
+    "key": "المتحكم",
+    "keyEn": "Microcontroller",
+    "value": "ATmega328P"
+   },
+   {
+    "key": "جهد التشغيل",
+    "keyEn": "Operating voltage",
+    "value": "5V"
+   },
+   {
+    "key": "ذاكرة الفلاش",
+    "keyEn": "Flash",
+    "value": "32 KB"
+   },
+   {
+    "key": "سرعة الساعة",
+    "keyEn": "Clock",
+    "value": "16 MHz"
+   },
+   {
+    "key": "شريحة USB",
+    "keyEn": "USB chip",
+    "value": "ATmega16U2"
+   }
+  ],
+  "tags": "arduino,uno,original,اصلي",
+  "image": "/img/photos/uno-original.webp"
+ },
+ {
+  "slug": "arduino-mega-2560",
+  "category": "boards",
+  "price": 950,
+  "compareAtPrice": 1100,
+  "stock": 46,
+  "sku": "MEGA-2560-R3",
+  "brand": null,
+  "featured": false,
+  "title": "بوردة ميجا 2560 R3 متوافقة مع أردوينو",
+  "description": "54 مدخل ومخرج رقمي و16 مدخل تناظري للمشاريع الكبيرة: طابعات ثلاثية وروبوتات وأنظمة فيها حساسات كتير.",
+  "translations": {
+   "en": {
+    "title": "Arduino-compatible Mega 2560 R3",
+    "description": "54 digital and 16 analog pins for big builds: 3D printers, robots and systems with many sensors."
+   }
+  },
+  "specs": [
+   {
+    "key": "المتحكم",
+    "keyEn": "Microcontroller",
+    "value": "ATmega2560"
+   },
+   {
+    "key": "مداخل ومخارج رقمية",
+    "keyEn": "Digital I/O",
+    "value": "54 / 15 PWM"
+   },
+   {
+    "key": "مداخل تناظرية",
+    "keyEn": "Analog inputs",
+    "value": "16"
+   },
+   {
+    "key": "ذاكرة الفلاش",
+    "keyEn": "Flash",
+    "value": "256 KB"
+   }
+  ],
+  "tags": "arduino,mega,2560,ميجا",
+  "image": "/img/photos/mega-2560.webp"
+ },
+ {
+  "slug": "esp32-devkit-v1",
+  "category": "boards",
+  "price": 380,
+  "compareAtPrice": 450,
+  "stock": 112,
+  "sku": "ESP32-DEVKIT-V1",
+  "brand": null,
+  "featured": true,
+  "title": "بوردة ESP32 DevKit واي فاي وبلوتوث",
+  "description": "معالج ثنائي النواة بسرعة 240 ميجاهرتز مع واي فاي وبلوتوث في بوردة واحدة. الأنسب لمشاريع إنترنت الأشياء والتحكم من الموبايل.",
+  "translations": {
+   "en": {
+    "title": "ESP32 DevKit with Wi-Fi and Bluetooth",
+    "description": "A 240 MHz dual-core processor with Wi-Fi and Bluetooth on one board. Best for IoT projects and phone-controlled builds."
+   }
+  },
+  "specs": [
+   {
+    "key": "المعالج",
+    "keyEn": "Processor",
+    "value": "Xtensa LX6 ×2, 240 MHz"
+   },
+   {
+    "key": "الذاكرة",
+    "keyEn": "Flash",
+    "value": "4 MB"
+   },
+   {
+    "key": "الاتصال",
+    "keyEn": "Connectivity",
+    "value": "Wi-Fi + Bluetooth 4.2"
+   },
+   {
+    "key": "جهد المنطق",
+    "keyEn": "Logic level",
+    "value": "3.3V"
+   }
+  ],
+  "tags": "esp32,wifi,iot,واي فاي",
+  "image": "/img/photos/esp32-devkit.webp"
+ },
+ {
+  "slug": "raspberry-pi-4-4gb",
+  "category": "boards",
+  "price": 4200,
+  "compareAtPrice": 4600,
+  "stock": 9,
+  "sku": "RPI4-4GB",
+  "brand": "Raspberry Pi",
+  "featured": false,
+  "title": "رازبيري باي 4 موديل B رام 4 جيجا",
+  "description": "كمبيوتر كامل في حجم الكارت: لينكس، شاشتين 4K، وإيثرنت جيجابت. لمشاريع الرؤية بالكمبيوتر والسيرفرات الصغيرة.",
+  "translations": {
+   "en": {
+    "title": "Raspberry Pi 4 Model B, 4 GB RAM",
+    "description": "A full computer the size of a card: Linux, dual 4K displays and gigabit Ethernet. For computer-vision projects and small servers."
+   }
+  },
+  "specs": [
+   {
+    "key": "المعالج",
+    "keyEn": "Processor",
+    "value": "Cortex-A72 ×4, 1.5 GHz"
+   },
+   {
+    "key": "الرام",
+    "keyEn": "RAM",
+    "value": "4 GB"
+   },
+   {
+    "key": "الشاشة",
+    "keyEn": "Display",
+    "value": "2× micro-HDMI 4K"
+   },
+   {
+    "key": "الاتصال",
+    "keyEn": "Connectivity",
+    "value": "Wi-Fi 5, Bluetooth 5, Gigabit LAN"
+   }
+  ],
+  "tags": "raspberry,pi,رازبيري,راسبيري",
+  "image": "/img/photos/rpi4.webp"
+ },
+ {
+  "slug": "hc-sr04-ultrasonic",
+  "category": "sensors",
+  "price": 65,
+  "compareAtPrice": 80,
+  "stock": 210,
+  "sku": "HC-SR04",
+  "brand": null,
+  "featured": true,
+  "title": "حساس مسافة بالموجات فوق الصوتية HC-SR04",
+  "description": "بيقيس المسافة من 2 سم لـ 4 متر. أساسي في عربيات تفادي العوائق وحساسات الركن ومستوى الخزانات.",
+  "translations": {
+   "en": {
+    "title": "HC-SR04 ultrasonic distance sensor",
+    "description": "Measures 2 cm to 4 m. A staple for obstacle-avoiding cars, parking sensors and tank-level meters."
+   }
+  },
+  "specs": [
+   {
+    "key": "المدى",
+    "keyEn": "Range",
+    "value": "2–400 cm"
+   },
+   {
+    "key": "الدقة",
+    "keyEn": "Accuracy",
+    "value": "±3 mm"
+   },
+   {
+    "key": "الجهد",
+    "keyEn": "Voltage",
+    "value": "5V"
+   }
+  ],
+  "tags": "ultrasonic,distance,hc-sr04,حساس مسافة",
+  "image": "/img/photos/hc-sr04.webp"
+ },
+ {
+  "slug": "dht11-temperature-humidity",
+  "category": "sensors",
+  "price": 75,
+  "compareAtPrice": null,
+  "stock": 160,
+  "sku": "DHT11",
+  "brand": null,
+  "featured": false,
+  "title": "حساس حرارة ورطوبة DHT11",
+  "description": "قراءة رقمية للحرارة والرطوبة على سلك واحد. لمشاريع الطقس والبيوت الذكية والصوب.",
+  "translations": {
+   "en": {
+    "title": "DHT11 temperature and humidity sensor",
+    "description": "Digital temperature and humidity on a single wire. For weather stations, smart homes and greenhouses."
+   }
+  },
+  "specs": [
+   {
+    "key": "الحرارة",
+    "keyEn": "Temperature",
+    "value": "0–50 °C ±2"
+   },
+   {
+    "key": "الرطوبة",
+    "keyEn": "Humidity",
+    "value": "20–90% ±5"
+   },
+   {
+    "key": "الجهد",
+    "keyEn": "Voltage",
+    "value": "3.3–5V"
+   }
+  ],
+  "tags": "dht11,temperature,humidity,حرارة,رطوبة",
+  "image": "/img/photos/dht11.webp"
+ },
+ {
+  "slug": "mpu6050-gyro-accelerometer",
+  "category": "sensors",
+  "price": 150,
+  "compareAtPrice": 180,
+  "stock": 74,
+  "sku": "GY-521",
+  "brand": null,
+  "featured": false,
+  "title": "حساس جيروسكوب وتسارع MPU6050",
+  "description": "6 محاور (جيروسكوب + تسارع) على I2C. للدرونز والروبوتات اللي بتوزن نفسها وقياس الحركة.",
+  "translations": {
+   "en": {
+    "title": "MPU6050 gyroscope and accelerometer",
+    "description": "Six axes (gyro + accelerometer) over I2C. For drones, self-balancing robots and motion tracking."
+   }
+  },
+  "specs": [
+   {
+    "key": "المحاور",
+    "keyEn": "Axes",
+    "value": "6"
+   },
+   {
+    "key": "الواجهة",
+    "keyEn": "Interface",
+    "value": "I2C"
+   },
+   {
+    "key": "الجهد",
+    "keyEn": "Voltage",
+    "value": "3.3–5V"
+   }
+  ],
+  "tags": "mpu6050,gyro,accelerometer,جيروسكوب",
+  "image": "/img/photos/mpu6050.webp"
+ },
+ {
+  "slug": "bme680-environment-sensor",
+  "category": "sensors",
+  "price": 650,
+  "compareAtPrice": null,
+  "stock": 22,
+  "sku": "BME680",
+  "brand": null,
+  "featured": false,
+  "title": "حساس بيئة BME680 (حرارة، رطوبة، ضغط، جودة هوا)",
+  "description": "أربع قراءات في حساس واحد صغير، منها جودة الهوا (VOC). لمحطات الطقس المتقدمة وأجهزة مراقبة الهوا.",
+  "translations": {
+   "en": {
+    "title": "BME680 environment sensor (temperature, humidity, pressure, air quality)",
+    "description": "Four readings in one tiny sensor, including air quality (VOC). For advanced weather stations and air monitors."
+   }
+  },
+  "specs": [
+   {
+    "key": "القراءات",
+    "keyEn": "Readings",
+    "value": "T, RH, P, VOC"
+   },
+   {
+    "key": "الواجهة",
+    "keyEn": "Interface",
+    "value": "I2C / SPI"
+   },
+   {
+    "key": "الجهد",
+    "keyEn": "Voltage",
+    "value": "3.3–5V"
+   }
+  ],
+  "tags": "bme680,air quality,pressure,ضغط",
+  "image": "/img/photos/bme680.webp"
+ },
+ {
+  "slug": "relay-module-1ch",
+  "category": "modules",
+  "price": 60,
+  "compareAtPrice": null,
+  "stock": 190,
+  "sku": "RLY-1CH-5V",
+  "brand": null,
+  "featured": false,
+  "title": "موديول ريلاي قناة واحدة 5 فولت",
+  "description": "شغّل وطفّي أجهزة 220 فولت من الأردوينو أو ESP32 بأمان. معزول وفيه ليد بيوضح الحالة.",
+  "translations": {
+   "en": {
+    "title": "1-channel 5V relay module",
+    "description": "Switch 220 V appliances from an Arduino or ESP32 safely. Opto-isolated with a status LED."
+   }
+  },
+  "specs": [
+   {
+    "key": "الحمل",
+    "keyEn": "Load",
+    "value": "10A 250VAC"
+   },
+   {
+    "key": "التحكم",
+    "keyEn": "Control",
+    "value": "5V"
+   },
+   {
+    "key": "العزل",
+    "keyEn": "Isolation",
+    "value": "Optocoupler"
+   }
+  ],
+  "tags": "relay,ريلاي,module",
+  "image": "/img/photos/relay-1ch.webp"
+ },
+ {
+  "slug": "lcd-16x2-i2c",
+  "category": "modules",
+  "price": 180,
+  "compareAtPrice": 210,
+  "stock": 95,
+  "sku": "LCD1602-I2C",
+  "brand": null,
+  "featured": false,
+  "title": "شاشة LCD 16×2 مع موديول I2C",
+  "description": "شاشة زرقا بإضاءة خلفية، بتتوصل بسلكين بس عن طريق I2C. لعرض القراءات والقوائم.",
+  "translations": {
+   "en": {
+    "title": "16×2 LCD with I2C backpack",
+    "description": "Blue backlit display wired with just two data pins over I2C. For readings and menus."
+   }
+  },
+  "specs": [
+   {
+    "key": "الحروف",
+    "keyEn": "Characters",
+    "value": "16 × 2"
+   },
+   {
+    "key": "الواجهة",
+    "keyEn": "Interface",
+    "value": "I2C (0x27)"
+   },
+   {
+    "key": "الجهد",
+    "keyEn": "Voltage",
+    "value": "5V"
+   }
+  ],
+  "tags": "lcd,display,i2c,شاشة",
+  "image": "/img/photos/lcd-16x2.webp"
+ },
+ {
+  "slug": "oled-display-i2c",
+  "category": "modules",
+  "price": 190,
+  "compareAtPrice": null,
+  "stock": 88,
+  "sku": "OLED-SSD1306",
+  "brand": null,
+  "featured": false,
+  "title": "شاشة OLED صغيرة I2C",
+  "description": "شاشة OLED حادة بتباين عالي ومن غير إضاءة خلفية، مناسبة للساعات والقياسات والرسومات البسيطة.",
+  "translations": {
+   "en": {
+    "title": "Small I2C OLED display",
+    "description": "A crisp, high-contrast OLED with no backlight, great for clocks, gauges and simple graphics."
+   }
+  },
+  "specs": [
+   {
+    "key": "الدقة",
+    "keyEn": "Resolution",
+    "value": "128 × 64"
+   },
+   {
+    "key": "المتحكم",
+    "keyEn": "Driver",
+    "value": "SSD1306"
+   },
+   {
+    "key": "الواجهة",
+    "keyEn": "Interface",
+    "value": "I2C"
+   }
+  ],
+  "tags": "oled,display,ssd1306,شاشة",
+  "image": "/img/photos/oled-096.webp"
+ },
+ {
+  "slug": "resistor-kit-600",
+  "category": "components",
+  "price": 120,
+  "compareAtPrice": 150,
+  "stock": 130,
+  "sku": "RES-KIT-600",
+  "brand": null,
+  "featured": false,
+  "title": "طقم مقاومات 600 قطعة (30 قيمة)",
+  "description": "من 10 أوم لـ 1 ميجا، مقسّمة ومتعلّمة. أول حاجة لازم تكون على بنش أي طالب إلكترونيات.",
+  "translations": {
+   "en": {
+    "title": "Resistor kit, 600 pieces (30 values)",
+    "description": "From 10 Ω to 1 MΩ, sorted and labelled. The first thing every electronics student needs on the bench."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "600"
+   },
+   {
+    "key": "القيم",
+    "keyEn": "Values",
+    "value": "30"
+   },
+   {
+    "key": "القدرة",
+    "keyEn": "Power",
+    "value": "1/4 W"
+   }
+  ],
+  "tags": "resistor,kit,مقاومات",
+  "image": "/img/photos/resistor-kit.webp"
+ },
+ {
+  "slug": "led-assortment-200",
+  "category": "components",
+  "price": 95,
+  "compareAtPrice": null,
+  "stock": 160,
+  "sku": "LED-5MM-200",
+  "brand": null,
+  "featured": false,
+  "title": "طقم ليدات 5 مم 200 قطعة",
+  "description": "خمس ألوان في علبة منظمة: أحمر وأخضر وأزرق وأصفر وأبيض.",
+  "translations": {
+   "en": {
+    "title": "5 mm LED assortment, 200 pieces",
+    "description": "Five colours in a sorted box: red, green, blue, yellow and white."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "200"
+   },
+   {
+    "key": "المقاس",
+    "keyEn": "Size",
+    "value": "5 mm"
+   },
+   {
+    "key": "الألوان",
+    "keyEn": "Colours",
+    "value": "5"
+   }
+  ],
+  "tags": "led,ليد,ليدات",
+  "image": "/img/photos/led-kit.webp"
+ },
+ {
+  "slug": "jumper-wires-120",
+  "category": "components",
+  "price": 75,
+  "compareAtPrice": 90,
+  "stock": 240,
+  "sku": "JMP-120",
+  "brand": null,
+  "featured": false,
+  "title": "أسلاك جمبر 120 سلك (ذكر-ذكر / ذكر-أنثى / أنثى-أنثى)",
+  "description": "40 سلك من كل نوع بطول 20 سم. بتتفصل من بعض حسب احتياجك.",
+  "translations": {
+   "en": {
+    "title": "Jumper wires, 120 pieces (M-M / M-F / F-F)",
+    "description": "40 of each type, 20 cm long. Peel off as many as you need."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "120"
+   },
+   {
+    "key": "الطول",
+    "keyEn": "Length",
+    "value": "20 cm"
+   }
+  ],
+  "tags": "jumper,wires,اسلاك,جمبر",
+  "image": "/img/photos/jumper-wires.webp"
+ },
+ {
+  "slug": "capacitor-kit",
+  "category": "components",
+  "price": 140,
+  "compareAtPrice": null,
+  "stock": 70,
+  "sku": "CAP-KIT",
+  "brand": null,
+  "featured": false,
+  "title": "طقم مكثفات إلكتروليتية وسيراميك",
+  "description": "أشهر القيم من 10 بيكو لـ 1000 ميكرو في علبة واحدة.",
+  "translations": {
+   "en": {
+    "title": "Electrolytic and ceramic capacitor kit",
+    "description": "The common values from 10 pF to 1000 µF in one box."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "300"
+   },
+   {
+    "key": "المدى",
+    "keyEn": "Range",
+    "value": "10 pF – 1000 µF"
+   }
+  ],
+  "tags": "capacitor,مكثفات",
+  "image": "/img/photos/capacitor-kit.webp"
+ },
+ {
+  "slug": "arcade-buttons-8",
+  "category": "components",
+  "price": 160,
+  "compareAtPrice": null,
+  "stock": 40,
+  "sku": "BTN-ARC-8",
+  "brand": null,
+  "featured": false,
+  "title": "أزرار أركيد ملونة 30 مم (8 قطع)",
+  "description": "أزرار كبيرة متينة بألوان مختلفة، لألعاب الأركيد ولوحات التحكم والمشاريع التفاعلية.",
+  "translations": {
+   "en": {
+    "title": "Coloured 30 mm arcade buttons (8 pieces)",
+    "description": "Big, sturdy buttons in mixed colours for arcade builds, control panels and interactive projects."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "8"
+   },
+   {
+    "key": "القطر",
+    "keyEn": "Diameter",
+    "value": "30 mm"
+   }
+  ],
+  "tags": "buttons,arcade,زراير,ازرار",
+  "image": "/img/photos/arcade-buttons.webp"
+ },
+ {
+  "slug": "stepper-motor-geared",
+  "category": "motors-robotics",
+  "price": 220,
+  "compareAtPrice": null,
+  "stock": 38,
+  "sku": "STP-GEAR-12V",
+  "brand": null,
+  "featured": false,
+  "title": "موتور ستيبر بترس 12 فولت",
+  "description": "حركة دقيقة بخطوات محسوبة، مناسب للطابعات والكاميرات المتحركة والأذرع الروبوتية الصغيرة.",
+  "translations": {
+   "en": {
+    "title": "Geared 12V stepper motor",
+    "description": "Precise, counted steps for printers, camera sliders and small robot arms."
+   }
+  },
+  "specs": [
+   {
+    "key": "الجهد",
+    "keyEn": "Voltage",
+    "value": "12V"
+   },
+   {
+    "key": "زاوية الخطوة",
+    "keyEn": "Step angle",
+    "value": "1.8°"
+   }
+  ],
+  "tags": "stepper,motor,ستيبر,موتور",
+  "image": "/img/photos/stepper-motor.webp"
+ },
+ {
+  "slug": "robot-arm-car-kit",
+  "category": "motors-robotics",
+  "price": 2450,
+  "compareAtPrice": 2800,
+  "stock": 14,
+  "sku": "KIT-ARM-CAR",
+  "brand": null,
+  "featured": true,
+  "title": "كيت عربية روبوت بذراع وعجل ميكانم",
+  "description": "عربية بعجل ميكانم بتتحرك في كل الاتجاهات وفوقها ذراع بقابض، مع حساس مسافة وكود جاهز.",
+  "translations": {
+   "en": {
+    "title": "Robot car kit with arm and mecanum wheels",
+    "description": "A mecanum-wheel car that moves in every direction with a gripper arm on top, plus a distance sensor and ready code."
+   }
+  },
+  "specs": [
+   {
+    "key": "عدد القطع",
+    "keyEn": "Parts",
+    "value": "46"
+   },
+   {
+    "key": "العجل",
+    "keyEn": "Wheels",
+    "value": "Mecanum ×4"
+   },
+   {
+    "key": "الذراع",
+    "keyEn": "Arm",
+    "value": "4 servos + gripper"
+   }
+  ],
+  "tags": "robot,car,kit,روبوت,عربية",
+  "image": "/img/photos/robot-arm-car.webp"
+ },
+ {
+  "slug": "digital-multimeter-dt830b",
+  "category": "tools-power",
+  "price": 220,
+  "compareAtPrice": 260,
+  "stock": 61,
+  "sku": "DT-830B",
+  "brand": null,
+  "featured": false,
+  "title": "ملتيميتر ديجيتال DT-830B",
+  "description": "فولت وأمبير ومقاومة واختبار دايود. خفيف وسهل للمعمل والبيت.",
+  "translations": {
+   "en": {
+    "title": "DT-830B digital multimeter",
+    "description": "Voltage, current, resistance and diode test. Light and easy for the lab and home."
+   }
+  },
+  "specs": [
+   {
+    "key": "الجهد DC",
+    "keyEn": "DC voltage",
+    "value": "200 mV – 600 V"
+   },
+   {
+    "key": "التيار DC",
+    "keyEn": "DC current",
+    "value": "200 µA – 10 A"
+   },
+   {
+    "key": "المقاومة",
+    "keyEn": "Resistance",
+    "value": "200 Ω – 2 MΩ"
+   }
+  ],
+  "tags": "multimeter,ملتيميتر,افوميتر",
+  "image": "/img/photos/multimeter.webp"
+ },
+ {
+  "slug": "soldering-iron-60w",
+  "category": "tools-power",
+  "price": 450,
+  "compareAtPrice": 520,
+  "stock": 33,
+  "sku": "SLD-60W",
+  "brand": null,
+  "featured": false,
+  "title": "كاوية لحام 60 وات بحرارة قابلة للضبط",
+  "description": "تسخن في أقل من دقيقة ودرجة حرارة من 200 لـ 450. معاها 5 سنون وحامل.",
+  "translations": {
+   "en": {
+    "title": "60W temperature-controlled soldering iron",
+    "description": "Heats in under a minute, 200–450 °C. Comes with five tips and a stand."
+   }
+  },
+  "specs": [
+   {
+    "key": "القدرة",
+    "keyEn": "Power",
+    "value": "60 W"
+   },
+   {
+    "key": "الحرارة",
+    "keyEn": "Temperature",
+    "value": "200–450 °C"
+   },
+   {
+    "key": "السنون",
+    "keyEn": "Tips",
+    "value": "5"
+   }
+  ],
+  "tags": "soldering,iron,كاوية,لحام",
+  "image": "/img/photos/soldering-iron.webp"
+ },
+ {
+  "slug": "soldering-station-kit",
+  "category": "tools-power",
+  "price": 1350,
+  "compareAtPrice": 1500,
+  "stock": 12,
+  "sku": "SLD-STATION",
+  "brand": null,
+  "featured": false,
+  "title": "محطة لحام بشاشة مع إيد مساعدة بعدسة",
+  "description": "محطة تحكم في الحرارة، وإيد مساعدة بعدسة مكبرة ومشابك. البنش الكامل للحام البوردات.",
+  "translations": {
+   "en": {
+    "title": "Soldering station with helping hands and magnifier",
+    "description": "A temperature-controlled station plus helping hands with a magnifier and clips. A complete bench for board soldering."
+   }
+  },
+  "specs": [
+   {
+    "key": "القدرة",
+    "keyEn": "Power",
+    "value": "60 W"
+   },
+   {
+    "key": "الحرارة",
+    "keyEn": "Temperature",
+    "value": "200–480 °C"
+   },
+   {
+    "key": "في العلبة",
+    "keyEn": "In the box",
+    "value": "Station, iron, helping hands, sponge"
+   }
+  ],
+  "tags": "soldering,station,محطة لحام",
+  "image": "/img/photos/soldering-station.webp"
+ },
+ {
+  "slug": "arduino-starter-kit",
+  "category": "kits",
+  "price": 1450,
+  "compareAtPrice": 1650,
+  "stock": 40,
+  "sku": "KIT-START-24",
+  "brand": null,
+  "featured": true,
+  "title": "عدّة البداية مع أردوينو (+25 مشروع)",
+  "description": "بوردة أونو وبريدبورد وليدات وحساسات وشاشة وموتورات سيرفو، مع كتيّب 25 مشروع بالعربي والكود.",
+  "translations": {
+   "en": {
+    "title": "Arduino starter kit (25+ projects)",
+    "description": "UNO board, breadboards, LEDs, sensors, a display and servo motors, with a 25-project guide and code."
+   }
+  },
+  "specs": [
+   {
+    "key": "عدد القطع",
+    "keyEn": "Parts",
+    "value": "24"
+   },
+   {
+    "key": "المستوى",
+    "keyEn": "Level",
+    "value": "مبتدئ / Beginner"
+   },
+   {
+    "key": "يشمل",
+    "keyEn": "Includes",
+    "value": "UNO R3, LCD 16×2, SG90 ×2, breadboard ×2"
+   }
+  ],
+  "tags": "kit,starter,arduino,كيت,مبتدئين",
+  "image": "/img/photos/starter-kit.webp"
+ },
+ {
+  "slug": "arduino-sensors-kit",
+  "category": "kits",
+  "price": 950,
+  "compareAtPrice": null,
+  "stock": 26,
+  "sku": "KIT-SENS-16",
+  "brand": null,
+  "featured": false,
+  "title": "كيت حساسات أردوينو + ريلاي",
+  "description": "بوردة أونو مع ريلاي وحساسات ضوء وحرارة ومقاومات متغيرة، لتجارب التحكم الأولى.",
+  "translations": {
+   "en": {
+    "title": "Arduino sensors and relay kit",
+    "description": "An UNO board with a relay, light and temperature sensors and potentiometers, for first control experiments."
+   }
+  },
+  "specs": [
+   {
+    "key": "عدد القطع",
+    "keyEn": "Parts",
+    "value": "16"
+   },
+   {
+    "key": "المستوى",
+    "keyEn": "Level",
+    "value": "مبتدئ / Beginner"
+   }
+  ],
+  "tags": "kit,sensors,relay,كيت حساسات",
+  "image": "/img/photos/sensors-kit.webp"
+ },
+ {
+  "slug": "iot-esp32-kit",
+  "category": "kits",
+  "price": 1320,
+  "compareAtPrice": 1500,
+  "stock": 20,
+  "sku": "KIT-IOT-12",
+  "brand": null,
+  "featured": false,
+  "title": "كيت إنترنت الأشياء IoT مع ESP",
+  "description": "بوردة واي فاي وأردوينو وحساس مية وأسلاك، لمحطة مراقبة متصلة بالإنترنت وتنبيهات على الموبايل.",
+  "translations": {
+   "en": {
+    "title": "IoT kit with Wi-Fi board",
+    "description": "A Wi-Fi board, an Arduino, a water sensor and wires for an internet-connected monitor with phone alerts."
+   }
+  },
+  "specs": [
+   {
+    "key": "عدد القطع",
+    "keyEn": "Parts",
+    "value": "12"
+   },
+   {
+    "key": "المستوى",
+    "keyEn": "Level",
+    "value": "متقدم / Advanced"
+   }
+  ],
+  "tags": "iot,kit,esp,كيت",
+  "image": "/img/photos/iot-kit.webp"
+ },
+ {
+  "slug": "laptop-15-i5-8-512",
+  "category": "laptops",
+  "price": 26500,
+  "compareAtPrice": 28900,
+  "stock": 6,
+  "sku": "LTP-I5-12",
+  "brand": null,
+  "featured": false,
+  "title": "لابتوب 15.6 بوصة كور i5 جيل 12، رام 8 جيجا، SSD 512",
+  "description": "لابتوب للدراسة والبرمجة والتصميم الخفيف، بشاشة Full HD وبطارية تكفي يوم محاضرات.",
+  "translations": {
+   "en": {
+    "title": "15.6\" laptop, Core i5 12th gen, 8 GB, 512 GB SSD",
+    "description": "For studying, coding and light design, with a Full HD screen and a battery that lasts a day of lectures."
+   }
+  },
+  "specs": [
+   {
+    "key": "المعالج",
+    "keyEn": "Processor",
+    "value": "Core i5-1235U"
+   },
+   {
+    "key": "الرام",
+    "keyEn": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "key": "التخزين",
+    "keyEn": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "key": "الشاشة",
+    "keyEn": "Display",
+    "value": "15.6\" FHD"
+   }
+  ],
+  "tags": "laptop,لابتوب",
+  "image": "/img/photos/laptop-i5.webp"
+ },
+ {
+  "slug": "laptop-15-i7-16-512",
+  "category": "laptops",
+  "price": 33500,
+  "compareAtPrice": null,
+  "stock": 4,
+  "sku": "LTP-I7-16",
+  "brand": null,
+  "featured": false,
+  "title": "لابتوب 15.6 بوصة كور i7، رام 16 جيجا، SSD 512",
+  "description": "أداء أعلى للمحاكاة والبرامج الهندسية وتشغيل أكتر من برنامج في نفس الوقت.",
+  "translations": {
+   "en": {
+    "title": "15.6\" laptop, Core i7, 16 GB, 512 GB SSD",
+    "description": "More power for simulation, engineering software and heavy multitasking."
+   }
+  },
+  "specs": [
+   {
+    "key": "المعالج",
+    "keyEn": "Processor",
+    "value": "Core i7-1255U"
+   },
+   {
+    "key": "الرام",
+    "keyEn": "RAM",
+    "value": "16 GB"
+   },
+   {
+    "key": "التخزين",
+    "keyEn": "Storage",
+    "value": "512 GB SSD"
+   }
+  ],
+  "tags": "laptop,لابتوب,i7",
+  "image": "/img/photos/laptop-i7.webp"
+ },
+ {
+  "slug": "aluminium-laptop-stand",
+  "category": "laptop-accessories",
+  "price": 450,
+  "compareAtPrice": 550,
+  "stock": 55,
+  "sku": "STD-ALU",
+  "brand": null,
+  "featured": false,
+  "title": "ستاند لابتوب ألومنيوم",
+  "description": "بيرفع الشاشة لمستوى العين ويبرّد اللابتوب. ثابت ومناسب لحد 17 بوصة.",
+  "translations": {
+   "en": {
+    "title": "Aluminium laptop stand",
+    "description": "Raises the screen to eye level and helps cooling. Stable, fits up to 17 inches."
+   }
+  },
+  "specs": [
+   {
+    "key": "الخامة",
+    "keyEn": "Material",
+    "value": "Aluminium"
+   },
+   {
+    "key": "المقاس",
+    "keyEn": "Fits",
+    "value": "10–17\""
+   }
+  ],
+  "tags": "stand,laptop,ستاند",
+  "image": "/img/photos/laptop-stand.webp"
+ },
+ {
+  "slug": "silent-wireless-mouse",
+  "category": "laptop-accessories",
+  "price": 250,
+  "compareAtPrice": 300,
+  "stock": 120,
+  "sku": "MSE-SILENT",
+  "brand": null,
+  "featured": false,
+  "title": "ماوس لاسلكي صامت",
+  "description": "ضغطات من غير صوت عشان المكتبة والمحاضرات، ومستقبل USB صغير.",
+  "translations": {
+   "en": {
+    "title": "Silent wireless mouse",
+    "description": "Click without the noise for libraries and lectures, with a tiny USB receiver."
+   }
+  },
+  "specs": [
+   {
+    "key": "الدقة",
+    "keyEn": "DPI",
+    "value": "800–1600"
+   },
+   {
+    "key": "البطارية",
+    "keyEn": "Battery",
+    "value": "AA ×1"
+   }
+  ],
+  "tags": "mouse,ماوس",
+  "image": "/img/photos/wireless-mouse.webp"
+ },
+ {
+  "slug": "mechanical-keyboard-75",
+  "category": "laptop-accessories",
+  "price": 1450,
+  "compareAtPrice": 1700,
+  "stock": 24,
+  "sku": "KBD-75-MECH",
+  "brand": null,
+  "featured": false,
+  "title": "كيبورد ميكانيكال 75% لاسلكي",
+  "description": "كيبورد صغير بمفاتيح ميكانيكال وبلوتوث، للبرمجة والكتابة الطويلة.",
+  "translations": {
+   "en": {
+    "title": "75% wireless mechanical keyboard",
+    "description": "A compact mechanical keyboard with Bluetooth, for coding and long writing sessions."
+   }
+  },
+  "specs": [
+   {
+    "key": "الحجم",
+    "keyEn": "Layout",
+    "value": "75%"
+   },
+   {
+    "key": "الاتصال",
+    "keyEn": "Connectivity",
+    "value": "Bluetooth + USB-C"
+   }
+  ],
+  "tags": "keyboard,mechanical,كيبورد",
+  "image": "/img/photos/mech-keyboard.webp"
+ },
+ {
+  "slug": "usb-hub-7-port",
+  "category": "laptop-accessories",
+  "price": 450,
+  "compareAtPrice": null,
+  "stock": 37,
+  "sku": "HUB-7P",
+  "brand": null,
+  "featured": false,
+  "title": "موزع USB 7 منافذ بمفاتيح",
+  "description": "سبع منافذ USB 3.0 لكل واحد زرار تشغيل، عشان البوردات والفلاشات والماوس مع بعض.",
+  "translations": {
+   "en": {
+    "title": "7-port USB hub with switches",
+    "description": "Seven USB 3.0 ports, each with its own switch, for boards, drives and peripherals together."
+   }
+  },
+  "specs": [
+   {
+    "key": "المنافذ",
+    "keyEn": "Ports",
+    "value": "7 × USB 3.0"
+   },
+   {
+    "key": "السرعة",
+    "keyEn": "Speed",
+    "value": "5 Gbps"
+   }
+  ],
+  "tags": "usb,hub,موزع",
+  "image": "/img/photos/usb-hub.webp"
+ },
+ {
+  "slug": "laptop-sleeve-156",
+  "category": "laptop-accessories",
+  "price": 320,
+  "compareAtPrice": null,
+  "stock": 48,
+  "sku": "SLV-156",
+  "brand": null,
+  "featured": false,
+  "title": "جراب لابتوب 15.6 بوصة",
+  "description": "جراب مبطّن بجيب خارجي للشاحن والكشكول.",
+  "translations": {
+   "en": {
+    "title": "15.6\" laptop sleeve",
+    "description": "A padded sleeve with an outer pocket for the charger and a notebook."
+   }
+  },
+  "specs": [
+   {
+    "key": "المقاس",
+    "keyEn": "Fits",
+    "value": "up to 15.6\""
+   }
+  ],
+  "tags": "sleeve,laptop,جراب",
+  "image": "/img/photos/laptop-sleeve.webp"
+ },
+ {
+  "slug": "fast-charger-20w",
+  "category": "mobile-accessories",
+  "price": 350,
+  "compareAtPrice": null,
+  "stock": 80,
+  "sku": "CHG-20W",
+  "brand": null,
+  "featured": false,
+  "title": "شاحن سريع 20 وات",
+  "description": "شاحن حيطة صغير بيشحن الموبايل بسرعة.",
+  "translations": {
+   "en": {
+    "title": "20W fast wall charger",
+    "description": "A small wall charger that charges phones quickly."
+   }
+  },
+  "specs": [
+   {
+    "key": "القدرة",
+    "keyEn": "Power",
+    "value": "20 W"
+   }
+  ],
+  "tags": "charger,شاحن",
+  "image": "/img/photos/fast-charger.webp"
+ },
+ {
+  "slug": "power-bank-20000",
+  "category": "mobile-accessories",
+  "price": 850,
+  "compareAtPrice": 950,
+  "stock": 64,
+  "sku": "PWB-20K",
+  "brand": null,
+  "featured": false,
+  "title": "باور بانك 20000 مللي أمبير",
+  "description": "يشحن الموبايل 4 مرات تقريبًا، بشحن سريع ومنفذين.",
+  "translations": {
+   "en": {
+    "title": "20,000 mAh power bank",
+    "description": "Charges a phone about four times, with fast charging and two ports."
+   }
+  },
+  "specs": [
+   {
+    "key": "السعة",
+    "keyEn": "Capacity",
+    "value": "20,000 mAh"
+   },
+   {
+    "key": "الخرج",
+    "keyEn": "Output",
+    "value": "22.5 W"
+   }
+  ],
+  "tags": "power bank,باور بانك",
+  "image": "/img/photos/power-bank.webp"
+ },
+ {
+  "slug": "phone-case-carbon",
+  "category": "mobile-accessories",
+  "price": 150,
+  "compareAtPrice": null,
+  "stock": 150,
+  "sku": "CASE-CARBON",
+  "brand": null,
+  "featured": false,
+  "title": "جراب موبايل كربون مغناطيسي",
+  "description": "جراب خفيف بملمس كربون وحلقة مغناطيسية للشواحن والحوامل، بألوان كتير.",
+  "translations": {
+   "en": {
+    "title": "Magnetic carbon-texture phone case",
+    "description": "A light case with a carbon texture and a magnetic ring for chargers and mounts, in many colours."
+   }
+  },
+  "specs": [
+   {
+    "key": "الألوان",
+    "keyEn": "Colours",
+    "value": "6"
+   }
+  ],
+  "tags": "case,جراب",
+  "image": "/img/photos/phone-case.webp"
+ },
+ {
+  "slug": "braided-3in1-cable",
+  "category": "mobile-accessories",
+  "price": 120,
+  "compareAtPrice": null,
+  "stock": 210,
+  "sku": "CBL-3IN1",
+  "brand": null,
+  "featured": false,
+  "title": "كابل شحن مضفّر 3 في 1",
+  "description": "Type-C وMicro USB وLightning في كابل واحد مضفّر متين.",
+  "translations": {
+   "en": {
+    "title": "Braided 3-in-1 charging cable",
+    "description": "Type-C, Micro USB and Lightning in one tough braided cable."
+   }
+  },
+  "specs": [
+   {
+    "key": "الطول",
+    "keyEn": "Length",
+    "value": "1.2 m"
+   },
+   {
+    "key": "الأطراف",
+    "keyEn": "Connectors",
+    "value": "USB-C, Micro USB, Lightning"
+   }
+  ],
+  "tags": "cable,كابل",
+  "image": "/img/photos/braided-cable.webp"
+ },
+ {
+  "slug": "wireless-earbuds",
+  "category": "mobile-accessories",
+  "price": 900,
+  "compareAtPrice": 1100,
+  "stock": 72,
+  "sku": "EAR-TWS",
+  "brand": null,
+  "featured": false,
+  "title": "سماعات لاسلكية في الودن",
+  "description": "سماعات خفيفة بعلبة شحن، 6 ساعات تشغيل و24 ساعة مع العلبة.",
+  "translations": {
+   "en": {
+    "title": "Wireless earbuds",
+    "description": "Light earbuds with a charging case: 6 hours of play and 24 with the case."
+   }
+  },
+  "specs": [
+   {
+    "key": "البطارية",
+    "keyEn": "Battery",
+    "value": "6 h + 18 h"
+   },
+   {
+    "key": "البلوتوث",
+    "keyEn": "Bluetooth",
+    "value": "5.3"
+   }
+  ],
+  "tags": "earbuds,سماعات",
+  "image": "/img/photos/earbuds.webp"
+ },
+ {
+  "slug": "wireless-headphones-anc",
+  "category": "mobile-accessories",
+  "price": 1850,
+  "compareAtPrice": 2200,
+  "stock": 30,
+  "sku": "HDP-ANC",
+  "brand": null,
+  "featured": true,
+  "title": "سماعة رأس لاسلكية بعزل ضوضاء",
+  "description": "عزل ضوضاء نشط للمذاكرة في الزحمة، و30 ساعة بطارية، ومايك واضح للمحاضرات الأونلاين.",
+  "translations": {
+   "en": {
+    "title": "Wireless noise-cancelling headphones",
+    "description": "Active noise cancelling for studying anywhere, 30-hour battery and a clear mic for online lectures."
+   }
+  },
+  "specs": [
+   {
+    "key": "البطارية",
+    "keyEn": "Battery",
+    "value": "30 h"
+   },
+   {
+    "key": "العزل",
+    "keyEn": "Noise cancelling",
+    "value": "Active (ANC)"
+   }
+  ],
+  "tags": "headphones,سماعة",
+  "image": "/img/photos/headphones.webp"
+ },
+ {
+  "slug": "scientific-calculator",
+  "category": "study-tools",
+  "price": 750,
+  "compareAtPrice": null,
+  "stock": 90,
+  "sku": "CALC-SCI",
+  "brand": null,
+  "featured": false,
+  "title": "آلة حاسبة علمية برسومات",
+  "description": "مسموح بيها في امتحانات كتير، بتحل معادلات ومصفوفات وبترسم دوال.",
+  "translations": {
+   "en": {
+    "title": "Scientific graphing calculator",
+    "description": "Allowed in many exams; solves equations and matrices and plots functions."
+   }
+  },
+  "specs": [
+   {
+    "key": "الشاشة",
+    "keyEn": "Display",
+    "value": "Graphing"
+   }
+  ],
+  "tags": "calculator,حاسبة,اله حاسبة",
+  "image": "/img/photos/calculator.webp"
+ },
+ {
+  "slug": "engineering-drawing-set",
+  "category": "study-tools",
+  "price": 280,
+  "compareAtPrice": 330,
+  "stock": 70,
+  "sku": "DRAW-SET",
+  "brand": null,
+  "featured": false,
+  "title": "طقم أدوات رسم هندسي (برجل وقلم)",
+  "description": "برجل معدن دقيق مع قلم رصاص ميكانيكي، لمواد الرسم الهندسي.",
+  "translations": {
+   "en": {
+    "title": "Engineering drawing set (compass and pencil)",
+    "description": "A precise metal compass with a mechanical pencil, for engineering drawing courses."
+   }
+  },
+  "specs": [
+   {
+    "key": "يشمل",
+    "keyEn": "Includes",
+    "value": "Compass, mechanical pencil, leads"
+   }
+  ],
+  "tags": "drawing,compass,برجل,رسم هندسي",
+  "image": "/img/photos/drawing-set.webp"
+ },
+ {
+  "slug": "a4-notebooks-5pack",
+  "category": "study-tools",
+  "price": 175,
+  "compareAtPrice": null,
+  "stock": 200,
+  "sku": "NB-A4-5",
+  "brand": null,
+  "featured": false,
+  "title": "كشاكيل A4 سلك 5 قطع",
+  "description": "100 ورقة مسطر في كل كشكول، بسلك يفتح على الآخر.",
+  "translations": {
+   "en": {
+    "title": "A4 spiral notebooks, pack of 5",
+    "description": "100 ruled sheets each, with a spiral that opens flat."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "5"
+   },
+   {
+    "key": "الورق",
+    "keyEn": "Sheets",
+    "value": "100"
+   }
+  ],
+  "tags": "notebook,كشكول,كشاكيل",
+  "image": "/img/photos/notebooks.webp"
+ },
+ {
+  "slug": "desk-lamp",
+  "category": "study-tools",
+  "price": 420,
+  "compareAtPrice": null,
+  "stock": 45,
+  "sku": "LAMP-DESK",
+  "brand": null,
+  "featured": false,
+  "title": "لمبة مكتب برقبة مرنة",
+  "description": "رقبة بتتلف في أي اتجاه وإضاءة مريحة للعين للمذاكرة بالليل.",
+  "translations": {
+   "en": {
+    "title": "Flexible-neck desk lamp",
+    "description": "A neck that bends any way and light that's easy on the eyes for late study."
+   }
+  },
+  "specs": [
+   {
+    "key": "اللمبة",
+    "keyEn": "Bulb",
+    "value": "E27 LED"
+   }
+  ],
+  "tags": "lamp,لمبة,اباجورة",
+  "image": "/img/photos/desk-lamp.webp"
+ },
+ {
+  "slug": "highlighters-6",
+  "category": "study-tools",
+  "price": 65,
+  "compareAtPrice": null,
+  "stock": 300,
+  "sku": "HL-6",
+  "brand": null,
+  "featured": false,
+  "title": "أقلام هايلايتر 6 ألوان",
+  "description": "ألوان فسفوري واضحة بسن عريض ورفيع.",
+  "translations": {
+   "en": {
+    "title": "Highlighters, 6 colours",
+    "description": "Bright fluorescent colours with a chisel tip."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدد",
+    "keyEn": "Pieces",
+    "value": "6"
+   }
+  ],
+  "tags": "highlighter,هايلايتر",
+  "image": "/img/photos/highlighters.webp"
+ },
+ {
+  "slug": "tech-backpack-hardshell",
+  "category": "bags",
+  "price": 1250,
+  "compareAtPrice": 1450,
+  "stock": 26,
+  "sku": "BAG-TECH",
+  "brand": null,
+  "featured": false,
+  "title": "شنطة ظهر تقنية بغطاء صلب + شنطة كروس",
+  "description": "غطاء صلب يحمي اللابتوب، وجيوب منظمة للشاحن والكابلات، ومعاها شنطة كروس صغيرة.",
+  "translations": {
+   "en": {
+    "title": "Hard-shell tech backpack + sling bag",
+    "description": "A hard shell that protects the laptop, organised pockets for chargers and cables, plus a small sling bag."
+   }
+  },
+  "specs": [
+   {
+    "key": "يناسب",
+    "keyEn": "Fits",
+    "value": "15.6\" laptop"
+   }
+  ],
+  "tags": "backpack,شنطة,شنطة ظهر",
+  "image": "/img/photos/tech-backpack.webp"
+ },
+ {
+  "slug": "canvas-leather-backpack",
+  "category": "bags",
+  "price": 950,
+  "compareAtPrice": null,
+  "stock": 18,
+  "sku": "BAG-CANVAS",
+  "brand": null,
+  "featured": false,
+  "title": "شنطة ظهر كانفاس بجلد طبيعي",
+  "description": "قماش كانفاس مقاوم للمية مع تفاصيل جلد، بتعيش معاك سنين.",
+  "translations": {
+   "en": {
+    "title": "Canvas and leather backpack",
+    "description": "Water-resistant canvas with leather details, built to last for years."
+   }
+  },
+  "specs": [
+   {
+    "key": "الخامة",
+    "keyEn": "Material",
+    "value": "Waxed canvas, leather"
+   }
+  ],
+  "tags": "backpack,canvas,شنطة",
+  "image": "/img/photos/canvas-backpack.webp"
+ },
+ {
+  "slug": "mini-leather-backpack",
+  "category": "bags",
+  "price": 850,
+  "compareAtPrice": null,
+  "stock": 20,
+  "sku": "BAG-MINI",
+  "brand": null,
+  "featured": false,
+  "title": "شنطة ظهر جلد صغيرة",
+  "description": "شنطة أنيقة للكلية والخروج، تشيل تابلت وكشكول.",
+  "translations": {
+   "en": {
+    "title": "Mini leather backpack",
+    "description": "An elegant bag for campus and going out; fits a tablet and a notebook."
+   }
+  },
+  "specs": [
+   {
+    "key": "الخامة",
+    "keyEn": "Material",
+    "value": "Faux leather"
+   }
+  ],
+  "tags": "backpack,leather,شنطة",
+  "image": "/img/photos/leather-backpack.webp"
+ },
+ {
+  "slug": "crossbody-bag",
+  "category": "bags",
+  "price": 380,
+  "compareAtPrice": null,
+  "stock": 44,
+  "sku": "BAG-CROSS",
+  "brand": null,
+  "featured": false,
+  "title": "شنطة كروس صغيرة",
+  "description": "للموبايل والمحفظة والمفاتيح، بحزام قابل للضبط.",
+  "translations": {
+   "en": {
+    "title": "Small crossbody bag",
+    "description": "For phone, wallet and keys, with an adjustable strap."
+   }
+  },
+  "specs": [
+   {
+    "key": "الحزام",
+    "keyEn": "Strap",
+    "value": "Adjustable"
+   }
+  ],
+  "tags": "crossbody,شنطة كروس",
+  "image": "/img/photos/crossbody.webp"
+ },
+ {
+  "slug": "classic-analog-watch",
+  "category": "watches",
+  "price": 650,
+  "compareAtPrice": 790,
+  "stock": 30,
+  "sku": "WTC-CLASSIC",
+  "brand": null,
+  "featured": false,
+  "title": "ساعة يد كلاسيك بسير جلد",
+  "description": "قرص بسيط وسير جلد بني، مناسبة لكل يوم.",
+  "translations": {
+   "en": {
+    "title": "Classic analog watch with leather strap",
+    "description": "A simple dial and brown leather strap for every day."
+   }
+  },
+  "specs": [
+   {
+    "key": "الماكينة",
+    "keyEn": "Movement",
+    "value": "Quartz"
+   },
+   {
+    "key": "السير",
+    "keyEn": "Strap",
+    "value": "Leather"
+   }
+  ],
+  "tags": "watch,ساعة",
+  "image": "/img/photos/analog-watch.webp"
+ },
+ {
+  "slug": "smart-band",
+  "category": "watches",
+  "price": 900,
+  "compareAtPrice": null,
+  "stock": 52,
+  "sku": "BAND-SMART",
+  "brand": null,
+  "featured": false,
+  "title": "سمارت باند لقياس النشاط والنوم",
+  "description": "خطوات ونبض ونوم وإشعارات الموبايل، وبطارية أسبوعين.",
+  "translations": {
+   "en": {
+    "title": "Smart band for activity and sleep",
+    "description": "Steps, heart rate, sleep and phone notifications, with a two-week battery."
+   }
+  },
+  "specs": [
+   {
+    "key": "البطارية",
+    "keyEn": "Battery",
+    "value": "14 days"
+   },
+   {
+    "key": "مقاومة المية",
+    "keyEn": "Water resistance",
+    "value": "5 ATM"
+   }
+  ],
+  "tags": "smart band,سمارت باند",
+  "image": "/img/photos/smart-band.webp"
+ },
+ {
+  "slug": "smart-watch-touch",
+  "category": "watches",
+  "price": 1650,
+  "compareAtPrice": 1900,
+  "stock": 21,
+  "sku": "WTC-SMART",
+  "brand": null,
+  "featured": false,
+  "title": "ساعة ذكية بشاشة لمس",
+  "description": "شاشة ملونة كبيرة ومكالمات بلوتوث ومتابعة رياضة.",
+  "translations": {
+   "en": {
+    "title": "Touchscreen smartwatch",
+    "description": "A large colour screen, Bluetooth calls and sports tracking."
+   }
+  },
+  "specs": [
+   {
+    "key": "الشاشة",
+    "keyEn": "Display",
+    "value": "1.8\" AMOLED"
+   },
+   {
+    "key": "البطارية",
+    "keyEn": "Battery",
+    "value": "7 days"
+   }
+  ],
+  "tags": "smartwatch,ساعة ذكية",
+  "image": "/img/photos/smart-watch.webp"
+ },
+ {
+  "slug": "blue-light-glasses",
+  "category": "eyewear",
+  "price": 350,
+  "compareAtPrice": null,
+  "stock": 60,
+  "sku": "EYE-BLUE",
+  "brand": null,
+  "featured": false,
+  "title": "نضارة حماية من الضوء الأزرق",
+  "description": "إطار معدن خفيف وعدسات بتقلل إجهاد العين قدام الشاشة.",
+  "translations": {
+   "en": {
+    "title": "Blue-light glasses",
+    "description": "A light metal frame with lenses that reduce eye strain at the screen."
+   }
+  },
+  "specs": [
+   {
+    "key": "الإطار",
+    "keyEn": "Frame",
+    "value": "Metal"
+   }
+  ],
+  "tags": "glasses,نضارة",
+  "image": "/img/photos/glasses.webp"
+ },
+ {
+  "slug": "round-sunglasses",
+  "category": "eyewear",
+  "price": 420,
+  "compareAtPrice": 500,
+  "stock": 46,
+  "sku": "EYE-SUN-RND",
+  "brand": null,
+  "featured": false,
+  "title": "نضارة شمس دائرية بإطار دهبي",
+  "description": "عدسات بولارايزد بتحمي من الوهج، وإطار معدن رفيع.",
+  "translations": {
+   "en": {
+    "title": "Round sunglasses with gold frame",
+    "description": "Polarised lenses that cut glare, with a thin metal frame."
+   }
+  },
+  "specs": [
+   {
+    "key": "العدسات",
+    "keyEn": "Lenses",
+    "value": "Polarised UV400"
+   }
+  ],
+  "tags": "sunglasses,نضارة شمس",
+  "image": "/img/photos/sunglasses.webp"
+ },
+ {
+  "slug": "amber-eau-de-parfum-100",
+  "category": "fragrances",
+  "price": 650,
+  "compareAtPrice": 750,
+  "stock": 34,
+  "sku": "PRF-AMBER-100",
+  "brand": null,
+  "featured": false,
+  "title": "برفان عنبر 100 مل",
+  "description": "ريحة دافية بنوتات عنبر وفانيليا، ثباتها طويل.",
+  "translations": {
+   "en": {
+    "title": "Amber eau de parfum, 100 ml",
+    "description": "A warm scent with amber and vanilla notes and long wear."
+   }
+  },
+  "specs": [
+   {
+    "key": "الحجم",
+    "keyEn": "Size",
+    "value": "100 ml"
+   },
+   {
+    "key": "التركيز",
+    "keyEn": "Concentration",
+    "value": "EDP"
+   }
+  ],
+  "tags": "perfume,برفان,عطر",
+  "image": "/img/photos/perfume.webp"
+ },
+ {
+  "slug": "leather-wallet",
+  "category": "accessories",
+  "price": 280,
+  "compareAtPrice": null,
+  "stock": 70,
+  "sku": "ACC-WALLET",
+  "brand": null,
+  "featured": false,
+  "title": "محفظة جلد طبيعي",
+  "description": "محفظة رفيعة بأماكن للكروت والفلوس.",
+  "translations": {
+   "en": {
+    "title": "Genuine leather wallet",
+    "description": "A slim wallet with slots for cards and cash."
+   }
+  },
+  "specs": [
+   {
+    "key": "الخامة",
+    "keyEn": "Material",
+    "value": "Genuine leather"
+   }
+  ],
+  "tags": "wallet,محفظة",
+  "image": "/img/photos/wallet.webp"
+ },
+ {
+  "slug": "stone-bead-bracelet",
+  "category": "accessories",
+  "price": 120,
+  "compareAtPrice": null,
+  "stock": 90,
+  "sku": "ACC-BEAD",
+  "brand": null,
+  "featured": false,
+  "title": "أسورة خرز أحجار",
+  "description": "خرز أحجار طبيعية على أستك مرن.",
+  "translations": {
+   "en": {
+    "title": "Stone bead bracelet",
+    "description": "Natural stone beads on an elastic cord."
+   }
+  },
+  "specs": [
+   {
+    "key": "المقاس",
+    "keyEn": "Size",
+    "value": "Elastic"
+   }
+  ],
+  "tags": "bracelet,اسورة,اساور",
+  "image": "/img/photos/bracelet.webp"
+ },
+ {
+  "slug": "cotton-baseball-cap",
+  "category": "accessories",
+  "price": 180,
+  "compareAtPrice": null,
+  "stock": 110,
+  "sku": "ACC-CAP",
+  "brand": null,
+  "featured": false,
+  "title": "كاب قطن قابل للضبط",
+  "description": "قطن خفيف وظهر بيتظبط على المقاس.",
+  "translations": {
+   "en": {
+    "title": "Adjustable cotton cap",
+    "description": "Light cotton with an adjustable back."
+   }
+  },
+  "specs": [
+   {
+    "key": "الخامة",
+    "keyEn": "Material",
+    "value": "Cotton"
+   }
+  ],
+  "tags": "cap,كاب",
+  "image": "/img/photos/cap.webp"
+ }
+]

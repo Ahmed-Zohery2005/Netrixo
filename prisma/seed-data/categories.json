@@ -1,0 +1,258 @@
+[
+ {
+  "slug": "boards",
+  "group": "HARDWARE",
+  "name": "بوردات التطوير",
+  "names": {
+   "ar": "بوردات التطوير",
+   "en": "Development boards",
+   "fr": "Cartes de développement",
+   "es": "Placas de desarrollo",
+   "de": "Entwicklungsboards",
+   "tr": "Geliştirme kartları"
+  },
+  "icon": "cpu",
+  "image": "/img/photos/uno-original.webp",
+  "sortOrder": 0
+ },
+ {
+  "slug": "sensors",
+  "group": "HARDWARE",
+  "name": "حساسات",
+  "names": {
+   "ar": "حساسات",
+   "en": "Sensors",
+   "fr": "Capteurs",
+   "es": "Sensores",
+   "de": "Sensoren",
+   "tr": "Sensörler"
+  },
+  "icon": "radar",
+  "image": "/img/photos/hc-sr04.webp",
+  "sortOrder": 1
+ },
+ {
+  "slug": "modules",
+  "group": "HARDWARE",
+  "name": "موديولات وشاشات",
+  "names": {
+   "ar": "موديولات وشاشات",
+   "en": "Modules & displays",
+   "fr": "Modules et écrans",
+   "es": "Módulos y pantallas",
+   "de": "Module & Displays",
+   "tr": "Modüller ve ekranlar"
+  },
+  "icon": "monitor",
+  "image": "/img/photos/lcd-16x2.webp",
+  "sortOrder": 2
+ },
+ {
+  "slug": "components",
+  "group": "HARDWARE",
+  "name": "مكونات إلكترونية",
+  "names": {
+   "ar": "مكونات إلكترونية",
+   "en": "Components",
+   "fr": "Composants",
+   "es": "Componentes",
+   "de": "Bauteile",
+   "tr": "Bileşenler"
+  },
+  "icon": "cable",
+  "image": "/img/photos/led-kit.webp",
+  "sortOrder": 3
+ },
+ {
+  "slug": "motors-robotics",
+  "group": "HARDWARE",
+  "name": "موتورات وروبوتات",
+  "names": {
+   "ar": "موتورات وروبوتات",
+   "en": "Motors & robotics",
+   "fr": "Moteurs et robotique",
+   "es": "Motores y robótica",
+   "de": "Motoren & Robotik",
+   "tr": "Motorlar ve robotik"
+  },
+  "icon": "bot",
+  "image": "/img/photos/robot-arm-car.webp",
+  "sortOrder": 4
+ },
+ {
+  "slug": "tools-power",
+  "group": "HARDWARE",
+  "name": "أدوات لحام وقياس",
+  "names": {
+   "ar": "أدوات لحام وقياس",
+   "en": "Tools & soldering",
+   "fr": "Outils et soudure",
+   "es": "Herramientas y soldadura",
+   "de": "Werkzeug & Löten",
+   "tr": "Aletler ve lehim"
+  },
+  "icon": "wrench",
+  "image": "/img/photos/soldering-iron.webp",
+  "sortOrder": 5
+ },
+ {
+  "slug": "kits",
+  "group": "HARDWARE",
+  "name": "عُدد المشاريع",
+  "names": {
+   "ar": "عُدد المشاريع",
+   "en": "Project kits",
+   "fr": "Kits de projets",
+   "es": "Kits de proyectos",
+   "de": "Projekt-Kits",
+   "tr": "Proje kitleri"
+  },
+  "icon": "box",
+  "image": "/img/photos/starter-kit.webp",
+  "sortOrder": 6
+ },
+ {
+  "slug": "laptops",
+  "group": "STUDY",
+  "name": "لابتوبات",
+  "names": {
+   "ar": "لابتوبات",
+   "en": "Laptops",
+   "fr": "Ordinateurs portables",
+   "es": "Portátiles",
+   "de": "Laptops",
+   "tr": "Dizüstü bilgisayarlar"
+  },
+  "icon": "laptop",
+  "image": "/img/photos/laptop-i5.webp",
+  "sortOrder": 7
+ },
+ {
+  "slug": "laptop-accessories",
+  "group": "STUDY",
+  "name": "إكسسوارات اللابتوب",
+  "names": {
+   "ar": "إكسسوارات اللابتوب",
+   "en": "Laptop accessories",
+   "fr": "Accessoires PC",
+   "es": "Accesorios de portátil",
+   "de": "Laptop-Zubehör",
+   "tr": "Laptop aksesuarları"
+  },
+  "icon": "mouse",
+  "image": "/img/photos/mech-keyboard.webp",
+  "sortOrder": 8
+ },
+ {
+  "slug": "mobile-accessories",
+  "group": "STUDY",
+  "name": "إكسسوارات الموبايل",
+  "names": {
+   "ar": "إكسسوارات الموبايل",
+   "en": "Phone accessories",
+   "fr": "Accessoires téléphone",
+   "es": "Accesorios de móvil",
+   "de": "Handyzubehör",
+   "tr": "Telefon aksesuarları"
+  },
+  "icon": "smartphone",
+  "image": "/img/photos/braided-cable.webp",
+  "sortOrder": 9
+ },
+ {
+  "slug": "study-tools",
+  "group": "STUDY",
+  "name": "أدوات المذاكرة",
+  "names": {
+   "ar": "أدوات المذاكرة",
+   "en": "Study tools",
+   "fr": "Fournitures",
+   "es": "Material de estudio",
+   "de": "Lernmaterial",
+   "tr": "Ders araçları"
+  },
+  "icon": "pen",
+  "image": "/img/photos/drawing-set.webp",
+  "sortOrder": 10
+ },
+ {
+  "slug": "bags",
+  "group": "STYLE",
+  "name": "شنط",
+  "names": {
+   "ar": "شنط",
+   "en": "Bags",
+   "fr": "Sacs",
+   "es": "Bolsos",
+   "de": "Taschen",
+   "tr": "Çantalar"
+  },
+  "icon": "backpack",
+  "image": "/img/photos/canvas-backpack.webp",
+  "sortOrder": 11
+ },
+ {
+  "slug": "watches",
+  "group": "STYLE",
+  "name": "ساعات",
+  "names": {
+   "ar": "ساعات",
+   "en": "Watches",
+   "fr": "Montres",
+   "es": "Relojes",
+   "de": "Uhren",
+   "tr": "Saatler"
+  },
+  "icon": "watch",
+  "image": "/img/photos/analog-watch.webp",
+  "sortOrder": 12
+ },
+ {
+  "slug": "eyewear",
+  "group": "STYLE",
+  "name": "نضارات",
+  "names": {
+   "ar": "نضارات",
+   "en": "Eyewear",
+   "fr": "Lunettes",
+   "es": "Gafas",
+   "de": "Brillen",
+   "tr": "Gözlükler"
+  },
+  "icon": "glasses",
+  "image": "/img/photos/sunglasses.webp",
+  "sortOrder": 13
+ },
+ {
+  "slug": "fragrances",
+  "group": "STYLE",
+  "name": "برفانات",
+  "names": {
+   "ar": "برفانات",
+   "en": "Fragrances",
+   "fr": "Parfums",
+   "es": "Perfumes",
+   "de": "Düfte",
+   "tr": "Parfümler"
+  },
+  "icon": "sparkles",
+  "image": "/img/photos/perfume.webp",
+  "sortOrder": 14
+ },
+ {
+  "slug": "accessories",
+  "group": "STYLE",
+  "name": "إكسسوارات",
+  "names": {
+   "ar": "إكسسوارات",
+   "en": "Accessories",
+   "fr": "Accessoires",
+   "es": "Accesorios",
+   "de": "Accessoires",
+   "tr": "Aksesuarlar"
+  },
+  "icon": "gem",
+  "image": "/img/photos/wallet.webp",
+  "sortOrder": 15
+ }
+]

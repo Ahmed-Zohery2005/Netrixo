@@ -1,0 +1,74 @@
+import { z } from "zod";
+
+const imageUrl = z
+  .string()
+  .trim()
+  .max(190)
+  .refine((v) => v.startsWith("/uploads/") || v.startsWith("/img/") || /^https:\/\/[^\s]+$/.test(v), "invalid image");
+
+export const productInput = z.object({
+  title: z.string().trim().min(3).max(180),
+  titleEn: z.string().trim().max(180).optional(),
+  description: z.string().trim().min(10).max(8000),
+  descriptionEn: z.string().trim().max(8000).optional(),
+  price: z.coerce.number().int().min(1).max(10_000_000),
+  compareAtPrice: z.coerce.number().int().min(0).max(10_000_000).optional(),
+  stock: z.coerce.number().int().min(0).max(1_000_000),
+  categoryId: z.string().min(1),
+  brand: z.string().trim().max(80).optional(),
+  sku: z.string().trim().max(60).optional(),
+  tags: z.string().trim().max(190).optional(),
+  images: z.array(imageUrl).min(1).max(6),
+  specs: z.array(z.object({ key: z.string().trim().min(1).max(60), keyEn: z.string().trim().max(60).optional(), value: z.string().trim().min(1).max(160) })).max(30),
+});
+
+export type ProductInput = z.infer<typeof productInput>;
+
+function json<T>(raw: FormDataEntryValue | null, fallback: T): T {
+  try {
+    return raw ? (JSON.parse(String(raw)) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function parseProductForm(formData: FormData) {
+  const opt = (k: string) => {
+    const v = formData.get(k);
+    return v === null || String(v).trim() === "" ? undefined : String(v);
+  };
+  return productInput.safeParse({
+    title: formData.get("title"),
+    titleEn: opt("titleEn"),
+    description: formData.get("description"),
+    descriptionEn: opt("descriptionEn"),
+    price: formData.get("price"),
+    compareAtPrice: opt("compareAtPrice"),
+    stock: formData.get("stock"),
+    categoryId: formData.get("categoryId"),
+    brand: opt("brand"),
+    sku: opt("sku"),
+    tags: opt("tags"),
+    images: json<string[]>(formData.get("images"), []),
+    specs: json<{ key: string; value: string }[]>(formData.get("specs"), []).filter((s) => s.key?.trim() && s.value?.trim()),
+  });
+}
+
+export function productData(d: ProductInput) {
+  const [mainImage, ...rest] = d.images;
+  return {
+    title: d.title,
+    description: d.description,
+    translations: d.titleEn || d.descriptionEn ? { en: { title: d.titleEn ?? "", description: d.descriptionEn ?? "" } } : undefined,
+    price: d.price,
+    compareAtPrice: d.compareAtPrice && d.compareAtPrice > d.price ? d.compareAtPrice : null,
+    stock: d.stock,
+    categoryId: d.categoryId,
+    brand: d.brand ?? null,
+    sku: d.sku ?? null,
+    tags: d.tags ?? null,
+    mainImage,
+    images: rest,
+    specs: d.specs,
+  };
+}
