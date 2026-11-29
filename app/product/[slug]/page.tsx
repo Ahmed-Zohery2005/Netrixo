@@ -9,7 +9,7 @@ import ProductCard from "@/components/product/ProductCard";
 import ReviewForm from "@/components/product/ReviewForm";
 import Stars from "@/components/product/Stars";
 import { getCurrentUser } from "@/lib/auth";
-import { CC_BY_SA, imageCredits } from "@/lib/credits";
+import { creditFor, UNSPLASH_LICENSE } from "@/lib/credits";
 import { categoryName, productImages, productSpecs, productText } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { fmt } from "@/lib/i18n/format";
@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const images = productImages(p);
   const specs = productSpecs(p, locale);
   const off = discountPercent(p.price, p.compareAtPrice);
-  const photoCredit = p.mainImage.startsWith("/img/products/photos/") ? imageCredits.find((c) => c.slugs.includes(p.slug)) : undefined;
+  const photoCredit = creditFor(p.mainImage);
   const [reviews, wished, related] = await Promise.all([
     prisma.review.findMany({ where: { productId: p.id }, orderBy: { createdAt: "desc" }, take: 20, include: { user: { select: { name: true } } } }),
     user ? prisma.wishlistItem.findUnique({ where: { userId_productId: { userId: user.id, productId: p.id } } }) : null,
@@ -94,14 +94,15 @@ export default async function ProductPage({ params }: { params: Params }) {
           <Gallery images={images} alt={text.title} />
           {photoCredit && (
             <p className="mt-2 text-xs text-ink-mute" dir="ltr">
-              Photo © {photoCredit.owner} ·{" "}
-              <a href={CC_BY_SA} target="_blank" rel="noopener noreferrer" className="hover:underline">CC BY-SA 4.0</a> ·{" "}
+              Photo:{" "}
+              <a href={photoCredit.photo} target="_blank" rel="noopener noreferrer" className="hover:underline">{photoCredit.name}</a> on{" "}
+              <a href={UNSPLASH_LICENSE} target="_blank" rel="noopener noreferrer" className="hover:underline">Unsplash</a> ·{" "}
               <Link href="/credits" className="hover:underline">{t.footer.credits}</Link>
             </p>
           )}
         </div>
 
-        <div className="lg:sticky lg:top-44">
+        <div className="lg:sticky lg:top-40">
           {p.brand && <p className="text-sm text-ink-mute">{p.brand}</p>}
           <h1 className="font-display text-2xl sm:text-[30px] font-semibold leading-tight mt-1">{text.title}</h1>
           {p.ratingCount > 0 && (

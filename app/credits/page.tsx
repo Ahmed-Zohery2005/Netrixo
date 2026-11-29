@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextPage from "@/components/TextPage";
 import { productText } from "@/lib/catalog";
-import { CC_BY_SA, imageCredits } from "@/lib/credits";
+import { authorName, photoCredits, UNSPLASH_LICENSE } from "@/lib/credits";
 import { prisma } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n/server";
 
@@ -14,28 +14,32 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CreditsPage() {
   const { t, locale } = await getDictionary();
   const products = await prisma.product.findMany({
-    where: { slug: { in: imageCredits.flatMap((c) => c.slugs) } },
-    select: { slug: true, title: true, translations: true },
+    where: { mainImage: { in: photoCredits.map((c) => `/img/photos/${c.file}`) } },
+    select: { slug: true, title: true, translations: true, mainImage: true },
   });
   return (
-    <TextPage title={t.pages.creditsTitle} paragraphs={[t.pages.creditsText]}>
-      <ul className="mt-8 space-y-4">
-        {imageCredits.map((c) => (
-          <li key={c.owner} className="panel p-5">
-            <p className="font-display font-medium text-lg" dir="ltr">
-              © {c.owner} — <a href={c.url} className="link" target="_blank" rel="noopener noreferrer">{c.source}</a> —{" "}
-              <a href={CC_BY_SA} className="link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
-            </p>
-            <p className="mt-2 text-sm text-ink-mute">{t.pages.creditsProducts}</p>
-            <ul className="mt-1 flex flex-wrap gap-2">
-              {products.filter((p) => c.slugs.includes(p.slug)).map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/product/${p.slug}`} className="chip border-line bg-paper hover:border-ink/30 text-sm">{productText(p, locale).title}</Link>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
+    <TextPage title={t.pages.creditsTitle} paragraphs={[t.x.legal.photoCreditsText]}>
+      <p className="mt-4 text-sm">
+        <a href={UNSPLASH_LICENSE} className="link" target="_blank" rel="noopener noreferrer">Unsplash License</a>
+      </p>
+      <ul className="mt-6 grid sm:grid-cols-2 gap-3">
+        {photoCredits.map((c) => {
+          const used = products.filter((p) => p.mainImage === `/img/photos/${c.file}`);
+          return (
+            <li key={c.file} className="panel p-3 flex gap-3">
+              <img src={`/img/photos/${c.file}`} alt="" loading="lazy" className="h-16 w-16 rounded-lg object-cover border border-line shrink-0" />
+              <div className="min-w-0 text-sm">
+                <p dir="ltr" className="truncate">
+                  <a href={c.photo} className="link" target="_blank" rel="noopener noreferrer">Photo</a> by{" "}
+                  <a href={c.author} className="link" target="_blank" rel="noopener noreferrer">{authorName(c.author)}</a>
+                </p>
+                {used.map((p) => (
+                  <Link key={p.slug} href={`/product/${p.slug}`} className="block truncate text-ink-mute hover:text-ink">{productText(p, locale).title}</Link>
+                ))}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </TextPage>
   );

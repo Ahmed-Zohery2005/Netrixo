@@ -1,17 +1,15 @@
 services:
   db:
-    image: mysql:8.4
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: netrixo
-      MYSQL_USER: netrixo
-      MYSQL_PASSWORD: ${DB_PASSWORD:-change-this-db-password}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change-this-root-password}
-    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+      POSTGRES_DB: netrixo
+      POSTGRES_USER: netrixo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-this-db-password}
     volumes:
-      - db-data:/var/lib/mysql
+      - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD-SHELL", "pg_isready -U netrixo -d netrixo"]
       interval: 5s
       retries: 20
 
@@ -23,9 +21,8 @@ services:
         condition: service_healthy
     env_file: .env
     environment:
-      DATABASE_URL: mysql://netrixo:${DB_PASSWORD:-change-this-db-password}@db:3306/netrixo?allowPublicKeyRetrieval=true
+      DATABASE_URL: postgresql://netrixo:${DB_PASSWORD:-change-this-db-password}@db:5432/netrixo
       UPLOAD_DIR: /app/uploads
-      SEED_ON_START: ${SEED_ON_START:-true}
     ports:
       - "3000:3000"
     volumes:

@@ -7,7 +7,13 @@
 - **6 لغات**: العربية (افتراضي، RTL)، الإنجليزية، الفرنسية، الإسبانية، الألمانية، التركية. اللغة بتتحدد تلقائيًا من المتصفح ويقدر الزائر يغيرها من أعلى الصفحة.
 - **الصفحة الرئيسية** مبنية حوالين معمل الإلكترونيات كأولوية أولى، وبعده مستلزمات الدراسة وستايل الطالب.
 - **متجر كامل**: بحث، فلترة بالقسم والسعر والتوفر، ترتيب، صفحات منتجات بمواصفات وتقييمات (التقييم متاح بس للي استلم المنتج)، المفضلة، السلة، إتمام الطلب.
-- **الدفع**: عند الاستلام، InstaPay، والمحافظ الإلكترونية. الشحن ثابت ومجاني فوق حد معين (من ملف `.env`).
+- **الدفع**: عند الاستلام، InstaPay، والمحافظ الإلكترونية. في التحويل العميل بيكتب رقم العملية والفريق بيأكد الدفع. طرق التحويل بتفضل مقفولة لحد ما المالك يكتب بياناته الحقيقية من الإعدادات.
+- **أكواد الخصم**: نسبة أو مبلغ، حد أدنى، عدد مرات، مرة لكل عميل، تاريخ بداية ونهاية (`/admin/coupons`).
+- **الشحن**: سعر لكل محافظة وشحن مجاني فوق مبلغ، من `/admin/settings`.
+- **العناوين المحفوظة** للعميل، وإلغاء الطلب قبل الاستلام، وفاتورة تتطبع، واسترجاع كلمة المرور بالإيميل.
+- **المرتجعات**: العميل يطلب خلال مدة بيحددها المالك ← الفريق يوافق/يرفض ← يستلم ← يرجّع الفلوس (`/admin/returns`).
+- **الطلب من أكتر من تاجر**: كل تاجر بيجهز حاجته ويعلّم عليها «جاهز» والمندوب مايقدرش يستلم إلا لما كل القطع تجهز، وبيشوف أماكن الاستلام.
+- **الحسابات** (`/admin/finance`): المبيعات والعمولات وصافي المتجر، فلوس التجار بتتاح بعد مدة الاسترجاع، أجرة المناديب، تسجيل المدفوعات، ومتابعة الكاش اللي مع المناديب. التاجر والمندوب ليهم صفحة أرباح.
 - **نظام البائعين**: أي مستخدم يقدر يقدّم من صفحة "بيع على نتريسكو" ← الإدارة توافق أو ترفض ← البائع يضيف منتجاته من لوحة البائع ← كل منتج بيتراجع قبل ما يظهر. البائع يشوف طلباته وأرباحه بعد العمولة.
 - **لوحة الإدارة**: إحصائيات، الطلبات وتحديث حالتها (مع إرجاع المخزون عند الإلغاء)، مراجعة المنتجات، البائعين والعمولات، الأقسام، المستخدمين والصلاحيات.
 - **إشعارات** داخل الموقع للعميل والبائع والمندوب والفريق.
@@ -19,13 +25,13 @@
 
 ## التقنيات
 
-Next.js 15 (App Router) · React 18 · TypeScript · Tailwind CSS · Prisma 7 + MySQL · NextAuth
+Next.js 15 (App Router) · React 18 · TypeScript · Tailwind CSS · Prisma 7 + PostgreSQL · NextAuth · Vercel Blob
 
 ## التشغيل
 
 ### المتطلبات
 - Node.js 20.19 أو أحدث
-- قاعدة بيانات MySQL 8 (أو MariaDB 10.6+)
+- قاعدة بيانات PostgreSQL 14 أو أحدث (Neon أو Supabase أو Prisma Postgres ببلاش)
 
 ### الخطوات
 
@@ -46,7 +52,14 @@ cp .env.example .env        # عدّل NEXTAUTH_URL و NEXTAUTH_SECRET و OWNER_
 DB_PASSWORD=strong-password docker compose up -d --build
 ```
 
-ده بيشغل MySQL والموقع، وبيعمل الجداول والبيانات الأساسية أول مرة. الصور المرفوعة بتتحفظ في volume اسمه `uploads`.
+ده بيشغل PostgreSQL والموقع، وبيعمل الجداول والبيانات الأساسية أول مرة. الصور المرفوعة بتتحفظ في volume اسمه `uploads`.
+
+### الرفع على Vercel (ببلاش)
+1. اربط الـ repo بمشروع جديد على Vercel (Framework: Next.js، باقي الإعدادات زي ما هي).
+2. من تبويب **Storage**: اعمل قاعدة بيانات Postgres (Neon) مجانية واربطها بالمشروع، ده بيضيف `DATABASE_URL` لوحده. واعمل **Blob store** عشان صور المنتجات اللي بترفعها.
+3. من **Settings ← Environment Variables** ضيف: `NEXTAUTH_SECRET` و `OWNER_EMAIL` و `OWNER_PASSWORD`.
+4. Deploy. أمر الـ build بيعمل الجداول، ولو القاعدة فاضية بيضيف الأقسام والمنتجات وحساب المالك.
+5. ادخل بحساب المالك، فعّل التحقق بخطوتين، وبعدين امسح `OWNER_PASSWORD` من Vercel.
 
 ### على سيرفر (VPS)
 1. ارفع المشروع وشغّل الخطوات اللي فوق.
@@ -78,8 +91,9 @@ DB_PASSWORD=strong-password docker compose up -d --build
 
 ## قبل الإطلاق
 
-- غيّر أرقام التليفون والواتساب والإيميل وبيانات InstaPay والمحفظة في `.env`.
-- صور البوردات الأصلية (Arduino و Raspberry Pi و Espressif) صور حقيقية من توثيق الشركات المصنعة برخصة CC BY-SA 4.0، ومصادرها في صفحة `/credits`. باقي المنتجات صورها رسومات توضيحية، استبدلها بصور حقيقية من لوحة الإدارة (تعديل المنتج ← الصور).
+- من `/admin/settings`: أرقام التليفون والواتساب والإيميل، بيانات InstaPay والمحفظة (وفعّلهم)، أسعار الشحن، مدة الاسترجاع، والعمولة.
+- **الصور**: كل صور المنتجات والواجهة صور حقيقية من Unsplash (رخصة Unsplash: استخدام تجاري ببلاش من غير إذن ولا ذكر المصور). مصدر كل صورة متسجل في `prisma/seed-data/photo-credits.json` وظاهر في صفحة `/credits`. اللوجوهات التجارية اللي كانت ظاهرة على بوردات «متوافقة» اتعملها blur. لما تصوّر بضاعتك الحقيقية استبدل الصور من لوحة الإدارة.
+- **المنتجات الحالية بيانات تجريبية**: راجع الأسعار والكميات، وماتكتبش «أصلي» على منتج غير أصلي.
 - راجع الأسعار والكميات حسب المخزون الفعلي.
 - `NEXTAUTH_SECRET` لازم يكون قيمة عشوائية طويلة: `openssl rand -base64 32`.
 
@@ -105,6 +119,6 @@ uploads/             الصور اللي بيرفعها البائعين وال�
 
 ## English summary
 
-Netrixo is a student marketplace built with Next.js 15, Prisma 7 and MySQL. It ships with six languages (Arabic RTL by default), an electronics-first home page, a full shop and checkout (cash on delivery, InstaPay, mobile wallets), a seller programme with admin approval of stores and products, and admin and seller dashboards.
+Netrixo is a student marketplace built with Next.js 15, Prisma 7 and PostgreSQL, deployable to Vercel. It ships with six languages (Arabic RTL by default), an electronics-first home page, a full shop and checkout (cash on delivery, InstaPay, mobile wallets), a seller programme with admin approval of stores and products, and admin and seller dashboards.
 
 Quick start: `cp .env.example .env`, edit it, then `npm install && npm run setup && npm run build && npm start`. With Docker: `docker compose up -d --build`.

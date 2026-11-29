@@ -29,10 +29,11 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   returnWindowDays: 14,
   defaultCommission: 10,
   codEnabled: true,
-  instapayEnabled: true,
-  walletEnabled: true,
-  instapayHandle: process.env.NEXT_PUBLIC_INSTAPAY_HANDLE ?? "netrixo@instapay",
-  walletNumber: process.env.NEXT_PUBLIC_WALLET_NUMBER ?? "01000000000",
+  // Transfers stay off until the owner enters real InstaPay / wallet details, so nobody is shown a placeholder account.
+  instapayEnabled: !!process.env.NEXT_PUBLIC_INSTAPAY_HANDLE,
+  walletEnabled: !!process.env.NEXT_PUBLIC_WALLET_NUMBER,
+  instapayHandle: process.env.NEXT_PUBLIC_INSTAPAY_HANDLE ?? "",
+  walletNumber: process.env.NEXT_PUBLIC_WALLET_NUMBER ?? "",
   supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE ?? "+20 100 000 0000",
   supportWhatsapp: process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP ?? "201000000000",
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "support@netrixo.com",
@@ -62,6 +63,6 @@ export function shippingFor(subtotal: number, s: StoreSettings, governorate?: st
 
 export function enabledPayments(s: StoreSettings) {
   return (["COD", "INSTAPAY", "WALLET"] as const).filter((m) =>
-    m === "COD" ? s.codEnabled : m === "INSTAPAY" ? s.instapayEnabled : s.walletEnabled
+    m === "COD" ? s.codEnabled : m === "INSTAPAY" ? s.instapayEnabled && !!s.instapayHandle : s.walletEnabled && !!s.walletNumber
   );
 }

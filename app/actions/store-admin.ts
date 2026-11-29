@@ -88,6 +88,8 @@ export async function saveSettings(_: FormState, formData: FormData): Promise<Fo
     });
   if (!parsed.success) return { error: `${t.common.somethingWrong} (${parsed.error.issues[0].path.join(".")})` };
   if (!parsed.data.codEnabled && !parsed.data.instapayEnabled && !parsed.data.walletEnabled) return { error: t.common.somethingWrong };
+  if (parsed.data.instapayEnabled && parsed.data.instapayHandle.length < 3) return { error: `${t.common.somethingWrong} (${t.x.settings.instapayHandle})` };
+  if (parsed.data.walletEnabled && parsed.data.walletNumber.length < 8) return { error: `${t.common.somethingWrong} (${t.x.settings.walletNumber})` };
   const rates: StoreSettings["shippingRates"] = {};
   for (const g of GOVERNORATES) {
     const v = String(formData.get(`rate_${g}`) ?? "").trim();
