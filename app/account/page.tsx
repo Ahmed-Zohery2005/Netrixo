@@ -29,7 +29,10 @@ export default async function AccountPage() {
     <div className="container pt-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="font-display text-3xl font-semibold">{t.account.title}</h1>
-        <Link href="/account/security" className="btn-ghost btn-sm">{t.nav.security}</Link>
+        <div className="flex gap-2">
+          <Link href="/account/addresses" className="btn-ghost btn-sm">{t.x.nav.addresses}</Link>
+          <Link href="/account/security" className="btn-ghost btn-sm">{t.nav.security}</Link>
+        </div>
       </div>
       <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
         <section>

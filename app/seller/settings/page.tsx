@@ -8,7 +8,7 @@ export default async function SellerSettings() {
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold mb-5">{t.dashboard.settings}</h1>
-      <StoreSettingsForm v={{ storeName: seller.storeName, phone: seller.phone, city: seller.city, description: seller.description ?? "", logo: seller.logo ?? "", slug: seller.slug }} />
+      <StoreSettingsForm v={{ storeName: seller.storeName, phone: seller.phone, city: seller.city, description: seller.description ?? "", logo: seller.logo ?? "", slug: seller.slug, governorate: seller.governorate ?? "", pickupAddress: seller.pickupAddress ?? "", payoutMethod: seller.payoutMethod ?? "", payoutDetails: seller.payoutDetails ?? "" }} />
     </div>
   );
 }

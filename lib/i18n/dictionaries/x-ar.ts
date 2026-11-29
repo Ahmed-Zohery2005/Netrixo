@@ -256,6 +256,7 @@ export const xAr: XDictionary = {
     mailOff: "الإيميل لسه مش متفعّل على المتجر. كلّم الدعم عشان نغيّرلك كلمة السر.",
   },
   seller2: {
+    commission: "عمولة نتريسكو",
     pickupAddress: "عنوان الاستلام (المكان اللي المندوب بيستلم منه منتجاتك)",
     governorate: "المحافظة",
     payoutMethod: "إزاي نحوّلك فلوسك",

@@ -255,6 +255,7 @@ export const xEn = {
     mailOff: "E-mail isn't set up on this store yet. Contact support to reset your password.",
   },
   seller2: {
+    commission: "Netrixo commission",
     pickupAddress: "Pickup address (where couriers collect your items)",
     governorate: "Governorate",
     payoutMethod: "How we pay you",

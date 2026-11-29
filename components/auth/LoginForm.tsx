@@ -56,7 +56,10 @@ export default function LoginForm() {
             <input id="email" name="email" type="email" dir="ltr" autoComplete="username" required className="field h-11 text-start" />
           </div>
           <div>
-            <label htmlFor="password" className="label">{t.auth.password}</label>
+            <div className="flex items-baseline justify-between gap-2">
+              <label htmlFor="password" className="label">{t.auth.password}</label>
+              <Link href="/forgot-password" className="text-sm link">{t.x.reset.forgot}</Link>
+            </div>
             <input id="password" name="password" type="password" dir="ltr" autoComplete="current-password" required className="field h-11 text-start" />
           </div>
         </>
