@@ -9,7 +9,7 @@ export const ar: BaseDictionary = {
   common: {
     currency: "ج.م",
     search: "بحث",
-    searchPlaceholder: "ابحث عن أردوينو، حساسات، لابتوب، شنطة…",
+    searchPlaceholder: "ابحث باسم القطعة أو رقمها: ESP32، HC-SR04، لابتوب…",
     seeAll: "عرض الكل",
     addToCart: "أضف للسلة",
     added: "اتضاف للسلة",

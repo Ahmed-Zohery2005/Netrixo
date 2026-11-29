@@ -10,7 +10,7 @@ import { getDictionary } from "@/lib/i18n/server";
 import { notify, notifyTeam } from "@/lib/notify";
 import { getSettings } from "@/lib/settings";
 
-export const RETURN_REASONS = ["DAMAGED", "WRONG_ITEM", "NOT_AS_DESCRIBED", "CHANGED_MIND", "OTHER"] as const;
+const RETURN_REASONS = ["DAMAGED", "WRONG_ITEM", "NOT_AS_DESCRIBED", "CHANGED_MIND", "OTHER"] as const;
 export type ReturnFormState = { ok?: boolean; error?: string };
 
 export async function requestReturn(_: ReturnFormState, formData: FormData): Promise<ReturnFormState> {

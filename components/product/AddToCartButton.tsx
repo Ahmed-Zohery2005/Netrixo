@@ -37,8 +37,8 @@ export default function AddToCartButton({
         aria-label={t.common.addToCart}
         title={t.common.addToCart}
         className={cn(
-          "h-10 w-10 shrink-0 rounded-[10px] grid place-items-center bg-ink text-white hover:bg-brand transition-colors disabled:bg-line disabled:text-ink-mute",
-          className
+          "shrink-0 grid place-items-center transition-colors disabled:bg-line disabled:text-ink-mute disabled:border-line",
+          className ?? "h-10 w-10 rounded-[10px] bg-ink text-white hover:bg-brand"
         )}
       >
         <LuPlus className="h-5 w-5" />

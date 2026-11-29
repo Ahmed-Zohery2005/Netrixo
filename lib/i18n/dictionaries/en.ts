@@ -7,7 +7,7 @@ export const en = {
   common: {
     currency: "EGP",
     search: "Search",
-    searchPlaceholder: "Search for Arduino, sensors, laptops, backpacks…",
+    searchPlaceholder: "Search by part name or number: ESP32, HC-SR04, laptop…",
     seeAll: "See all",
     addToCart: "Add to cart",
     added: "Added to cart",

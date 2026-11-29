@@ -15,6 +15,8 @@ export const cardSelect = {
   compareAtPrice: true,
   mainImage: true,
   stock: true,
+  sku: true,
+  specs: true,
   rating: true,
   ratingCount: true,
   seller: { select: { storeName: true } },
@@ -29,6 +31,9 @@ export type CardProduct = {
   compareAtPrice: number | null;
   image: string;
   stock: number;
+  sku: string | null;
+  /** Two key spec values, e.g. ["ATmega328P", "5V"]. */
+  spec: string[];
   rating: number;
   ratingCount: number;
   store: string | null;
@@ -47,12 +52,22 @@ export function toCard(p: CardRow, locale: Locale): CardProduct {
     compareAtPrice: p.compareAtPrice,
     image: p.mainImage,
     stock: p.stock,
+    sku: p.sku,
+    spec: specLine(p.specs),
     rating: p.rating,
     ratingCount: p.ratingCount,
     store: p.seller?.storeName ?? null,
     category: categoryName(p.category, locale),
     group: p.category.group,
   };
+}
+
+function specLine(specs: unknown): string[] {
+  if (!Array.isArray(specs)) return [];
+  return specs
+    .slice(0, 2)
+    .map((s) => (s && typeof s === "object" && "value" in s ? String((s as { value: unknown }).value) : ""))
+    .filter(Boolean);
 }
 
 export const liveProduct = {

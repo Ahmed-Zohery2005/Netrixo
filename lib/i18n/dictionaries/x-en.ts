@@ -1,7 +1,7 @@
 /** Strings added in v3: store operations, finance, returns, coupons, addresses and the new storefront. */
 export const xEn = {
   home: {
-    chip: "Graduation-project season: order before 15 December and it arrives before your defence",
+    chip: "Graduation-project season: get your parts early, delivered to your faculty",
     heroA: "Every part for your project,",
     heroB: "from the first LED to the robot.",
     heroText: "Electronics for engineering and CS students, with a datasheet and ready code for every part, delivered to your faculty or dorm.",
@@ -45,7 +45,16 @@ export const xEn = {
     deliverTitle: "Deliver students' orders in your area",
     deliverText: "Choose the governorates you cover, see nearby orders and quote your price on each one.",
     deliverCta: "Apply as a courier",
-    trust: ["Delivery to every governorate", "Cash on delivery or InstaPay", "Genuine parts, 14-day returns"],
+    guideRows: [
+      { name: "Arduino UNO", slug: "arduino-uno-r3-compatible", cpu: "ATmega328P, 16 MHz", memory: "32 KB flash, 2 KB RAM", link: "USB only", best: "Your first circuits, sensors and motors, and most lab assignments" },
+      { name: "ESP32", slug: "esp32-devkit-v1", cpu: "2 cores, 240 MHz", memory: "4 MB flash, 520 KB RAM", link: "Wi-Fi + Bluetooth", best: "IoT, phone-controlled projects and anything that talks to the internet" },
+      { name: "Raspberry Pi 4", slug: "raspberry-pi-4-4gb", cpu: "4 cores, 1.5 GHz", memory: "4 GB RAM, microSD", link: "Wi-Fi, Bluetooth, Ethernet, HDMI", best: "Linux, cameras and computer vision, small servers" },
+    ],
+    view: "View",
+    banners: "Study and style",
+    sellPoints: ["Your own store page", "We handle delivery", "Earnings tracked in your dashboard"],
+    deliverPoints: ["Choose your areas", "Quote your own price", "Paid per delivery"],
+    trust: ["Delivery to every governorate", "Cash on delivery or InstaPay", "Tested parts, easy returns"],
   },
   addresses: {
     title: "My addresses",

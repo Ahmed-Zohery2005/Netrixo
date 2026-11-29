@@ -13,6 +13,12 @@ const NEXT: Record<string, ("APPROVED" | "REJECTED" | "RECEIVED" | "REFUNDED")[]
   RECEIVED: ["REFUNDED"],
 };
 
+/** The line's share of the order after its discount code, so a refund never exceeds what was actually paid for it. */
+function suggestedRefund(line: number, subtotal: number, discount: number) {
+  if (subtotal <= 0 || discount <= 0) return line;
+  return Math.round(line * (1 - discount / subtotal));
+}
+
 export default async function AdminReturns({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   await requireTeam("RETURNS");
   const { t, locale } = await getDictionary();
@@ -24,7 +30,7 @@ export default async function AdminReturns({ searchParams }: { searchParams: Pro
     orderBy: { createdAt: open ? "asc" : "desc" },
     take: 100,
     include: {
-      order: { select: { id: true, number: true, fullName: true, phone: true, paymentMethod: true } },
+      order: { select: { id: true, number: true, fullName: true, phone: true, paymentMethod: true, subtotal: true, discount: true } },
       orderItem: { select: { title: true, image: true, price: true, seller: { select: { storeName: true } } } },
     },
   });
@@ -66,7 +72,7 @@ export default async function AdminReturns({ searchParams }: { searchParams: Pro
                   {n === "REFUNDED" && (
                     <div>
                       <label className="label text-xs" htmlFor={`amt-${x.id}`}>{r.refundAmount}</label>
-                      <input id={`amt-${x.id}`} name="amount" type="number" min={0} max={x.orderItem.price * x.quantity} defaultValue={x.orderItem.price * x.quantity} className="field h-9 w-32" />
+                      <input id={`amt-${x.id}`} name="amount" type="number" min={0} max={x.orderItem.price * x.quantity} defaultValue={suggestedRefund(x.orderItem.price * x.quantity, x.order.subtotal, x.order.discount)} className="field h-9 w-32" />
                     </div>
                   )}
                   {(n === "REJECTED" || n === "APPROVED") && <input name="note" placeholder={r.note} maxLength={500} className="field h-9 w-56" />}

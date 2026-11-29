@@ -14,6 +14,7 @@ import { categoryName, productImages, productSpecs, productText } from "@/lib/ca
 import { prisma } from "@/lib/db";
 import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
+import { getSettings } from "@/lib/settings";
 import { formatDate } from "@/lib/money";
 import { getCards, liveProduct } from "@/lib/queries";
 import { discountPercent } from "@/lib/utils";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const [{ t, locale }, user] = await Promise.all([getDictionary(), getCurrentUser()]);
+  const [{ t, locale }, user, settings] = await Promise.all([getDictionary(), getCurrentUser(), getSettings()]);
   const p = await load(slug);
   if (!p) notFound();
 
@@ -121,11 +122,11 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <ul className="mt-6 panel divide-y divide-line">
-            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuTruck className="h-5 w-5 text-solder" /> {t.product.delivery}</li>
-            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuBanknote className="h-5 w-5 text-solder" /> {t.product.cod}</li>
-            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuRotateCcw className="h-5 w-5 text-solder" /> {t.product.returns}</li>
+            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuTruck className="h-5 w-5 text-copper" /> {t.product.delivery}</li>
+            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuBanknote className="h-5 w-5 text-copper" /> {t.product.cod}</li>
+            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuRotateCcw className="h-5 w-5 text-copper" /> {t.product.returns.replace("14", String(settings.returnWindowDays))}</li>
             <li className="flex items-center gap-3 p-3.5 text-[15px]">
-              <LuStore className="h-5 w-5 text-solder" />
+              <LuStore className="h-5 w-5 text-copper" />
               {p.seller ? (
                 <span>
                   {fmt(t.common.soldBy, { store: p.seller.storeName })} ·{" "}

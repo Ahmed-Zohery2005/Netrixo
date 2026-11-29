@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LuChevronDown, LuMenu, LuX } from "react-icons/lu";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { cn } from "@/lib/utils";
 import LocaleSwitcher from "./LocaleSwitcher";
 
 export type NavCategory = { slug: string; name: string; group: "HARDWARE" | "STUDY" | "STYLE" };
@@ -19,60 +20,61 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
   useEffect(() => setDrawer(false), [pathname]);
 
   const byGroup = (g: (typeof GROUPS)[number]) => categories.filter((c) => c.group === g);
+  const search = useSearchParams();
+  const active = (g: (typeof GROUPS)[number]) =>
+    pathname === "/shop" && (search.get("group") === g || byGroup(g).some((c) => c.slug === search.get("category")));
 
   return (
-    <nav className="border-t border-line bg-white" aria-label={t.nav.allCategories}>
-      <div className="container flex items-center gap-1 h-12">
+    <nav className="bg-paper border-y border-line" aria-label={t.nav.allCategories}>
+      <div className="container flex items-center gap-1 h-[52px]">
         <button
           type="button"
-          className="lg:hidden inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-paper text-sm font-medium"
+          className="lg:hidden inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-white border border-line text-sm font-medium"
           onClick={() => setDrawer(true)}
         >
           <LuMenu className="h-4 w-4" /> {t.nav.allCategories}
         </button>
 
-        <ul className="hidden lg:flex items-center gap-1 min-w-0">
-          {GROUPS.map((g) => (
-            <li key={g} className="relative group/menu">
+        <ul className="hidden lg:flex items-stretch gap-6 h-full min-w-0 text-[14px]">
+          <li className="relative group/menu flex">
+            <Link
+              href="/shop?group=HARDWARE"
+              className={cn(
+                "inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-brand border-b-[3px] pt-[3px]",
+                active("HARDWARE") ? "border-copper" : "border-transparent hover:border-copper/60"
+              )}
+            >
+              {t.nav.hardware}
+              <LuChevronDown className="h-3.5 w-3.5 opacity-70" />
+            </Link>
+            <Menu items={byGroup("HARDWARE")} all={`/shop?group=HARDWARE`} label={t.common.seeAll} />
+          </li>
+          {byGroup("HARDWARE")
+            .filter((c) => c.slug !== "kits")
+            .slice(0, 5)
+            .map((c) => (
+              <li key={c.slug} className="hidden xl:flex">
+                <Link href={`/shop?category=${c.slug}`} className="inline-flex items-center whitespace-nowrap text-ink hover:text-brand">{c.name}</Link>
+              </li>
+            ))}
+          <li className="flex items-center" aria-hidden><span className="h-[18px] w-px bg-line" /></li>
+          {(["STUDY", "STYLE"] as const).map((g) => (
+            <li key={g} className="relative group/menu flex">
               <Link
                 href={`/shop?group=${g}`}
-                className={
-                  g === "HARDWARE"
-                    ? "inline-flex items-center gap-2 h-9 px-3.5 rounded-lg whitespace-nowrap bg-solder text-white font-display text-[15px] font-medium hover:bg-solder-mid"
-                    : "inline-flex items-center gap-1.5 h-9 px-3 rounded-lg whitespace-nowrap font-display text-[15px] text-ink hover:bg-paper"
-                }
+                className={cn("inline-flex items-center gap-1 whitespace-nowrap text-ink border-b-[3px] pt-[3px] hover:text-brand", active(g) ? "border-copper" : "border-transparent")}
               >
-                {g === "HARDWARE" && <span className="h-2 w-2 rounded-full bg-copper-light animate-led" aria-hidden />}
-                {g === "HARDWARE" ? t.nav.hardware : t.groups[g]}
-                <LuChevronDown className="h-3.5 w-3.5 opacity-70 transition-transform group-hover/menu:rotate-180" />
+                {t.groups[g]}
+                <LuChevronDown className="h-3.5 w-3.5 opacity-60" />
               </Link>
-              <div className="invisible opacity-0 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100 transition-opacity absolute start-0 top-full pt-2 z-40">
-                <div className="panel shadow-xl shadow-ink/10 p-2 w-64">
-                  {byGroup(g).map((c) => (
-                    <Link key={c.slug} href={`/shop?category=${c.slug}`} className="block px-3 py-2 rounded-lg text-[15px] hover:bg-paper">
-                      {c.name}
-                    </Link>
-                  ))}
-                  <Link href={`/shop?group=${g}`} className="block px-3 py-2 mt-1 rounded-lg text-sm text-brand hover:bg-brand-tint">
-                    {t.common.seeAll}
-                  </Link>
-                </div>
-              </div>
+              <Menu items={byGroup(g)} all={`/shop?group=${g}`} label={t.common.seeAll} />
             </li>
           ))}
-          <li className="hidden xl:flex ms-2 ps-3 border-s border-line items-center gap-1 min-w-0 overflow-hidden">
-            {byGroup("HARDWARE")
-              .slice(0, 4)
-              .map((c) => (
-                <Link key={c.slug} href={`/shop?category=${c.slug}`} className="h-9 px-2.5 inline-flex items-center rounded-lg whitespace-nowrap text-sm text-ink-soft hover:text-ink hover:bg-paper">
-                  {c.name}
-                </Link>
-              ))}
-          </li>
         </ul>
 
-        <Link href="/sell" className="ms-auto hidden md:inline-flex shrink-0 whitespace-nowrap items-center h-9 px-3 text-sm font-medium text-copper hover:text-ink">
-          {t.nav.sellOnNetrixo}
+        <Link href="/shop?category=kits" className="ms-auto hidden md:inline-flex shrink-0 whitespace-nowrap items-center gap-2 h-9 px-3 rounded-lg text-sm font-medium bg-brand text-white hover:bg-brand-dark">
+          <span className="h-2 w-2 rounded-full bg-copper-light" aria-hidden />
+          {t.x.home.buildKit}
         </Link>
       </div>
 
@@ -88,7 +90,7 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
             </div>
             {GROUPS.map((g) => (
               <div key={g} className="p-4 border-b border-line">
-                <Link href={`/shop?group=${g}`} className={`font-display font-semibold ${g === "HARDWARE" ? "text-solder" : ""}`}>
+                <Link href={`/shop?group=${g}`} className={`font-display font-semibold ${g === "HARDWARE" ? "text-brand" : ""}`}>
                   {g === "HARDWARE" ? t.nav.hardware : t.groups[g]}
                 </Link>
                 <ul className="mt-2 grid grid-cols-2 gap-1">
@@ -111,5 +113,20 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
         </div>
       )}
     </nav>
+  );
+}
+
+function Menu({ items, all, label }: { items: NavCategory[]; all: string; label: string }) {
+  return (
+    <div className="invisible opacity-0 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100 transition-opacity absolute start-0 top-full pt-1 z-40">
+      <div className="panel shadow-xl shadow-ink/10 p-2 w-64">
+        {items.map((c) => (
+          <Link key={c.slug} href={`/shop?category=${c.slug}`} className="block px-3 py-2 rounded-lg text-[15px] hover:bg-paper">
+            {c.name}
+          </Link>
+        ))}
+        <Link href={all} className="block px-3 py-2 mt-1 rounded-lg text-sm text-brand hover:bg-brand-tint">{label}</Link>
+      </div>
+    </div>
   );
 }
