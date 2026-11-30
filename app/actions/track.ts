@@ -1,6 +1,7 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
+import { grantOrderAccess } from "@/lib/order-access";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
@@ -14,8 +15,6 @@ export async function trackOrder(_: { error?: boolean }, formData: FormData): Pr
   if (!number || !phone) return { error: true };
   const order = await prisma.order.findFirst({ where: { number, phone }, select: { number: true } });
   if (!order) return { error: true };
-  (await cookies()).set("nx_last_order", order.number, {
-    httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30, secure: process.env.NODE_ENV === "production",
-  });
+  await grantOrderAccess(order.number);
   redirect(`/order/${order.number}`);
 }

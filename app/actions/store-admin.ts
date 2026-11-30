@@ -13,6 +13,8 @@ import { courierBalance, sellerBalance } from "@/lib/finance";
 
 export type FormState = { ok?: boolean; error?: string };
 
+class PayoutError extends Error {}
+
 /* ---------- discount codes ---------- */
 
 export async function saveCoupon(_: FormState, formData: FormData): Promise<FormState> {
@@ -121,32 +123,44 @@ export async function recordPayout(_: FormState, formData: FormData): Promise<Fo
     .safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: t.common.somethingWrong };
   const d = parsed.data;
+  // Checking the balance and writing the payout has to be one serialised step.
+  // Read-then-write let two quick submissions both see the same balance and pay
+  // it out twice, so the row is locked for the length of the transaction.
   let notifyUser: string | null = null;
-  if (d.target === "SELLER") {
-    const seller = await prisma.seller.findUnique({ where: { id: d.targetId } });
-    if (!seller) return { error: t.common.somethingWrong };
-    const bal = await sellerBalance(seller.id);
-    if (d.amount > bal.available) return { error: t.x.finance.exceeds };
-    notifyUser = seller.userId;
-  } else {
-    const courier = await prisma.courier.findUnique({ where: { userId: d.targetId } });
-    if (!courier) return { error: t.common.somethingWrong };
-    const bal = await courierBalance(d.targetId);
-    if (d.amount > bal.available) return { error: t.x.finance.exceeds };
-    notifyUser = d.targetId;
+  let p: { id: string };
+  try {
+    p = await prisma.$transaction(async (tx) => {
+      let available: number;
+      if (d.target === "SELLER") {
+        const locked = await tx.$queryRaw<{ id: string; userId: string }[]>`SELECT "id", "userId" FROM "Seller" WHERE "id" = ${d.targetId} FOR UPDATE`;
+        if (locked.length === 0) throw new PayoutError(t.common.somethingWrong);
+        notifyUser = locked[0].userId;
+        available = (await sellerBalance(d.targetId, tx)).available;
+      } else {
+        const locked = await tx.$queryRaw<{ id: string }[]>`SELECT "id" FROM "Courier" WHERE "userId" = ${d.targetId} FOR UPDATE`;
+        if (locked.length === 0) throw new PayoutError(t.common.somethingWrong);
+        notifyUser = d.targetId;
+        available = (await courierBalance(d.targetId, tx)).available;
+      }
+      if (d.amount > available) throw new PayoutError(t.x.finance.exceeds);
+      return tx.payout.create({
+        data: {
+          target: d.target,
+          sellerId: d.target === "SELLER" ? d.targetId : null,
+          courierId: d.target === "COURIER" ? d.targetId : null,
+          amount: d.amount,
+          method: d.method,
+          reference: d.reference || null,
+          note: d.note || null,
+          createdById: me.id,
+        },
+        select: { id: true },
+      });
+    });
+  } catch (e) {
+    if (e instanceof PayoutError) return { error: e.message };
+    throw e;
   }
-  const p = await prisma.payout.create({
-    data: {
-      target: d.target,
-      sellerId: d.target === "SELLER" ? d.targetId : null,
-      courierId: d.target === "COURIER" ? d.targetId : null,
-      amount: d.amount,
-      method: d.method,
-      reference: d.reference || null,
-      note: d.note || null,
-      createdById: me.id,
-    },
-  });
   if (notifyUser) await notify(notifyUser, "payoutSent", { amount: `${d.amount} EGP`, method: d.method, ref: d.reference ?? "" }, d.target === "SELLER" ? "/seller/earnings" : "/courier/earnings");
   await audit(me.id, "finance.payout", p.id, { target: d.target, targetId: d.targetId, amount: d.amount, method: d.method });
   revalidatePath("/admin/finance");

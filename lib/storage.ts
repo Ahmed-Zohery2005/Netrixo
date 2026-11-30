@@ -24,6 +24,4 @@ export async function storeImage(buf: Buffer, ext: string, mime: string): Promis
 }
 
 /** Accepts image URLs produced by storeImage or shipped with the site. */
-export function isStoredImageUrl(url: string) {
-  return url.startsWith("/uploads/") || url.startsWith("/img/") || /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//.test(url);
-}
+export { isStoredImageUrl } from "@/lib/uploads";

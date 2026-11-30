@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LuCircleCheck, LuPrinter } from "react-icons/lu";
@@ -7,6 +6,7 @@ import { CancelOrderButton, PaymentRefForm, ReturnRequestForm } from "@/componen
 import FeeApproval from "@/components/order/FeeApproval";
 import OrderSummary from "@/components/order/OrderSummary";
 import { getCurrentUser, getFreshUser } from "@/lib/auth";
+import { guestOrderNumber } from "@/lib/order-access";
 import { prisma } from "@/lib/db";
 import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
@@ -26,7 +26,7 @@ export default async function OrderPage({
 }) {
   const { number } = await params;
   const { placed } = await searchParams;
-  const [{ t, locale }, user, store, settings] = await Promise.all([getDictionary(), getCurrentUser(), cookies(), getSettings()]);
+  const [{ t, locale }, user, guest, settings] = await Promise.all([getDictionary(), getCurrentUser(), guestOrderNumber(), getSettings()]);
   const order = await prisma.order.findUnique({
     where: { number },
     include: {
@@ -36,8 +36,9 @@ export default async function OrderPage({
     },
   });
   if (!order) notFound();
-  const isCustomer = (user && order.userId === user.id) || store.get("nx_last_order")?.value === order.number;
-  const isTeam = !!user && (user.role === "OWNER" || user.role === "STAFF") && can(await getFreshUser(), "ORDERS");
+  const isCustomer = (user && order.userId === user.id) || guest === order.number;
+  const staff = user && (user.role === "OWNER" || user.role === "STAFF") ? await getFreshUser() : null;
+  const isTeam = !!staff && staff.totpEnabled && can(staff, "ORDERS");
   if (!isCustomer && !isTeam) notFound();
 
   const x = t.x;

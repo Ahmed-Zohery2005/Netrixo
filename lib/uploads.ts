@@ -13,3 +13,17 @@ export function sniffImage(buf: Buffer): { ext: string; mime: string } | null {
 }
 
 export const MIME_BY_EXT: Record<string, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+
+/**
+ * Images the store itself serves: an upload, a file shipped with the site, or
+ * our Vercel Blob bucket. Anything else would let a seller point the catalogue
+ * at a host we do not control, which leaks every visitor's IP to that host and
+ * lets the picture be swapped after a product has been approved.
+ */
+export function isStoredImageUrl(url: string) {
+  return (
+    url.startsWith("/uploads/") ||
+    url.startsWith("/img/") ||
+    /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/[^\s]*$/.test(url)
+  );
+}

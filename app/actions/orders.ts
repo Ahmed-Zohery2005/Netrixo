@@ -15,6 +15,7 @@ import { enabledPayments, getSettings, shippingFor } from "@/lib/settings";
 import { orderNumber } from "@/lib/utils";
 import { GOVERNORATES } from "@/lib/governorates";
 import { checkCoupon, EG_PHONE, normalizePhone, orderTotal, releaseCoupon, restock } from "@/lib/order-logic";
+import { grantOrderAccess, guestOrderNumber } from "@/lib/order-access";
 import { formatPrice } from "@/lib/money";
 import { sendMail, siteUrl } from "@/lib/mail";
 
@@ -67,11 +68,17 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
     items: z.array(z.object({ id: z.string().min(1), quantity: z.number().int().min(1).max(50) })).min(1).max(50),
   });
 
+  // Cap the payload before zod sees it: server actions accept megabytes, and a
+  // huge array would be walked element by element before the .max(50) applies.
   let items: unknown = [];
-  try {
-    items = JSON.parse(String(formData.get("items") ?? "[]"));
-  } catch {
-    items = [];
+  const rawItems = String(formData.get("items") ?? "[]");
+  if (rawItems.length <= 20_000) {
+    try {
+      const parsedItems: unknown = JSON.parse(rawItems);
+      if (Array.isArray(parsedItems) && parsedItems.length <= 50) items = parsedItems;
+    } catch {
+      items = [];
+    }
   }
   const parsed = schema.safeParse({
     fullName: formData.get("fullName") ?? "",
@@ -186,8 +193,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
     });
 
     const { order: created, sellerUsers } = result;
-    const store = await cookies();
-    store.set("nx_last_order", created.number, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30, secure: process.env.NODE_ENV === "production" });
+    await grantOrderAccess(created.number);
 
     await Promise.allSettled([
       user ? notify(user.id, "orderPlaced", { number: created.number }, `/order/${created.number}`) : Promise.resolve(),
@@ -208,16 +214,17 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
 }
 
 async function ownsOrder(number: string) {
-  const [user, store] = await Promise.all([getCurrentUser(), cookies()]);
+  const [user, guest] = await Promise.all([getCurrentUser(), guestOrderNumber()]);
   const order = await prisma.order.findUnique({ where: { number }, include: { items: true } });
   if (!order) return null;
-  const allowed = (user && order.userId === user.id) || store.get("nx_last_order")?.value === order.number;
+  const allowed = (user && order.userId === user.id) || guest === order.number;
   return allowed ? { order, user } : null;
 }
 
 /** Customer cancels before pickup. Stock and the discount code are released. */
 export async function cancelOrder(number: string, reason?: string): Promise<{ ok: boolean; error?: string }> {
   const { t } = await getDictionary();
+  if (!(await rateLimit(`cancel:${await clientIp()}`, 10, 10 * 60_000))) return { ok: false, error: t.checkout.errors.rate };
   const own = await ownsOrder(number);
   if (!own) return { ok: false };
   const { order, user } = own;
@@ -249,6 +256,7 @@ export async function cancelOrder(number: string, reason?: string): Promise<{ ok
 
 /** Customer sends the InstaPay / wallet transfer reference. */
 export async function submitPaymentRef(number: string, ref: string): Promise<{ ok: boolean }> {
+  if (!(await rateLimit(`payref:${await clientIp()}`, 10, 10 * 60_000))) return { ok: false };
   const own = await ownsOrder(number);
   if (!own) return { ok: false };
   const clean = ref.trim().slice(0, 80);

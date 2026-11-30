@@ -37,7 +37,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/(admin|seller|courier|account)(.*)",
+        source: "/(admin|seller|courier|account|order|notifications)(.*)",
         headers: [{ key: "Cache-Control", value: "no-store" }],
       },
     ];

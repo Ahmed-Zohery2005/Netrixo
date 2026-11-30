@@ -1,10 +1,7 @@
 import { z } from "zod";
+import { isStoredImageUrl } from "@/lib/uploads";
 
-const imageUrl = z
-  .string()
-  .trim()
-  .max(190)
-  .refine((v) => v.startsWith("/uploads/") || v.startsWith("/img/") || /^https:\/\/[^\s]+$/.test(v), "invalid image");
+const imageUrl = z.string().trim().max(190).refine(isStoredImageUrl, "invalid image");
 
 export const productInput = z.object({
   title: z.string().trim().min(3).max(180),
@@ -24,9 +21,15 @@ export const productInput = z.object({
 
 export type ProductInput = z.infer<typeof productInput>;
 
-function json<T>(raw: FormDataEntryValue | null, fallback: T): T {
+/** Parses a JSON field, refusing oversized payloads before any validation runs. */
+function json<T>(raw: FormDataEntryValue | null, fallback: T, maxLength = 20_000, maxItems = 60): T {
+  if (!raw) return fallback;
+  const text = String(raw);
+  if (text.length > maxLength) return fallback;
   try {
-    return raw ? (JSON.parse(String(raw)) as T) : fallback;
+    const value = JSON.parse(text);
+    if (Array.isArray(value) && value.length > maxItems) return fallback;
+    return value as T;
   } catch {
     return fallback;
   }

@@ -8,6 +8,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n/server";
 import { notifyTeam } from "@/lib/notify";
+import { rateLimit } from "@/lib/rate-limit";
+import { isStoredImageUrl } from "@/lib/uploads";
 import { randomSuffix, slugify } from "@/lib/utils";
 
 export type SellerFormState = { ok?: boolean; error?: string };
@@ -16,6 +18,7 @@ export async function applySeller(_: SellerFormState, formData: FormData): Promi
   const { t } = await getDictionary();
   const user = await getCurrentUser();
   if (!user) return { error: t.sell.loginFirst };
+  if (!(await rateLimit(`apply-seller:${user.id}`, 5, 60 * 60_000))) return { error: t.checkout.errors.rate };
 
   const parsed = z
     .object({
@@ -69,7 +72,7 @@ export async function updateStore(_: SellerFormState, formData: FormData): Promi
       phone: z.string().trim().min(8).max(20),
       city: z.string().trim().min(2).max(80),
       description: z.string().trim().max(1500).optional(),
-      logo: z.string().trim().max(190).optional(),
+      logo: z.string().trim().max(190).refine(isStoredImageUrl, "invalid image").optional(),
       governorate: z.enum(GOVERNORATES).optional(),
       pickupAddress: z.string().trim().max(400).optional(),
       payoutMethod: z.enum(["INSTAPAY", "WALLET", "BANK", "CASH"]).optional(),

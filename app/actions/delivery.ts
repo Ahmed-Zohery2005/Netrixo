@@ -1,6 +1,5 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { audit } from "@/lib/audit";
@@ -9,6 +8,8 @@ import { prisma } from "@/lib/db";
 import { GOVERNORATES } from "@/lib/governorates";
 import { getDictionary } from "@/lib/i18n/server";
 import { notify, notifyTeam } from "@/lib/notify";
+import { guestOrderNumber } from "@/lib/order-access";
+import { rateLimit } from "@/lib/rate-limit";
 import { orderTotal, readiness } from "@/lib/order-logic";
 import { sendMail, siteUrl } from "@/lib/mail";
 import { fmt } from "@/lib/i18n/format";
@@ -38,6 +39,7 @@ export async function applyCourier(_: CourierFormState, formData: FormData): Pro
   const user = await getCurrentUser();
   if (!user) return { error: t.sell.loginFirst };
   if (user.role === "OWNER" || user.role === "STAFF" || user.role === "SELLER") return { error: t.common.somethingWrong };
+  if (!(await rateLimit(`apply-courier:${user.id}`, 5, 60 * 60_000))) return { error: t.checkout.errors.rate };
 
   const parsed = z
     .object({
@@ -234,10 +236,10 @@ export async function unassignCourier(orderId: string): Promise<Result> {
 /* ---------------- customer: approve the delivery fee ---------------- */
 
 export async function respondToFee(orderNumber: string, approve: boolean): Promise<Result> {
-  const [user, store] = await Promise.all([getCurrentUser(), cookies()]);
+  const [user, guest] = await Promise.all([getCurrentUser(), guestOrderNumber()]);
   const order = await prisma.order.findUnique({ where: { number: orderNumber } });
   if (!order) return { ok: false };
-  const allowed = (user && order.userId === user.id) || store.get("nx_last_order")?.value === order.number;
+  const allowed = (user && order.userId === user.id) || guest === order.number;
   if (!allowed || order.deliveryStage !== "AWAITING_CUSTOMER" || order.proposedShipping == null || !order.courierId) return { ok: false };
 
   if (approve) {
@@ -274,6 +276,7 @@ export async function submitOffer(_: CourierFormState, formData: FormData): Prom
   const { t } = await getDictionary();
   const me = await currentCourier();
   if (!me) return { error: t.errors.unauthorized };
+  if (!(await rateLimit(`offer:${me.user.id}`, 60, 10 * 60_000))) return { error: t.checkout.errors.rate };
   const parsed = z
     .object({ orderId: z.string().min(1), price: z.coerce.number().int().min(1).max(100_000), note: z.string().trim().max(300).optional() })
     .safeParse({ orderId: formData.get("orderId"), price: formData.get("price"), note: formData.get("note") || undefined });

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import Logo from "@/components/Logo";
 import PrintButton from "@/components/order/PrintButton";
 import { getCurrentUser, getFreshUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { governorateLabel } from "@/lib/governorates";
+import { guestOrderNumber } from "@/lib/order-access";
 import { getDictionary } from "@/lib/i18n/server";
 import { formatDate, formatPrice } from "@/lib/money";
 import { can } from "@/lib/permissions";
@@ -15,11 +15,12 @@ export const metadata: Metadata = { robots: { index: false } };
 
 export default async function InvoicePage({ params }: { params: Promise<{ number: string }> }) {
   const { number } = await params;
-  const [{ t, locale }, user, store, settings] = await Promise.all([getDictionary(), getCurrentUser(), cookies(), getSettings()]);
+  const [{ t, locale }, user, guest, settings] = await Promise.all([getDictionary(), getCurrentUser(), guestOrderNumber(), getSettings()]);
   const order = await prisma.order.findUnique({ where: { number }, include: { items: { orderBy: { id: "asc" } } } });
   if (!order) notFound();
-  const isCustomer = (user && order.userId === user.id) || store.get("nx_last_order")?.value === order.number;
-  const isTeam = !!user && (user.role === "OWNER" || user.role === "STAFF") && can(await getFreshUser(), "ORDERS");
+  const isCustomer = (user && order.userId === user.id) || guest === order.number;
+  const staff = user && (user.role === "OWNER" || user.role === "STAFF") ? await getFreshUser() : null;
+  const isTeam = !!staff && staff.totpEnabled && can(staff, "ORDERS");
   if (!isCustomer && !isTeam) notFound();
   const inv = t.x.invoice;
   const sep = locale === "ar" ? "، " : ", ";

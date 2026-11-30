@@ -1,6 +1,5 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { audit } from "@/lib/audit";
@@ -8,6 +7,9 @@ import { assertPermission, getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n/server";
 import { notify, notifyTeam } from "@/lib/notify";
+import { headers } from "next/headers";
+import { guestOrderNumber } from "@/lib/order-access";
+import { rateLimit } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
 
 const RETURN_REASONS = ["DAMAGED", "WRONG_ITEM", "NOT_AS_DESCRIBED", "CHANGED_MIND", "OTHER"] as const;
@@ -15,6 +17,8 @@ export type ReturnFormState = { ok?: boolean; error?: string };
 
 export async function requestReturn(_: ReturnFormState, formData: FormData): Promise<ReturnFormState> {
   const { t } = await getDictionary();
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  if (!(await rateLimit(`return:${ip}`, 10, 10 * 60_000))) return { error: t.checkout.errors.rate };
   const parsed = z
     .object({
       number: z.string().min(3).max(40),
@@ -32,10 +36,10 @@ export async function requestReturn(_: ReturnFormState, formData: FormData): Pro
     });
   if (!parsed.success) return { error: t.common.somethingWrong };
   const d = parsed.data;
-  const [user, store, settings] = await Promise.all([getCurrentUser(), cookies(), getSettings()]);
+  const [user, guest, settings] = await Promise.all([getCurrentUser(), guestOrderNumber(), getSettings()]);
   const order = await prisma.order.findUnique({ where: { number: d.number }, include: { items: true, returns: true } });
   if (!order) return { error: t.common.somethingWrong };
-  const allowed = (user && order.userId === user.id) || store.get("nx_last_order")?.value === order.number;
+  const allowed = (user && order.userId === user.id) || guest === order.number;
   if (!allowed) return { error: t.errors.unauthorized };
   if (order.status !== "DELIVERED" || !order.deliveredAt) return { error: t.common.somethingWrong };
   if (Date.now() - order.deliveredAt.getTime() > settings.returnWindowDays * 86_400_000) return { error: t.x.returns.expired };

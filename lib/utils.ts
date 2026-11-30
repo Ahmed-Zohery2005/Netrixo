@@ -22,10 +22,19 @@ export function slugify(input: string) {
     .slice(0, 80);
 }
 
+// Exactly 32 characters (no l/o/0/1), so `byte & 31` picks one without bias.
+const SUFFIX_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
+
+/**
+ * Random string from a cryptographic source. Order numbers are built from this
+ * and are treated as unguessable, so Math.random would be a real weakness:
+ * its state is recoverable from a handful of observed outputs.
+ */
 export function randomSuffix(length = 5) {
-  const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(length);
+  globalThis.crypto.getRandomValues(bytes);
   let out = "";
-  for (let i = 0; i < length; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < length; i++) out += SUFFIX_ALPHABET[bytes[i] & 31];
   return out;
 }
 

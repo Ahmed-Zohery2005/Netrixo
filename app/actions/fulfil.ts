@@ -24,7 +24,8 @@ export async function setItemStatus(itemId: string, status: "PREPARING" | "READY
   });
   if (!item) return { ok: false };
   const isSeller = !!item.seller && item.seller.userId === user.id && item.seller.status === "APPROVED";
-  const isTeam = can(user, "ORDERS");
+  // Same bar as assertPermission: a team member without 2FA has no admin powers.
+  const isTeam = user.totpEnabled && can(user, "ORDERS");
   if (!isSeller && !isTeam) return { ok: false };
   if (!["PENDING", "CONFIRMED"].includes(item.order.status) || !NEXT[item.status]?.includes(status)) return { ok: false };
 

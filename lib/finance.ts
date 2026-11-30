@@ -1,22 +1,26 @@
 import "server-only";
+import type { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { lineSplit } from "@/lib/order-logic";
 import { getSettings } from "@/lib/settings";
 
 const OPEN_RETURN = ["REQUESTED", "APPROVED", "RECEIVED"] as const;
 
+/** Either the shared client or an open transaction, so a caller can read inside a lock. */
+type Db = Prisma.TransactionClient | typeof prisma;
+
 /**
  * A seller's money: nets of delivered lines become available once the return window has passed
  * and no return is open on them. Payouts already sent are subtracted.
  */
-export async function sellerBalance(sellerId: string) {
+export async function sellerBalance(sellerId: string, db: Db = prisma) {
   const [settings, items, paid] = await Promise.all([
     getSettings(),
-    prisma.orderItem.findMany({
+    db.orderItem.findMany({
       where: { sellerId, order: { status: { not: "CANCELLED" } } },
       include: { order: { select: { status: true, deliveredAt: true, number: true } }, returns: { select: { status: true } } },
     }),
-    prisma.payout.aggregate({ where: { sellerId, target: "SELLER" }, _sum: { amount: true } }),
+    db.payout.aggregate({ where: { sellerId, target: "SELLER" }, _sum: { amount: true } }),
   ]);
   const windowMs = settings.returnWindowDays * 86_400_000;
   let earned = 0;
@@ -35,10 +39,10 @@ export async function sellerBalance(sellerId: string) {
   return { earned, pending, paid: paidOut, available: Math.max(0, matured - paidOut) };
 }
 
-export async function courierBalance(userId: string) {
+export async function courierBalance(userId: string, db: Db = prisma) {
   const [orders, paid] = await Promise.all([
-    prisma.order.findMany({ where: { courierId: userId, status: "DELIVERED" }, select: { courierFee: true } }),
-    prisma.payout.aggregate({ where: { courierId: userId, target: "COURIER" }, _sum: { amount: true } }),
+    db.order.findMany({ where: { courierId: userId, status: "DELIVERED" }, select: { courierFee: true } }),
+    db.payout.aggregate({ where: { courierId: userId, target: "COURIER" }, _sum: { amount: true } }),
   ]);
   const earned = orders.reduce((s, o) => s + (o.courierFee ?? 0), 0);
   const paidOut = paid._sum.amount ?? 0;
