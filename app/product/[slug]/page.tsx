@@ -17,6 +17,7 @@ import { getDictionary } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/settings";
 import { formatDate } from "@/lib/money";
 import { getCards, liveProduct } from "@/lib/queries";
+import { siteUrl } from "@/lib/site";
 import { discountPercent } from "@/lib/utils";
 
 type Params = Promise<{ slug: string }>;
@@ -58,7 +59,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     getCards(locale, { categoryId: p.categoryId, id: { not: p.id } }, [{ featured: "desc" }, { soldCount: "desc" }], 5),
   ]);
   const item = { id: p.id, slug: p.slug, title: text.title, price: p.price, image: p.mainImage, stock: p.stock };
-  const base = process.env.NEXTAUTH_URL || "";
+  const base = siteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",

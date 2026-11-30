@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { liveProduct } from "@/lib/queries";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const base = siteUrl();
   const [products, categories, stores] = await Promise.all([
     prisma.product.findMany({ where: liveProduct, select: { slug: true, updatedAt: true } }),
     prisma.category.findMany({ select: { slug: true } }),

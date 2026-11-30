@@ -19,9 +19,6 @@ export async function sendMail(to: string, subject: string, text: string) {
   }
 }
 
-export function siteUrl(path = "") {
-  const base = process.env.NEXTAUTH_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-  return base.replace(/\/$/, "") + path;
-}
+export { siteUrl } from "@/lib/site";
 
 export const mailEnabled = () => !!process.env.SMTP_URL;

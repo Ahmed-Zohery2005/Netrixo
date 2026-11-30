@@ -10,10 +10,11 @@ import Providers from "@/components/providers/Providers";
 import { authOptions } from "@/lib/auth";
 import { localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/server";
+import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
-  const base = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const base = siteUrl();
   return {
     metadataBase: new URL(base),
     title: { default: t.meta.title, template: "%s | Netrixo" },
