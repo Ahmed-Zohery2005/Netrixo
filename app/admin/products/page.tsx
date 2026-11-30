@@ -7,6 +7,7 @@ import { ProductStatusBadge } from "@/components/dashboard/ProductStatusBadge";
 import Pagination from "@/components/Pagination";
 import { categoryName } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
+import { getSettings } from "@/lib/settings";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { getDictionary } from "@/lib/i18n/server";
 import { formatPrice } from "@/lib/money";
@@ -21,9 +22,10 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
   const status = STATUSES.find((s) => s === sp.status);
   const q = (sp.q ?? "").trim();
   const page = Math.max(1, Number(sp.page) || 1);
+  const { lowStockThreshold } = await getSettings();
   const where: Prisma.ProductWhereInput = {
     ...(status ? { status } : {}),
-    ...(sp.stock === "low" ? { stock: { lte: 5 } } : {}),
+    ...(sp.stock === "low" ? { stock: { lte: lowStockThreshold } } : {}),
     ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" as const } }, { slug: { contains: q, mode: "insensitive" as const } }, { sku: { contains: q, mode: "insensitive" as const } }, { brand: { contains: q, mode: "insensitive" as const } }] } : {}),
   };
   const [total, products] = await Promise.all([
@@ -82,7 +84,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
                 </td>
                 <td className="p-3 text-sm">{p.seller?.storeName ?? "Netrixo"}</td>
                 <td className="p-3 whitespace-nowrap">{formatPrice(p.price, locale)}</td>
-                <td className={cn("p-3", p.stock <= 5 && "text-sale font-medium")}>{p.stock}</td>
+                <td className={cn("p-3", p.stock <= lowStockThreshold && "text-sale font-medium")}>{p.stock}</td>
                 <td className="p-3"><ProductStatusBadge status={p.status} t={t} /></td>
                 <td className="p-3">
                   <div className="flex gap-1.5 justify-end">

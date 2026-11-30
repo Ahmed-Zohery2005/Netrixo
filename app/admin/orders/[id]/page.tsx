@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import DeliveryPanel from "@/components/admin/DeliveryPanel";
+import WhatsappActions from "@/components/admin/WhatsappActions";
+import { siteUrl } from "@/lib/site";
 import OrderStatusControl from "@/components/admin/OrderStatusControl";
 import ItemFulfilControls from "@/components/dashboard/ItemFulfilControls";
 import ActionButton from "@/components/dashboard/ActionButton";
@@ -67,6 +69,9 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
         <section className={`panel p-4 flex flex-wrap items-center gap-3 ${order.paymentStatus === "PENDING_REVIEW" ? "border-copper/50 bg-copper-tint/60" : ""}`}>
           <span className="font-medium">{x.payment.title}: {x.payment.statuses[order.paymentStatus]}</span>
           {order.paymentRef && <span className="text-sm">{x.payment.reference}: <span className="mono" dir="ltr">{order.paymentRef}</span></span>}
+          {order.paymentProof && (
+            <a href={order.paymentProof} target="_blank" rel="noopener noreferrer" className="link text-sm">{x.payment.proof}</a>
+          )}
           <span className="text-sm text-ink-soft">{t.cart.total}: {formatPrice(order.total, locale)}</span>
           <span className="flex gap-2 ms-auto">
             {order.paymentStatus !== "PAID" && order.paymentStatus !== "REFUNDED" && (
@@ -105,6 +110,15 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
             ))}
           </ul>
         </section>
+      )}
+      {ordersPerm && (
+        <WhatsappActions
+          order={order}
+          t={t}
+          locale={locale}
+          base={siteUrl()}
+          payTarget={order.paymentMethod === "INSTAPAY" ? settings.instapayHandle : settings.walletNumber}
+        />
       )}
       {deliveryPerm && <DeliveryPanel order={order} t={t} locale={locale} />}
       <OrderSummary

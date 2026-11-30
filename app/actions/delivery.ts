@@ -10,7 +10,8 @@ import { getDictionary } from "@/lib/i18n/server";
 import { notify, notifyTeam } from "@/lib/notify";
 import { guestOrderNumber } from "@/lib/order-access";
 import { rateLimit } from "@/lib/rate-limit";
-import { orderTotal, readiness } from "@/lib/order-logic";
+import { orderTotal, readiness, releaseCoupon, restock } from "@/lib/order-logic";
+import { failedTripFee, getSettings } from "@/lib/settings";
 import { sendMail, siteUrl } from "@/lib/mail";
 import { fmt } from "@/lib/i18n/format";
 
@@ -333,12 +334,23 @@ export async function updateDelivery(orderId: string, stage: "PICKED_UP" | "DELI
 
   const status = stage === "PICKED_UP" ? "SHIPPED" : stage === "DELIVERED" ? "DELIVERED" : order.status;
   const now = new Date();
+  const why = (reason || "").trim().slice(0, 300);
+  // A trip that ends without a handover still cost the courier time and fuel,
+  // so the store's share is worked out once, here, instead of being argued later.
+  const compensation = stage === "FAILED" ? failedTripFee(order.courierFee, await getSettings()) : 0;
   await prisma.order.update({
     where: { id: orderId },
     data: {
       deliveryStage: stage,
       status,
       ...(stage === "DELIVERED" ? { deliveredAt: now, ...(order.paymentMethod === "COD" ? { paymentStatus: "PAID" as const, paidAt: now } : {}) } : {}),
+      ...(stage === "FAILED"
+        ? {
+            deliveryAttempts: { increment: 1 },
+            failureReason: why || null,
+            ...(compensation > 0 ? { courierCompensation: { increment: compensation } } : {}),
+          }
+        : {}),
     },
   });
 
@@ -348,7 +360,7 @@ export async function updateDelivery(orderId: string, stage: "PICKED_UP" | "DELI
     await notifyTeam("ORDERS", "deliveryDone", { number: order.number, name: me.user.name }, `/admin/orders/${order.id}`);
   }
   if (stage === "FAILED") {
-    await notifyTeam("DELIVERY", "deliveryFailed", { number: order.number, reason: (reason || "—").slice(0, 200) }, `/admin/orders/${order.id}`);
+    await notifyTeam("DELIVERY", "deliveryFailed", { number: order.number, reason: why || "—" }, `/admin/orders/${order.id}`);
   }
   if (stage !== "FAILED") {
     const { t } = await getDictionary();
@@ -367,5 +379,65 @@ export async function updateCourierPayout(details: string): Promise<Result> {
   if (!me) return { ok: false };
   await prisma.courier.update({ where: { id: me.courier.id }, data: { payoutDetails: details.trim().slice(0, 300) || null } });
   revalidatePath("/courier/earnings");
+  return { ok: true };
+}
+
+/* ---------------- after a failed delivery ---------------- */
+
+/** Send the same courier out again. Used when nobody answered the door. */
+export async function retryDelivery(orderId: string): Promise<Result> {
+  const me = await assertPermission("DELIVERY");
+  const order = await prisma.order.findUnique({ where: { id: orderId } });
+  if (!order || order.deliveryStage !== "FAILED" || !order.courierId || order.status === "CANCELLED") return { ok: false };
+  // SHIPPED means the goods are already in the courier's hands.
+  const back = order.status === "SHIPPED" ? "PICKED_UP" : "ASSIGNED";
+  await prisma.order.update({ where: { id: orderId }, data: { deliveryStage: back } });
+  await notify(order.courierId, "deliveryAssigned", { number: order.number, price: `${order.courierFee ?? 0} EGP` }, "/courier/deliveries");
+  if (order.userId) await notify(order.userId, "orderStatus", { number: order.number, status: order.status }, `/order/${order.number}`);
+  await audit(me.id, "delivery.retry", orderId, { number: order.number, attempts: order.deliveryAttempts });
+  refresh(orderId, order.number);
+  return { ok: true };
+}
+
+/**
+ * The goods come back to the store and the order is closed.
+ * Quantities go back on sale and the discount code returns to the customer;
+ * whatever the courier is owed for the wasted trip stays recorded on the order.
+ */
+export async function returnToStore(orderId: string, reason?: string): Promise<Result> {
+  const me = await assertPermission("DELIVERY");
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { items: true } });
+  if (!order || order.status === "CANCELLED" || order.deliveryStage === "DELIVERED") return { ok: false };
+  const why = (reason || "").trim().slice(0, 300) || order.failureReason || "";
+
+  await prisma.$transaction(async (tx) => {
+    await restock(tx, order.items);
+    await releaseCoupon(tx, order.id);
+    await tx.orderItem.updateMany({ where: { orderId }, data: { status: "CANCELLED" } });
+    await tx.deliveryOffer.updateMany({ where: { orderId, status: { in: ["PENDING", "ACCEPTED"] } }, data: { status: "REJECTED" } });
+    await tx.order.update({
+      where: { id: orderId },
+      data: {
+        status: "CANCELLED",
+        cancelledAt: new Date(),
+        cancelReason: why || null,
+        deliveryStage: "UNASSIGNED",
+        proposedShipping: null,
+        // courierId and courierCompensation stay: the trip still has to be paid.
+      },
+    });
+  });
+
+  const sellers = await prisma.seller.findMany({
+    where: { id: { in: order.items.map((i) => i.sellerId).filter((x): x is string => !!x) } },
+    select: { userId: true },
+  });
+  await Promise.allSettled([
+    order.userId ? notify(order.userId, "deliveryReturned", { number: order.number, reason: why || "—" }, `/order/${order.number}`) : Promise.resolve(),
+    notify(sellers.map((x) => x.userId), "orderCancelled", { number: order.number, reason: why || "—" }, "/seller/orders"),
+    order.courierId ? notify(order.courierId, "orderCancelled", { number: order.number, reason: why || "—" }, "/courier/deliveries") : Promise.resolve(),
+  ]);
+  await audit(me.id, "delivery.returned_to_store", orderId, { number: order.number, reason: why, attempts: order.deliveryAttempts });
+  refresh(orderId, order.number);
   return { ok: true };
 }

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LuCircleCheck, LuPrinter } from "react-icons/lu";
-import { CancelOrderButton, PaymentRefForm, ReturnRequestForm } from "@/components/order/CustomerOrderActions";
+import { LuCircleCheck, LuMessageCircle, LuPrinter } from "react-icons/lu";
+import { CancelOrderButton, ReturnRequestForm } from "@/components/order/CustomerOrderActions";
+import PaymentPanel from "@/components/order/PaymentPanel";
 import FeeApproval from "@/components/order/FeeApproval";
 import OrderSummary from "@/components/order/OrderSummary";
 import { getCurrentUser, getFreshUser } from "@/lib/auth";
 import { guestOrderNumber } from "@/lib/order-access";
+import { waLink } from "@/lib/whatsapp";
 import { prisma } from "@/lib/db";
 import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
@@ -45,10 +47,8 @@ export default async function OrderPage({
   const totalText = formatPrice(order.total, locale);
   const needsPayment =
     isCustomer && order.status !== "CANCELLED" && order.paymentMethod !== "COD" && (order.paymentStatus === "UNPAID" || order.paymentStatus === "PENDING_REVIEW");
-  const payInstruction =
-    order.paymentMethod === "INSTAPAY"
-      ? fmt(x.payment.payInstapay, { total: totalText, handle: settings.instapayHandle })
-      : fmt(x.payment.payWallet, { total: totalText, number: settings.walletNumber });
+  const payTarget = order.paymentMethod === "INSTAPAY" ? settings.instapayHandle : settings.walletNumber;
+  const payWindowOver = !!order.paymentDueAt && order.paymentDueAt.getTime() < Date.now();
   const canCancel = isCustomer && ["PENDING", "CONFIRMED"].includes(order.status) && !["PICKED_UP", "DELIVERED"].includes(order.deliveryStage);
   const windowOpen =
     order.status === "DELIVERED" && !!order.deliveredAt && Date.now() - order.deliveredAt.getTime() <= settings.returnWindowDays * 86_400_000;
@@ -69,8 +69,18 @@ export default async function OrderPage({
       {needsPayment && (
         order.paymentStatus === "PENDING_REVIEW" ? (
           <p className="panel p-4 mb-6 text-[15px]">{x.payment.submitted}</p>
+        ) : payWindowOver ? (
+          <p className="panel p-4 mb-6 text-[15px] border-sale/30 bg-[#FDF1F0]">{x.orderx.payWindowOver}</p>
         ) : (
-          <PaymentRefForm number={order.number} instruction={payInstruction} current={order.paymentRef} />
+          <PaymentPanel
+            number={order.number}
+            method={order.paymentMethod === "INSTAPAY" ? "INSTAPAY" : "WALLET"}
+            target={payTarget}
+            amount={totalText}
+            current={order.paymentRef}
+            dueAt={order.paymentDueAt ? order.paymentDueAt.toISOString() : null}
+            hasProof={!!order.paymentProof}
+          />
         )
       )}
       {order.deliveryStage === "AWAITING_CUSTOMER" && order.proposedShipping != null && isCustomer && (
@@ -99,6 +109,16 @@ export default async function OrderPage({
         {!placed ? <h1 className="font-display text-3xl font-semibold">{t.order.number} <span className="mono">{order.number}</span></h1> : <span />}
         <div className="flex gap-2">
           <Link href={`/order/${order.number}/invoice`} className="btn-ghost btn-sm"><LuPrinter className="h-4 w-4" /> {x.orderx.invoice}</Link>
+          {isCustomer && settings.supportWhatsapp && (
+            <a
+              href={waLink(settings.supportWhatsapp, fmt(x.whatsapp.askTemplate, { number: order.number }))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost btn-sm gap-1.5"
+            >
+              <LuMessageCircle className="h-4 w-4 text-ok" /> {x.whatsapp.contact}
+            </a>
+          )}
           {canCancel && <CancelOrderButton number={order.number} />}
         </div>
       </div>

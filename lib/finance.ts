@@ -40,13 +40,17 @@ export async function sellerBalance(sellerId: string, db: Db = prisma) {
 }
 
 export async function courierBalance(userId: string, db: Db = prisma) {
-  const [orders, paid] = await Promise.all([
+  const [orders, trips, paid] = await Promise.all([
     db.order.findMany({ where: { courierId: userId, status: "DELIVERED" }, select: { courierFee: true } }),
+    // Trips that ended without a handover are still owed their agreed share.
+    db.order.aggregate({ where: { courierId: userId, courierCompensation: { gt: 0 } }, _sum: { courierCompensation: true } }),
     db.payout.aggregate({ where: { courierId: userId, target: "COURIER" }, _sum: { amount: true } }),
   ]);
-  const earned = orders.reduce((s, o) => s + (o.courierFee ?? 0), 0);
+  const delivered = orders.reduce((s, o) => s + (o.courierFee ?? 0), 0);
+  const compensation = trips._sum.courierCompensation ?? 0;
+  const earned = delivered + compensation;
   const paidOut = paid._sum.amount ?? 0;
-  return { earned, deliveries: orders.length, paid: paidOut, available: Math.max(0, earned - paidOut) };
+  return { earned, compensation, deliveries: orders.length, paid: paidOut, available: Math.max(0, earned - paidOut) };
 }
 
 /** Store-level money over delivered orders. `since` limits by delivery date. */

@@ -260,6 +260,10 @@ model Order {
   paymentMethod    PaymentMethod   @default(COD)
   paymentStatus    PaymentStatus   @default(UNPAID)
   paymentRef       String?
+  /** Transfers must be paid before this moment or the order releases its stock. */
+  paymentDueAt     DateTime?
+  /** Image of the transfer receipt the customer uploaded. */
+  paymentProof     String?
   paidAt           DateTime?
   status           OrderStatus     @default(PENDING)
   subtotal         Int
@@ -276,6 +280,11 @@ model Order {
   cashRemitted     Boolean         @default(false)
   remittedAt       DateTime?
   deliveredAt      DateTime?
+  /** How many times a courier tried and could not hand the order over. */
+  deliveryAttempts Int             @default(0)
+  failureReason    String?
+  /** Agreed payment to the courier for a trip that ended without a handover. */
+  courierCompensation Int             @default(0)
   cancelledAt      DateTime?
   cancelReason     String?
   items            OrderItem[]

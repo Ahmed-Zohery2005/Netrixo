@@ -66,6 +66,7 @@ export const xDe: DeepPartial<XDictionary> = {
     min: "Dieser Code gilt ab einer Zwischensumme von {amount}.", used: "Dieser Code ist ausgeschöpft.", usedByYou: "Du hast diesen Code bereits benutzt.", discount: "Rabatt",
   },
   payment: {
+    instapayTitle: "Mit InstaPay bezahlen", walletTitle: "Mit Mobile Wallet bezahlen",
     title: "Zahlung",
     statuses: { UNPAID: "Nicht bezahlt", PENDING_REVIEW: "Wird geprüft", PAID: "Bezahlt", REFUNDED: "Erstattet" },
     payInstapay: "Sende {total} per InstaPay an {handle} und gib unten die Überweisungsreferenz ein.",
@@ -73,7 +74,13 @@ export const xDe: DeepPartial<XDictionary> = {
     ref: "Überweisungsreferenz", refHint: "Referenznummer oder Telefonnummer des Absenders", submit: "Zur Prüfung senden",
     submitted: "Danke. Wir bestätigen deine Zahlung in Kürze.", reference: "Referenz", codNote: "Du zahlst bar beim Kurier, wenn die Bestellung ankommt.",
   },
+  whatsapp: { contact: "Schreib uns auf WhatsApp", askTemplate: "Hallo Netrixo, ich habe eine Frage zur Bestellung {number}." },
   orderx: {
+    shipTo: "Liefern nach", shipEstimate: "Wähle dein Gouvernement, um die genauen Lieferkosten zu sehen.",
+    codBlocked: "Nachnahme ist für diese Nummer nicht verfügbar, weil frühere Bestellungen an der Tür abgelehnt wurden. Bezahle per Überweisung, dann geht deine Bestellung sofort durch.",
+    payWindowOver: "Die Zahlungsfrist für diese Bestellung ist abgelaufen. Bitte bestelle erneut.",
+    payWindowLeft: "Noch {hours} Std. {mins} Min. zum Bezahlen", copy: "Kopieren", copied: "Kopiert", amount: "Betrag", sendTo: "Senden an",
+    uploadProof: "Überweisungsbeleg anhängen (optional)", proofAdded: "Beleg angehängt",
     cancel: "Bestellung stornieren", cancelConfirm: "Diese Bestellung stornieren? Die Artikel gehen zurück in den Verkauf und der Code wird freigegeben.",
     cancelled: "Bestellung storniert", cancelReason: "Grund (optional)", cannotCancel: "Diese Bestellung kann nicht mehr storniert werden.",
     invoice: "Rechnung", print: "Drucken", discount: "Rabatt", refunded: "Erstattet",

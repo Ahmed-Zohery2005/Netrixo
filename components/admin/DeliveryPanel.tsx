@@ -1,9 +1,10 @@
 import { LuPhone } from "react-icons/lu";
-import { closeOffers, openForOffers, rejectOffer, unassignCourier } from "@/app/actions/delivery";
+import { closeOffers, openForOffers, rejectOffer, retryDelivery, returnToStore, unassignCourier } from "@/app/actions/delivery";
 import ActionButton from "@/components/dashboard/ActionButton";
 import { prisma } from "@/lib/db";
 import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import type { Locale } from "@/lib/i18n/config";
+import { fmt } from "@/lib/i18n/format";
 import { formatDate, formatPrice } from "@/lib/money";
 import { ApproveOfferForm, AssignCourierForm } from "./DeliveryForms";
 
@@ -15,6 +16,9 @@ type Order = {
   shipping: number;
   courierFee: number | null;
   proposedShipping: number | null;
+  deliveryAttempts: number;
+  failureReason: string | null;
+  courierCompensation: number | null;
   courier: { name: string; courier: { phone: string } | null } | null;
 };
 
@@ -26,6 +30,7 @@ export default async function DeliveryPanel({ order, t, locale }: { order: Order
   const closed = order.status === "CANCELLED" || order.status === "DELIVERED";
   const stage = order.deliveryStage;
   const canAssign = !closed && !["PICKED_UP", "DELIVERED"].includes(stage);
+  const f = t.x.failedTrip;
 
   return (
     <section className="panel">
@@ -42,6 +47,31 @@ export default async function DeliveryPanel({ order, t, locale }: { order: Order
           )}
         </div>
       </div>
+
+      {stage === "FAILED" && !closed && (
+        <div className="p-4 border-b border-line bg-[#FDF1F0]">
+          <h3 className="font-medium text-sale">{f.title}</h3>
+          <p className="text-sm text-ink-soft mt-1">{fmt(f.attempts, { count: order.deliveryAttempts })}</p>
+          {order.failureReason && (
+            <p className="text-[15px] mt-2">
+              <span className="text-ink-mute">{f.reason}: </span>{order.failureReason}
+            </p>
+          )}
+          {!!order.courierCompensation && order.courierCompensation > 0 && (
+            <p className="text-sm text-ink-soft mt-1">{fmt(f.owed, { amount: formatPrice(order.courierCompensation, locale) })}</p>
+          )}
+          <div className="mt-4 grid sm:grid-cols-2 gap-3">
+            <div className="rounded-[10px] bg-white/70 border border-line p-3">
+              <ActionButton action={retryDelivery.bind(null, order.id)} success={f.done} className="btn-primary btn-sm">{f.retry}</ActionButton>
+              <p className="text-xs text-ink-mute mt-2">{f.retryHint}</p>
+            </div>
+            <div className="rounded-[10px] bg-white/70 border border-line p-3">
+              <ActionButton action={returnToStore.bind(null, order.id, order.failureReason ?? undefined)} confirm={f.backConfirm} success={f.done} className="btn-sm text-sale">{f.back}</ActionButton>
+              <p className="text-xs text-ink-mute mt-2">{f.backHint}</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {order.courier && (
         <div className="p-4 border-b border-line flex flex-wrap gap-x-6 gap-y-1 text-[15px]">

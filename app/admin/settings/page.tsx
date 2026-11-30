@@ -27,6 +27,16 @@ export default async function AdminSettings() {
       <h1 className="font-display text-2xl font-semibold mb-5">{x.title}</h1>
       <ActionForm action={saveSettings} success={x.saved} reset={false} className="space-y-5">
         <section className="panel p-5">
+          <h2 className="font-display text-lg font-medium mb-1">{x.policies}</h2>
+          <p className="text-sm text-ink-mute mb-4">{x.policiesHint}</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {text("paymentWindowHours", x.paymentWindow, { type: "number", min: 1, max: 168, required: true })}
+            {text("failedDeliveryShare", x.failedShare, { type: "number", min: 0, max: 100, required: true })}
+            {text("codMaxFailures", x.codMaxFailures, { type: "number", min: 0, max: 20, required: true })}
+            {text("lowStockThreshold", x.lowStock, { type: "number", min: 0, max: 1000, required: true })}
+          </div>
+        </section>
+        <section className="panel p-5">
           <h2 className="font-display text-lg font-medium mb-4">{x.shipping}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {text("shippingFee", x.shippingFee, { type: "number", min: 0, required: true })}

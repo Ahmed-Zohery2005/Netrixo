@@ -3,38 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useState, useTransition } from "react";
 import { LuRotateCcw, LuX } from "react-icons/lu";
-import { cancelOrder, submitPaymentRef } from "@/app/actions/orders";
+import { cancelOrder } from "@/app/actions/orders";
 import { requestReturn, type ReturnFormState } from "@/app/actions/returns";
 import { useI18n } from "@/components/providers/I18nProvider";
-
-export function PaymentRefForm({ number, instruction, current }: { number: string; instruction: string; current: string | null }) {
-  const { t } = useI18n();
-  const p = t.x.payment;
-  const [ref, setRef] = useState(current ?? "");
-  const [done, setDone] = useState(false);
-  const [pending, start] = useTransition();
-  const router = useRouter();
-  return (
-    <div className="panel p-5 mb-6 border-copper/40 bg-copper-tint/50">
-      <p className="font-medium">{instruction}</p>
-      <form
-        className="mt-3 flex flex-wrap gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          start(async () => {
-            const res = await submitPaymentRef(number, ref);
-            if (res.ok) { setDone(true); router.refresh(); }
-          });
-        }}
-      >
-        <label className="sr-only" htmlFor="pay-ref">{p.ref}</label>
-        <input id="pay-ref" value={ref} onChange={(e) => setRef(e.target.value)} placeholder={p.refHint} dir="ltr" className="field h-11 flex-1 min-w-[220px] mono" minLength={4} maxLength={80} required />
-        <button className="btn-primary h-11" disabled={pending || ref.trim().length < 4}>{p.submit}</button>
-      </form>
-      {done && <p className="mt-2 text-sm text-ok">{p.submitted}</p>}
-    </div>
-  );
-}
 
 export function CancelOrderButton({ number }: { number: string }) {
   const { t } = useI18n();

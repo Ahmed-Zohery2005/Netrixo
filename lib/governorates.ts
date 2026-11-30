@@ -1,3 +1,6 @@
+/** Where the shopper's chosen governorate is kept between the cart and checkout. */
+export const SHIP_GOV_KEY = "nx_ship_gov";
+
 export const GOVERNORATES = [
   "Cairo", "Giza", "Alexandria", "Qalyubia", "Sharqia", "Dakahlia", "Gharbia", "Monufia", "Beheira",
   "Kafr El Sheikh", "Damietta", "Port Said", "Ismailia", "Suez", "Faiyum", "Beni Suef", "Minya", "Asyut",

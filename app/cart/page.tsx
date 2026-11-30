@@ -14,7 +14,11 @@ export default async function CartPage() {
   return (
     <div className="container pt-8">
       <h1 className="font-display text-3xl font-semibold mb-6">{t.cart.title}</h1>
-      <CartView shippingFee={storeConfig.shippingFee} freeThreshold={storeConfig.freeShippingThreshold} />
+      <CartView
+        shippingFee={storeConfig.shippingFee}
+        freeThreshold={storeConfig.freeShippingThreshold}
+        rates={storeConfig.shippingRates as Record<string, number>}
+      />
     </div>
   );
 }

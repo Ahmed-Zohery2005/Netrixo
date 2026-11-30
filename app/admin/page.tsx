@@ -4,6 +4,7 @@ import { can } from "@/lib/permissions";
 import StatCard from "@/components/dashboard/StatCard";
 import StatusBadge from "@/components/order/StatusBadge";
 import { prisma } from "@/lib/db";
+import { getSettings } from "@/lib/settings";
 import { getDictionary } from "@/lib/i18n/server";
 import { formatDate, formatPrice } from "@/lib/money";
 
@@ -12,12 +13,13 @@ export default async function AdminHome() {
   const { t, locale } = await getDictionary();
   const reports = can(user, "REPORTS");
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const { lowStockThreshold } = await getSettings();
   const [revenue, orders30, pendingProducts, pendingSellers, lowStock, customers, latest, byStatus] = await Promise.all([
     prisma.order.aggregate({ where: { status: { not: "CANCELLED" }, createdAt: { gte: since } }, _sum: { total: true } }),
     prisma.order.count({ where: { createdAt: { gte: since } } }),
     prisma.product.count({ where: { status: "PENDING" } }),
     prisma.seller.count({ where: { status: "PENDING" } }),
-    prisma.product.count({ where: { status: "APPROVED", stock: { lte: 5 } } }),
+    prisma.product.count({ where: { status: "APPROVED", stock: { lte: lowStockThreshold } } }),
     prisma.user.count({ where: { role: "CUSTOMER" } }),
     prisma.order.findMany({ orderBy: { createdAt: "desc" }, take: 8 }),
     prisma.order.groupBy({ by: ["status"], _count: true }),

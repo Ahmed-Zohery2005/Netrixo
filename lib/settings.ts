@@ -10,6 +10,14 @@ export type StoreSettings = {
   shippingRates: Partial<Record<Governorate, number>>;
   returnWindowDays: number;
   defaultCommission: number;
+  /** Hours a transfer order may wait for payment before its stock is released. */
+  paymentWindowHours: number;
+  /** Share of the courier fee paid for a trip that ended without a handover (%). */
+  failedDeliveryShare: number;
+  /** Refused deliveries on one phone number before cash on delivery is withdrawn from it. */
+  codMaxFailures: number;
+  /** Remaining quantity that counts as running low. */
+  lowStockThreshold: number;
   codEnabled: boolean;
   instapayEnabled: boolean;
   walletEnabled: boolean;
@@ -28,6 +36,10 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   shippingRates: {},
   returnWindowDays: 14,
   defaultCommission: 10,
+  paymentWindowHours: 12,
+  failedDeliveryShare: 50,
+  codMaxFailures: 2,
+  lowStockThreshold: 3,
   codEnabled: true,
   // Transfers stay off until the owner enters real InstaPay / wallet details, so nobody is shown a placeholder account.
   instapayEnabled: !!process.env.NEXT_PUBLIC_INSTAPAY_HANDLE,
@@ -65,4 +77,17 @@ export function enabledPayments(s: StoreSettings) {
   return (["COD", "INSTAPAY", "WALLET"] as const).filter((m) =>
     m === "COD" ? s.codEnabled : m === "INSTAPAY" ? s.instapayEnabled && !!s.instapayHandle : s.walletEnabled && !!s.walletNumber
   );
+}
+
+/** When a transfer order placed now must be paid by. */
+export function paymentDeadline(s: StoreSettings, from = new Date()) {
+  const hours = Math.max(1, Math.min(168, s.paymentWindowHours || 12));
+  return new Date(from.getTime() + hours * 3_600_000);
+}
+
+/** What a courier is owed for a trip that ended without a handover. */
+export function failedTripFee(courierFee: number | null | undefined, s: StoreSettings) {
+  if (!courierFee || courierFee <= 0) return 0;
+  const share = Math.max(0, Math.min(100, s.failedDeliveryShare ?? 0));
+  return Math.round((courierFee * share) / 100);
 }

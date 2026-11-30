@@ -66,6 +66,7 @@ export const xTr: DeepPartial<XDictionary> = {
     min: "Bu kod için ara toplam en az {amount} olmalı.", used: "Bu kodun kullanım sınırı doldu.", usedByYou: "Bu kodu zaten kullandın.", discount: "İndirim",
   },
   payment: {
+    instapayTitle: "InstaPay ile öde", walletTitle: "Mobil cüzdan ile öde",
     title: "Ödeme",
     statuses: { UNPAID: "Ödenmedi", PENDING_REVIEW: "Kontrol ediliyor", PAID: "Ödendi", REFUNDED: "İade edildi" },
     payInstapay: "{total} tutarını InstaPay ile {handle} adresine gönder, sonra aşağıya havale referansını yaz.",
@@ -73,7 +74,13 @@ export const xTr: DeepPartial<XDictionary> = {
     ref: "Havale referansı", refHint: "Referans numarası veya gönderenin telefonu", submit: "Kontrole gönder",
     submitted: "Teşekkürler. Ödemeni kısa sürede onaylayacağız.", reference: "Referans", codNote: "Sipariş gelince kuryeye nakit ödersin.",
   },
+  whatsapp: { contact: "Bize WhatsApp'tan yaz", askTemplate: "Merhaba Netrixo, {number} numaralı sipariş hakkında bir sorum var." },
   orderx: {
+    shipTo: "Teslimat yeri", shipEstimate: "Kesin teslimat ücretini görmek için ilini seç.",
+    codBlocked: "Bu numara için kapıda ödeme kullanılamıyor, çünkü önceki siparişler kapıda reddedildi. Havale ile öde, siparişin hemen işleme alınsın.",
+    payWindowOver: "Bu siparişin ödeme süresi doldu. Lütfen yeniden sipariş ver.",
+    payWindowLeft: "Ödemek için {hours} sa {mins} dk kaldı", copy: "Kopyala", copied: "Kopyalandı", amount: "Tutar", sendTo: "Gönderilecek hesap",
+    uploadProof: "Havale dekontunu ekle (isteğe bağlı)", proofAdded: "Dekont eklendi",
     cancel: "Siparişi iptal et", cancelConfirm: "Bu sipariş iptal edilsin mi? Ürünler tekrar satışa çıkar ve kullandığın kod serbest kalır.",
     cancelled: "Sipariş iptal edildi", cancelReason: "Neden (isteğe bağlı)", cannotCancel: "Bu sipariş artık iptal edilemez.",
     invoice: "Fatura", print: "Yazdır", discount: "İndirim", refunded: "İade edildi",

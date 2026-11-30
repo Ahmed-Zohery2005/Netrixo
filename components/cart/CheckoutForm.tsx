@@ -6,7 +6,7 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 import { LuBanknote, LuCheck, LuMapPin, LuPlus, LuSmartphone, LuTicket, LuX, LuZap } from "react-icons/lu";
 import { placeOrder, previewCoupon, type PlaceOrderState } from "@/app/actions/orders";
 import { useI18n } from "@/components/providers/I18nProvider";
-import { GOVERNORATES } from "@/lib/governorates";
+import { GOVERNORATES, SHIP_GOV_KEY } from "@/lib/governorates";
 import { useHydrated } from "@/lib/hooks";
 import { fmt } from "@/lib/i18n/format";
 import { formatPrice } from "@/lib/money";
@@ -39,6 +39,16 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
   const [picked, setPicked] = useState<string>(addresses[0]?.id ?? "new");
   const chosen = addresses.find((a) => a.id === picked) ?? null;
   const [gov, setGov] = useState<string>(chosen?.governorate ?? "");
+  // Carry over whatever they picked in the cart, so the delivery fee they were
+  // shown there is the one they see here.
+  useEffect(() => {
+    if (gov) return;
+    try {
+      const saved = localStorage.getItem(SHIP_GOV_KEY);
+      if (saved && GOVERNORATES.includes(saved as (typeof GOVERNORATES)[number])) setGov(saved);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [code, setCode] = useState("");
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
   const [couponMsg, setCouponMsg] = useState<{ ok: boolean; text: string } | null>(null);

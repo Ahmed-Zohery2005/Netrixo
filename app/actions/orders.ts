@@ -11,12 +11,15 @@ import { fmt } from "@/lib/i18n/format";
 import { notify, notifyTeam } from "@/lib/notify";
 import { productText } from "@/lib/catalog";
 import { rateLimit } from "@/lib/rate-limit";
-import { enabledPayments, getSettings, shippingFor } from "@/lib/settings";
+import { enabledPayments, getSettings, paymentDeadline, shippingFor } from "@/lib/settings";
+import { sweepQuietly } from "@/lib/order-maintenance";
 import { orderNumber } from "@/lib/utils";
 import { GOVERNORATES } from "@/lib/governorates";
 import { checkCoupon, EG_PHONE, normalizePhone, orderTotal, releaseCoupon, restock } from "@/lib/order-logic";
 import { grantOrderAccess, guestOrderNumber } from "@/lib/order-access";
+import type { Locale } from "@/lib/i18n/config";
 import { formatPrice } from "@/lib/money";
+import { isStoredImageUrl } from "@/lib/uploads";
 import { sendMail, siteUrl } from "@/lib/mail";
 
 class OrderError extends Error {}
@@ -51,6 +54,7 @@ export async function previewCoupon(code: string, subtotal: number): Promise<{ o
 export async function placeOrder(_: PlaceOrderState, formData: FormData): Promise<PlaceOrderState> {
   const { t, locale } = await getDictionary();
   if (!(await rateLimit(`order:${await clientIp()}`, 6, 60_000))) return { error: t.checkout.errors.rate };
+  await sweepQuietly();
   const settings = await getSettings();
   const payments = enabledPayments(settings);
 
@@ -105,6 +109,12 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
   }
   const data = parsed.data;
   if (!payments.includes(data.paymentMethod)) return { error: t.common.somethingWrong };
+  if (data.paymentMethod === "COD" && settings.codMaxFailures > 0) {
+    const refused = await prisma.order.count({
+      where: { phone: data.phone, status: "CANCELLED", deliveryAttempts: { gt: 0 } },
+    });
+    if (refused >= settings.codMaxFailures) return { error: t.x.orderx.codBlocked };
+  }
   const user = await getCurrentUser();
 
   const merged = new Map<string, number>();
@@ -158,6 +168,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
           address: data.address,
           notes: data.notes,
           paymentMethod: data.paymentMethod,
+          paymentDueAt: data.paymentMethod === "COD" ? null : paymentDeadline(settings),
           subtotal,
           discount,
           couponCode: coupon?.code,
@@ -204,6 +215,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
         fmt(t.x.mail.placedSubject, { number: created.number }),
         fmt(t.x.mail.placedBody, { name: created.fullName.split(" ")[0], number: created.number, total: formatPrice(created.total, locale), link: siteUrl(`/track?n=${created.number}`) })
       ),
+      warnLowStock(merged, settings.lowStockThreshold, locale),
     ]);
 
     return { ok: true, number: created.number };
@@ -255,14 +267,20 @@ export async function cancelOrder(number: string, reason?: string): Promise<{ ok
 }
 
 /** Customer sends the InstaPay / wallet transfer reference. */
-export async function submitPaymentRef(number: string, ref: string): Promise<{ ok: boolean }> {
+export async function submitPaymentRef(number: string, ref: string, proof?: string): Promise<{ ok: boolean; error?: string }> {
+  const { t } = await getDictionary();
   if (!(await rateLimit(`payref:${await clientIp()}`, 10, 10 * 60_000))) return { ok: false };
   const own = await ownsOrder(number);
   if (!own) return { ok: false };
   const clean = ref.trim().slice(0, 80);
   const { order } = own;
   if (clean.length < 4 || order.paymentMethod === "COD" || !["UNPAID", "PENDING_REVIEW"].includes(order.paymentStatus) || order.status === "CANCELLED") return { ok: false };
-  await prisma.order.update({ where: { id: order.id }, data: { paymentRef: clean, paymentStatus: "PENDING_REVIEW" } });
+  if (order.paymentDueAt && order.paymentDueAt.getTime() < Date.now()) return { ok: false, error: t.x.orderx.payWindowOver };
+  const image = proof && isStoredImageUrl(proof) ? proof.slice(0, 190) : undefined;
+  await prisma.order.update({
+    where: { id: order.id },
+    data: { paymentRef: clean, paymentStatus: "PENDING_REVIEW", ...(image ? { paymentProof: image } : {}) },
+  });
   await notifyTeam("ORDERS", "paymentSubmitted", { number: order.number, ref: clean }, `/admin/orders/${order.id}`);
   revalidatePath(`/order/${order.number}`);
   return { ok: true };
@@ -274,9 +292,18 @@ export async function reviewPayment(orderId: string, decision: "PAID" | "UNPAID"
   if (!["PAID", "UNPAID", "REFUNDED"].includes(decision)) return { ok: false };
   const order = await prisma.order.findUnique({ where: { id: orderId } });
   if (!order) return { ok: false };
+  const settings = await getSettings();
   await prisma.order.update({
     where: { id: orderId },
-    data: { paymentStatus: decision, paidAt: decision === "PAID" ? new Date() : order.paidAt, ...(decision === "PAID" && order.status === "PENDING" ? { status: "CONFIRMED" } : {}) },
+    data: {
+      paymentStatus: decision,
+      paidAt: decision === "PAID" ? new Date() : order.paidAt,
+      ...(decision === "PAID" ? { status: order.status === "PENDING" ? "CONFIRMED" : order.status, paymentDueAt: null } : {}),
+      // A refused reference gives the customer another window instead of a dead order.
+      ...(decision === "UNPAID" && order.paymentMethod !== "COD" && order.status === "PENDING"
+        ? { paymentDueAt: paymentDeadline(settings) }
+        : {}),
+    },
   });
   if (decision === "PAID" && order.userId) await notify(order.userId, "paymentConfirmed", { number: order.number }, `/order/${order.number}`);
   await audit(me.id, `payment.${decision.toLowerCase()}`, orderId, { number: order.number, ref: order.paymentRef });
@@ -295,4 +322,29 @@ export async function markRemitted(orderId: string): Promise<{ ok: boolean }> {
   revalidatePath("/admin/finance");
   revalidatePath(`/admin/orders/${orderId}`);
   return { ok: true };
+}
+
+/**
+ * Tells the team and the vendor the moment a line drops to the warning level.
+ * Only on the order that crosses it, so a popular item does not send the same
+ * warning with every sale afterwards.
+ */
+async function warnLowStock(sold: Map<string, number>, threshold: number, locale: Locale) {
+  if (threshold <= 0 || sold.size === 0) return;
+  const products = await prisma.product.findMany({
+    where: { id: { in: [...sold.keys()] }, stock: { lte: threshold } },
+    select: { id: true, stock: true, title: true, translations: true, sellerId: true },
+  });
+  for (const product of products) {
+    const qty = sold.get(product.id) ?? 0;
+    if (product.stock + qty <= threshold) continue; // it was already low before this order
+    const vars = { title: productText(product, locale).title, count: product.stock };
+    const seller = product.sellerId
+      ? await prisma.seller.findUnique({ where: { id: product.sellerId }, select: { userId: true } })
+      : null;
+    await Promise.allSettled([
+      notifyTeam("PRODUCTS", "lowStock", vars, `/admin/products`),
+      seller ? notify(seller.userId, "lowStock", vars, "/seller/products") : Promise.resolve(),
+    ]);
+  }
 }

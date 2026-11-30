@@ -1,17 +1,38 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { LuMinus, LuPlus, LuShoppingCart, LuTrash2 } from "react-icons/lu";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useHydrated } from "@/lib/hooks";
 import { fmt } from "@/lib/i18n/format";
 import { formatPrice } from "@/lib/money";
 import { cartSubtotal, useCart } from "@/lib/stores/cart";
+import { GOVERNORATES, SHIP_GOV_KEY } from "@/lib/governorates";
 
-export default function CartView({ shippingFee, freeThreshold }: { shippingFee: number; freeThreshold: number }) {
+export default function CartView({
+  shippingFee, freeThreshold, rates,
+}: {
+  shippingFee: number;
+  freeThreshold: number;
+  rates: Record<string, number>;
+}) {
   const { t, locale } = useI18n();
   const ready = useHydrated();
   const { lines, setQuantity, remove } = useCart();
+  // Delivery is the number people decide on, so it belongs here rather than
+  // appearing as a surprise on the last screen. The choice carries to checkout.
+  const [gov, setGov] = useState("");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(SHIP_GOV_KEY);
+      if (saved && GOVERNORATES.includes(saved as (typeof GOVERNORATES)[number])) setGov(saved);
+    } catch {}
+  }, []);
+  function pickGov(value: string) {
+    setGov(value);
+    try { value ? localStorage.setItem(SHIP_GOV_KEY, value) : localStorage.removeItem(SHIP_GOV_KEY); } catch {}
+  }
 
   if (!ready) return <div className="h-64 panel animate-pulse" />;
 
@@ -30,7 +51,9 @@ export default function CartView({ shippingFee, freeThreshold }: { shippingFee: 
   }
 
   const subtotal = cartSubtotal(lines);
-  const shipping = subtotal >= freeThreshold ? 0 : shippingFee;
+  const rate = gov && typeof rates[gov] === "number" ? rates[gov] : shippingFee;
+  const freeNow = freeThreshold > 0 && subtotal >= freeThreshold;
+  const shipping = subtotal <= 0 ? 0 : freeNow ? 0 : rate;
   const remaining = freeThreshold - subtotal;
 
   return (
@@ -66,7 +89,20 @@ export default function CartView({ shippingFee, freeThreshold }: { shippingFee: 
       <aside className="panel p-5 lg:sticky lg:top-44">
         <dl className="space-y-2.5 text-[15px]">
           <div className="flex justify-between"><dt className="text-ink-soft">{t.cart.subtotal}</dt><dd className="font-medium">{formatPrice(subtotal, locale)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-soft">{t.cart.shipping}</dt><dd className="font-medium">{shipping === 0 ? t.cart.free : formatPrice(shipping, locale)}</dd></div>
+          <div className="flex justify-between">
+            <dt className="text-ink-soft">{t.cart.shipping}</dt>
+            <dd className="font-medium">{shipping === 0 ? t.cart.free : formatPrice(shipping, locale)}</dd>
+          </div>
+          <div className="pt-1">
+            <label className="label text-xs" htmlFor="cart-gov">{t.x.orderx.shipTo}</label>
+            <select id="cart-gov" value={gov} onChange={(e) => pickGov(e.target.value)} className="field h-10">
+              <option value="">{t.checkout.chooseGovernorate}</option>
+              {GOVERNORATES.map((g, i) => (
+                <option key={g} value={g}>{t.governorates[i] ?? g}</option>
+              ))}
+            </select>
+            {!gov && !freeNow && <p className="text-xs text-ink-mute mt-1">{t.x.orderx.shipEstimate}</p>}
+          </div>
           <div className="flex justify-between pt-3 border-t border-line text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(subtotal + shipping, locale)}</dd></div>
         </dl>
         <p className="mt-4 text-sm rounded-[10px] bg-paper p-3 text-ink-soft">

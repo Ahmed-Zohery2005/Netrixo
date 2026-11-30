@@ -66,6 +66,7 @@ export const xFr: DeepPartial<XDictionary> = {
     min: "Ce code nécessite un sous-total d'au moins {amount}.", used: "Ce code a atteint sa limite d'utilisation.", usedByYou: "Vous avez déjà utilisé ce code.", discount: "Réduction",
   },
   payment: {
+    instapayTitle: "Payer par InstaPay", walletTitle: "Payer par portefeuille mobile",
     title: "Paiement",
     statuses: { UNPAID: "Non payé", PENDING_REVIEW: "En vérification", PAID: "Payé", REFUNDED: "Remboursé" },
     payInstapay: "Envoyez {total} par InstaPay à {handle}, puis saisissez la référence du virement ci-dessous.",
@@ -73,7 +74,13 @@ export const xFr: DeepPartial<XDictionary> = {
     ref: "Référence du virement", refHint: "Le numéro de référence ou le téléphone de l'expéditeur", submit: "Envoyer pour vérification",
     submitted: "Merci. Nous confirmerons votre paiement rapidement.", reference: "Référence", codNote: "Vous payez le livreur en espèces à la réception.",
   },
+  whatsapp: { contact: "Écrivez-nous sur WhatsApp", askTemplate: "Bonjour Netrixo, j'ai une question sur la commande {number}." },
   orderx: {
+    shipTo: "Livrer à", shipEstimate: "Choisissez votre gouvernorat pour voir les frais de livraison exacts.",
+    codBlocked: "Le paiement à la livraison n'est pas disponible pour ce numéro, car des commandes précédentes ont été refusées à la porte. Payez par virement et votre commande passera immédiatement.",
+    payWindowOver: "Le délai de paiement de cette commande est dépassé. Merci de la passer à nouveau.",
+    payWindowLeft: "Il reste {hours} h {mins} min pour payer", copy: "Copier", copied: "Copié", amount: "Montant", sendTo: "Envoyer à",
+    uploadProof: "Joindre le reçu du virement (facultatif)", proofAdded: "Reçu joint",
     cancel: "Annuler la commande", cancelConfirm: "Annuler cette commande ? Les articles sont remis en vente et le code utilisé est libéré.",
     cancelled: "Commande annulée", cancelReason: "Raison (facultatif)", cannotCancel: "Cette commande ne peut plus être annulée.",
     invoice: "Facture", print: "Imprimer", discount: "Réduction", refunded: "Remboursé",

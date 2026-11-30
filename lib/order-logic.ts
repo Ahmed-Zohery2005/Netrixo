@@ -75,10 +75,17 @@ export async function recalcOrder(tx: Tx, orderId: string) {
   let discount = order.discount;
   if (order.redemption) {
     const c = order.redemption.coupon;
-    discount = c.type === "PERCENT" ? Math.floor((subtotal * c.value) / 100) : c.value;
-    if (c.maxDiscount != null) discount = Math.min(discount, c.maxDiscount);
-    discount = Math.max(0, Math.min(discount, subtotal));
-    await tx.couponRedemption.update({ where: { id: order.redemption.id }, data: { amount: discount } });
+    // A code earned by a 500-pound basket should not survive the basket
+    // shrinking to 100: re-check its own condition, not just its arithmetic.
+    if (c.minSubtotal > 0 && subtotal < c.minSubtotal) {
+      discount = 0;
+      await tx.couponRedemption.update({ where: { id: order.redemption.id }, data: { amount: 0 } });
+    } else {
+      discount = c.type === "PERCENT" ? Math.floor((subtotal * c.value) / 100) : c.value;
+      if (c.maxDiscount != null) discount = Math.min(discount, c.maxDiscount);
+      discount = Math.max(0, Math.min(discount, subtotal));
+      await tx.couponRedemption.update({ where: { id: order.redemption.id }, data: { amount: discount } });
+    }
   }
   return tx.order.update({ where: { id: orderId }, data: { subtotal, discount, total: orderTotal(subtotal, discount, order.shipping) } });
 }

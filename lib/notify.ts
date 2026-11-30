@@ -14,7 +14,8 @@ export type NotifyKey =
   | "feeApproval" | "feeApproved" | "feeDeclined" | "pickedUp" | "deliveryDone" | "deliveryFailed"
   | "newSignIn" | "teamAdded" | "permissionsChanged"
   | "itemReady" | "itemCancelled" | "allReady" | "returnRequested" | "returnUpdated"
-  | "paymentSubmitted" | "paymentConfirmed" | "orderCancelled" | "payoutSent";
+  | "paymentSubmitted" | "paymentConfirmed" | "orderCancelled" | "payoutSent"
+  | "paymentExpired" | "deliveryReturned" | "lowStock";
 
 type Vars = Record<string, string | number>;
 

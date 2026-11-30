@@ -66,6 +66,7 @@ export const xEs: DeepPartial<XDictionary> = {
     min: "Este código requiere un subtotal de {amount} o más.", used: "Este código alcanzó su límite de uso.", usedByYou: "Ya has usado este código.", discount: "Descuento",
   },
   payment: {
+    instapayTitle: "Pagar con InstaPay", walletTitle: "Pagar con billetera móvil",
     title: "Pago",
     statuses: { UNPAID: "Sin pagar", PENDING_REVIEW: "En verificación", PAID: "Pagado", REFUNDED: "Reembolsado" },
     payInstapay: "Envía {total} por InstaPay a {handle} y escribe abajo la referencia de la transferencia.",
@@ -73,7 +74,13 @@ export const xEs: DeepPartial<XDictionary> = {
     ref: "Referencia de la transferencia", refHint: "El número de referencia o el teléfono del remitente", submit: "Enviar para verificar",
     submitted: "Gracias. Confirmaremos tu pago en breve.", reference: "Referencia", codNote: "Pagas en efectivo al repartidor al recibir el pedido.",
   },
+  whatsapp: { contact: "Escríbenos por WhatsApp", askTemplate: "Hola Netrixo, tengo una pregunta sobre el pedido {number}." },
   orderx: {
+    shipTo: "Enviar a", shipEstimate: "Elige tu gobernación para ver el costo exacto de envío.",
+    codBlocked: "El pago contra entrega no está disponible para este número porque pedidos anteriores fueron rechazados en la puerta. Paga por transferencia y tu pedido seguirá de inmediato.",
+    payWindowOver: "El plazo de pago de este pedido ha vencido. Vuelve a hacerlo, por favor.",
+    payWindowLeft: "Quedan {hours} h {mins} min para pagar", copy: "Copiar", copied: "Copiado", amount: "Importe", sendTo: "Enviar a",
+    uploadProof: "Adjunta el comprobante de la transferencia (opcional)", proofAdded: "Comprobante adjunto",
     cancel: "Cancelar pedido", cancelConfirm: "¿Cancelar este pedido? Los artículos vuelven a la venta y el código usado se libera.",
     cancelled: "Pedido cancelado", cancelReason: "Motivo (opcional)", cannotCancel: "Este pedido ya no se puede cancelar.",
     invoice: "Factura", print: "Imprimir", discount: "Descuento", refunded: "Reembolsado",
