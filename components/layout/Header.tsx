@@ -10,6 +10,7 @@ import { getCategories } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import CartButton from "./CartButton";
 import CategoryBar from "./CategoryBar";
+import HeaderShell from "./HeaderShell";
 import LocaleSwitcher from "./LocaleSwitcher";
 import SearchBar from "./SearchBar";
 import UserMenu from "./UserMenu";
@@ -24,7 +25,7 @@ export default async function Header() {
 
   const trust = storeConfig.announcement ? [storeConfig.announcement] : t.x.home.trust;
   return (
-    <header className="bg-white sticky top-0 z-30">
+    <HeaderShell>
       <div className="bg-solder-deep text-white/85 text-[13px]">
         <div className="container flex items-center justify-between h-9 gap-4">
           <ul className="flex items-center gap-6 min-w-0 overflow-hidden">
@@ -64,6 +65,6 @@ export default async function Header() {
       <Suspense fallback={null}>
         <CategoryBar categories={nav} />
       </Suspense>
-    </header>
+    </HeaderShell>
   );
 }

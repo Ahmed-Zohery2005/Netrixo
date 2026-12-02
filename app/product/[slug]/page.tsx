@@ -103,7 +103,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           )}
         </div>
 
-        <div className="lg:sticky lg:top-40">
+        <div className="lg:sticky lg:top-[calc(var(--hdr,164px)+12px)] lg:transition-[top] lg:duration-300">
           {p.brand && <p className="text-sm text-ink-mute">{p.brand}</p>}
           <h1 className="font-display text-2xl sm:text-[30px] font-semibold leading-tight mt-1">{text.title}</h1>
           {p.ratingCount > 0 && (

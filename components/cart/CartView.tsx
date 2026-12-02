@@ -86,7 +86,7 @@ export default function CartView({
         ))}
       </ul>
 
-      <aside className="panel p-5 lg:sticky lg:top-44">
+      <aside className="panel p-5 lg:sticky lg:top-[calc(var(--hdr,164px)+12px)] lg:transition-[top] lg:duration-300">
         <dl className="space-y-2.5 text-[15px]">
           <div className="flex justify-between"><dt className="text-ink-soft">{t.cart.subtotal}</dt><dd className="font-medium">{formatPrice(subtotal, locale)}</dd></div>
           <div className="flex justify-between">

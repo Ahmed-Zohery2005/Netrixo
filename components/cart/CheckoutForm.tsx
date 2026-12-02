@@ -243,7 +243,7 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
         </section>
       </div>
 
-      <aside className="panel p-5 lg:sticky lg:top-40">
+      <aside className="panel p-5 lg:sticky lg:top-[calc(var(--hdr,164px)+12px)] lg:transition-[top] lg:duration-300">
         <h2 className="font-display text-lg font-medium mb-4">{t.checkout.summary}</h2>
         <ul className="space-y-3 max-h-72 overflow-y-auto">
           {lines.map((l) => (

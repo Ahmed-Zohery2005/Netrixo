@@ -21,7 +21,7 @@ export default function DashboardShell({
   return (
     <div className="container pt-6">
       <div className="grid lg:grid-cols-[240px_1fr] gap-6 items-start">
-        <aside className="panel p-3 lg:sticky lg:top-44">
+        <aside className="panel p-3 lg:sticky lg:top-[calc(var(--hdr,164px)+12px)] lg:transition-[top] lg:duration-300">
           <div className="px-3 py-2">
             <p className="font-display font-semibold text-lg leading-tight">{title}</p>
             {subtitle && <p className="text-sm text-ink-mute truncate">{subtitle}</p>}

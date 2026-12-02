@@ -192,7 +192,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
             </summary>
             {filters}
           </details>
-          <div className="hidden lg:block panel p-4 lg:sticky lg:top-44">
+          <div className="hidden lg:block panel p-4 lg:sticky lg:top-[calc(var(--hdr,164px)+12px)] lg:transition-[top] lg:duration-300">
             <p className="flex items-center gap-2 font-display font-medium">
               <LuSlidersHorizontal className="h-4 w-4" /> {t.shop.filters}
             </p>
