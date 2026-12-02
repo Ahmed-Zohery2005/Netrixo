@@ -24,6 +24,8 @@ export type ProductFormValues = {
   specs: { key: string; keyEn?: string; value: string }[];
   featured?: boolean;
   status?: "DRAFT" | "PENDING" | "APPROVED" | "REJECTED";
+  condition: "NEW" | "USED";
+  conditionNote: string;
 };
 
 export type ProductActionState = { ok?: boolean; error?: string; id?: string; message?: string };
@@ -44,6 +46,8 @@ export default function ProductForm({
   const { t } = useI18n();
   const router = useRouter();
   const f = t.dashboard.form;
+  const cx = t.x.condition;
+  const [condition, setCondition] = useState<"NEW" | "USED">(values.condition);
   const [images, setImages] = useState<string[]>(values.images);
   const [specs, setSpecs] = useState(values.specs.length ? values.specs : [{ key: "", value: "" }]);
   const [url, setUrl] = useState("");
@@ -182,6 +186,20 @@ export default function ProductForm({
               <label className="label" htmlFor="compareAtPrice">{f.compareAtPrice}</label>
               <input id="compareAtPrice" name="compareAtPrice" type="number" min={0} defaultValue={values.compareAtPrice} className="field h-11" dir="ltr" />
             </div>
+          </div>
+          <div>
+            <label className="label" htmlFor="condition">{cx.label}</label>
+            <select id="condition" name="condition" value={condition} onChange={(e) => setCondition(e.target.value as "NEW" | "USED")} className="field h-11">
+              <option value="NEW">{cx.NEW}</option>
+              <option value="USED">{cx.USED}</option>
+            </select>
+            {condition === "USED" && (
+              <div className="mt-3">
+                <label className="label" htmlFor="conditionNote">{cx.note}</label>
+                <textarea id="conditionNote" name="conditionNote" rows={3} defaultValue={values.conditionNote} required minLength={10} maxLength={500} placeholder={cx.notePlaceholder} className="field" />
+                <p className="mt-1 text-xs text-ink-mute">{cx.noteHint}</p>
+              </div>
+            )}
           </div>
           <div>
             <label className="label" htmlFor="stock">{f.stock}</label>

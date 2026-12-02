@@ -28,7 +28,11 @@ export default function ProductCard({ p, locale, t }: { p: CardProduct; locale: 
     <article className="group relative flex flex-col bg-white rounded-[14px] border border-line overflow-hidden hover:border-brand/40 transition-colors">
       <Link href={`/product/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-paper" tabIndex={-1} aria-hidden>
         <img src={p.image} alt="" loading="lazy" className={cn("h-full w-full object-cover", out && "opacity-60")} />
-        {off > 0 && <span className="absolute top-2.5 start-2.5 badge bg-sale text-white">{fmt(t.common.off, { percent: off })}</span>}
+        {p.used ? (
+          <span className="absolute top-2.5 start-2.5 badge bg-ink text-white">{t.x.condition.usedBadge}</span>
+        ) : (
+          off > 0 && <span className="absolute top-2.5 start-2.5 badge bg-sale text-white">{fmt(t.common.off, { percent: off })}</span>
+        )}
       </Link>
       <div className="flex flex-1 flex-col p-3.5 gap-1">
         {hardware && p.sku ? (

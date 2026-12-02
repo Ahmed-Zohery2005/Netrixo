@@ -17,6 +17,7 @@ export const cardSelect = {
   stock: true,
   sku: true,
   specs: true,
+  condition: true,
   rating: true,
   ratingCount: true,
   seller: { select: { storeName: true } },
@@ -34,6 +35,8 @@ export type CardProduct = {
   sku: string | null;
   /** Two key spec values, e.g. ["ATmega328P", "5V"]. */
   spec: string[];
+  /** A used piece, sold as tested. */
+  used: boolean;
   rating: number;
   ratingCount: number;
   store: string | null;
@@ -54,6 +57,7 @@ export function toCard(p: CardRow, locale: Locale): CardProduct {
     stock: p.stock,
     sku: p.sku,
     spec: specLine(p.specs),
+    used: p.condition === "USED",
     rating: p.rating,
     ratingCount: p.ratingCount,
     store: p.seller?.storeName ?? null,

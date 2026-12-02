@@ -48,6 +48,11 @@ enum ProductStatus {
   REJECTED
 }
 
+enum ProductCondition {
+  NEW
+  USED
+}
+
 enum CategoryGroup {
   HARDWARE
   STUDY
@@ -223,6 +228,9 @@ model Product {
   mainImage       String
   images          Json?
   specs           Json?
+  condition       ProductCondition @default(NEW)
+  /// Shown to buyers for used items: the honest state of the piece and any marks or defects.
+  conditionNote   String?
   tags            String?
   featured        Boolean        @default(false)
   status          ProductStatus  @default(PENDING)
@@ -243,6 +251,7 @@ model Product {
   @@index([status, categoryId])
   @@index([sellerId])
   @@index([featured])
+  @@index([condition])
 }
 
 model Order {
@@ -313,6 +322,8 @@ model OrderItem {
   image          String
   price          Int
   quantity       Int
+  /// Snapshot of the product's condition when it was ordered.
+  condition      ProductCondition @default(NEW)
   status         ItemStatus      @default(PENDING)
   commissionRate Int             @default(0)
   returnedQty    Int             @default(0)

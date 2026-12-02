@@ -182,6 +182,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
               image: l.p.mainImage,
               price: l.p.price,
               quantity: l.quantity,
+              condition: l.p.condition,
               commissionRate: l.p.seller ? l.p.seller.commissionRate : 0,
             })),
           },

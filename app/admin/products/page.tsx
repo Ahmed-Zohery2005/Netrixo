@@ -78,7 +78,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
                     <img src={p.mainImage} alt="" className="h-12 w-12 rounded-lg object-cover border border-line" />
                     <div className="min-w-0">
                       <Link href={`/product/${p.slug}`} className="font-medium truncate block max-w-[300px] hover:text-brand">{p.title}</Link>
-                      <p className="text-xs text-ink-mute">{categoryName(p.category, locale)}{p.featured ? ` · ${t.dashboard.featured}` : ""}</p>
+                      <p className="text-xs text-ink-mute">{categoryName(p.category, locale)}{p.featured ? ` · ${t.dashboard.featured}` : ""}{p.condition === "USED" ? ` · ${t.x.condition.usedBadge}` : ""}</p>
                     </div>
                   </div>
                 </td>

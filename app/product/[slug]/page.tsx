@@ -74,6 +74,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       priceCurrency: "EGP",
       price: p.price,
       availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: p.condition === "USED" ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
     },
     ...(p.ratingCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating.toFixed(1), reviewCount: p.ratingCount } } : {}),
   };
@@ -119,6 +120,16 @@ export default async function ProductPage({ params }: { params: Params }) {
           <p className={`mt-2 text-sm font-medium ${p.stock > 0 ? "text-ok" : "text-sale"}`}>
             {p.stock <= 0 ? t.common.outOfStock : p.stock <= 5 ? fmt(t.common.onlyLeft, { count: p.stock }) : t.common.inStock}
           </p>
+
+          {p.condition === "USED" && (
+            <div className="mt-4 rounded-[12px] border border-ink/15 bg-paper p-4">
+              <p className="flex flex-wrap items-center gap-2 font-medium">
+                <span className="badge bg-ink text-white">{t.x.condition.usedBadge}</span>
+                {t.x.condition.productTitle}
+              </p>
+              {p.conditionNote && <p className="mt-2 text-[15px] text-ink-soft whitespace-pre-line">{p.conditionNote}</p>}
+            </div>
+          )}
 
           <div className="mt-6">
             <BuyBox item={item} wished={!!wished} />

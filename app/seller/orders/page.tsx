@@ -75,7 +75,7 @@ export default async function SellerOrders({ searchParams }: { searchParams: Pro
                         <li key={i.id} className="flex gap-3">
                           <img src={i.image} alt="" className="h-12 w-12 rounded-lg object-cover border border-line" />
                           <div className="flex-1 min-w-0">
-                            <p className="text-[15px] leading-snug">{i.title}</p>
+                            <p className="text-[15px] leading-snug">{i.title}{i.condition === "USED" && <span className="ms-1.5 badge text-[11px] px-1.5 py-0 bg-ink text-white align-middle">{x.condition.usedBadge}</span>}</p>
                             <p className="text-sm text-ink-mute">{i.quantity} × {formatPrice(i.price, locale)}</p>
                             <span className={cn("badge text-[12px] mt-1", TONE[i.status])}>{x.orderx.itemStatuses[i.status]}</span>
                             {i.cancelReason && <p className="text-xs text-sale mt-1">{i.cancelReason}</p>}

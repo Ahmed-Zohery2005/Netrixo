@@ -15,6 +15,7 @@ type ItemView = {
   quantity: number;
   status?: "PENDING" | "PREPARING" | "READY" | "CANCELLED";
   returnedQty?: number;
+  condition?: "NEW" | "USED";
   product: { slug: string } | null;
 };
 
@@ -91,6 +92,7 @@ export default function OrderSummary({
                 )}
                 <p className="text-sm text-ink-mute mt-0.5">{i.quantity} × {formatPrice(i.price, locale)}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
+                  {i.condition === "USED" && <span className="badge text-[12px] px-2 py-0.5 bg-ink text-white">{x.condition.usedBadge}</span>}
                   {i.status && (showItemStatus || i.status === "CANCELLED") && (
                     <span className={cn("badge text-[12px] px-2 py-0.5", ITEM_TONE[i.status])}>{x.orderx.itemStatuses[i.status]}</span>
                   )}

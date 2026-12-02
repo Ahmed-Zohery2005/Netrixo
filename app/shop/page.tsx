@@ -51,6 +51,8 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
   const min = Number(one(sp.min)) || undefined;
   const max = Number(one(sp.max)) || undefined;
   const inStock = one(sp.stock) === "1";
+  const conditionParam = one(sp.condition);
+  const condition = conditionParam === "new" ? "NEW" : conditionParam === "used" ? "USED" : undefined;
   const sort = one(sp.sort) ?? "featured";
   const page = Math.max(1, Number(one(sp.page)) || 1);
 
@@ -66,6 +68,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
   }
   if (min || max) and.push({ price: { ...(min ? { gte: min } : {}), ...(max ? { lte: max } : {}) } });
   if (inStock) and.push({ stock: { gt: 0 } });
+  if (condition) and.push({ condition });
 
   const orderBy: Prisma.ProductOrderByWithRelationInput[] =
     sort === "newest" ? [{ createdAt: "desc" }]
@@ -131,6 +134,14 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
           <span className="text-ink-mute">–</span>
           <input name="max" type="number" min={0} inputMode="numeric" aria-label={`${t.shop.price}: ${t.shop.max}`} defaultValue={max ?? ""} placeholder={t.shop.max} className="field h-10 text-sm" />
         </div>
+      </fieldset>
+      <fieldset>
+        <legend className="label">{t.x.condition.filter}</legend>
+        <select name="condition" aria-label={t.x.condition.filter} defaultValue={conditionParam === "new" || conditionParam === "used" ? conditionParam : ""} className="field h-10 text-sm">
+          <option value="">{t.x.condition.all}</option>
+          <option value="new">{t.x.condition.NEW}</option>
+          <option value="used">{t.x.condition.USED}</option>
+        </select>
       </fieldset>
       <label className="flex items-center gap-2 text-[15px]">
         <input type="checkbox" name="stock" value="1" defaultChecked={inStock} className="rounded border-line text-brand focus:ring-brand" />

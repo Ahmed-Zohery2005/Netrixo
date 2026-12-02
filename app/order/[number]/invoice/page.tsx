@@ -63,7 +63,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           <tbody>
             {items.map((i) => (
               <tr key={i.id} className="border-b border-line">
-                <td className="py-2.5">{i.title}</td>
+                <td className="py-2.5">{i.title}{i.condition === "USED" && <span className="text-ink-mute"> ({t.x.condition.usedBadge})</span>}</td>
                 <td className="py-2.5 text-center">{i.quantity}</td>
                 <td className="py-2.5 text-end">{formatPrice(i.price, locale)}</td>
                 <td className="py-2.5 text-end">{formatPrice(i.price * i.quantity, locale)}</td>

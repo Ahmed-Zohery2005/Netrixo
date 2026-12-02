@@ -49,7 +49,7 @@ export default async function SellerProducts() {
                       <img src={p.mainImage} alt="" className="h-12 w-12 rounded-lg object-cover border border-line" />
                       <div className="min-w-0">
                         <p className="font-medium truncate max-w-[320px]">{p.title}</p>
-                        <p className="text-xs text-ink-mute">{categoryName(p.category, locale)}</p>
+                        <p className="text-xs text-ink-mute">{categoryName(p.category, locale)}{p.condition === "USED" ? ` · ${t.x.condition.usedBadge}` : ""}</p>
                         {p.status === "REJECTED" && p.rejectionReason && <p className="text-xs text-sale mt-0.5">{p.rejectionReason}</p>}
                       </div>
                     </div>

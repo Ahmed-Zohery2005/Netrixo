@@ -140,6 +140,18 @@ export const xEn = {
     reference: "Reference",
     codNote: "You pay the courier in cash when the order arrives.",
   },
+  condition: {
+    label: "Condition",
+    NEW: "New",
+    USED: "Used – tested",
+    usedBadge: "Used",
+    note: "Condition and any marks or defects",
+    notePlaceholder: "e.g. Fully working, tested on 2 Dec. Light scratches on the back, pins straight.",
+    noteHint: "Buyers see this on the product page, so be exact: it protects you from returns. Used items never show a struck-through price.",
+    productTitle: "Used piece – tested before sale",
+    filter: "Condition",
+    all: "All",
+  },
   orderx: {
     shipTo: "Deliver to",
     shipEstimate: "Pick your governorate to see the exact delivery fee.",

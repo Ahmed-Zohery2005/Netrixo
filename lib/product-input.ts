@@ -17,7 +17,9 @@ export const productInput = z.object({
   tags: z.string().trim().max(190).optional(),
   images: z.array(imageUrl).min(1).max(6),
   specs: z.array(z.object({ key: z.string().trim().min(1).max(60), keyEn: z.string().trim().max(60).optional(), value: z.string().trim().min(1).max(160) })).max(30),
-});
+  condition: z.enum(["NEW", "USED"]).default("NEW"),
+  conditionNote: z.string().trim().max(500).optional(),
+}).refine((d) => d.condition === "NEW" || (d.conditionNote?.length ?? 0) >= 10, { path: ["conditionNote"], message: "condition note required" });
 
 export type ProductInput = z.infer<typeof productInput>;
 
@@ -54,6 +56,8 @@ export function parseProductForm(formData: FormData) {
     tags: opt("tags"),
     images: json<string[]>(formData.get("images"), []),
     specs: json<{ key: string; value: string }[]>(formData.get("specs"), []).filter((s) => s.key?.trim() && s.value?.trim()),
+    condition: formData.get("condition") === "USED" ? "USED" : "NEW",
+    conditionNote: opt("conditionNote"),
   });
 }
 
@@ -64,7 +68,8 @@ export function productData(d: ProductInput) {
     description: d.description,
     translations: d.titleEn || d.descriptionEn ? { en: { title: d.titleEn ?? "", description: d.descriptionEn ?? "" } } : undefined,
     price: d.price,
-    compareAtPrice: d.compareAtPrice && d.compareAtPrice > d.price ? d.compareAtPrice : null,
+    // A used piece is not "discounted" from its own earlier price, so it never shows a struck-through price.
+    compareAtPrice: d.condition === "NEW" && d.compareAtPrice && d.compareAtPrice > d.price ? d.compareAtPrice : null,
     stock: d.stock,
     categoryId: d.categoryId,
     brand: d.brand ?? null,
@@ -73,5 +78,7 @@ export function productData(d: ProductInput) {
     mainImage,
     images: rest,
     specs: d.specs,
+    condition: d.condition,
+    conditionNote: d.condition === "USED" ? d.conditionNote ?? null : null,
   };
 }
