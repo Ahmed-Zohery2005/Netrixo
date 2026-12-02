@@ -112,7 +112,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
       {sort !== "featured" && <input type="hidden" name="sort" value={sort} />}
       <fieldset>
         <legend className="label">{t.shop.category}</legend>
-        <select name="category" defaultValue={category?.slug ?? ""} className="field h-10 text-sm">
+        <select name="category" aria-label={t.shop.category} defaultValue={category?.slug ?? ""} className="field h-10 text-sm">
           <option value="">{t.common.all}</option>
           {GROUPS.map((g) => (
             <optgroup key={g} label={t.groups[g]}>
@@ -127,9 +127,9 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
       <fieldset>
         <legend className="label">{t.shop.price}</legend>
         <div className="flex items-center gap-2">
-          <input name="min" type="number" min={0} inputMode="numeric" defaultValue={min ?? ""} placeholder={t.shop.min} className="field h-10 text-sm" />
+          <input name="min" type="number" min={0} inputMode="numeric" aria-label={`${t.shop.price}: ${t.shop.min}`} defaultValue={min ?? ""} placeholder={t.shop.min} className="field h-10 text-sm" />
           <span className="text-ink-mute">–</span>
-          <input name="max" type="number" min={0} inputMode="numeric" defaultValue={max ?? ""} placeholder={t.shop.max} className="field h-10 text-sm" />
+          <input name="max" type="number" min={0} inputMode="numeric" aria-label={`${t.shop.price}: ${t.shop.max}`} defaultValue={max ?? ""} placeholder={t.shop.max} className="field h-10 text-sm" />
         </div>
       </fieldset>
       <label className="flex items-center gap-2 text-[15px]">
@@ -157,8 +157,8 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
         )}
       </nav>
 
-      <div className={cn("rounded-[20px] px-5 py-6 sm:px-8 mb-6", isHardware ? "bg-solder text-white" : "bg-white border border-line")}>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold">{title}</h1>
+      <div className={cn("rounded-[20px] px-5 py-4 sm:py-6 sm:px-8 mb-4 sm:mb-6", isHardware ? "bg-solder text-white" : "bg-white border border-line")}>
+        <h1 className="font-display text-xl sm:text-3xl font-semibold">{title}</h1>
         <p className={cn("mt-1 text-sm", isHardware ? "text-white/70" : "text-ink-mute")}>{fmt(t.shop.results, { count: total })}</p>
         {group && (
           <div className="mt-4 flex gap-2 overflow-x-auto scrollbar-none -mx-1 px-1">
@@ -184,14 +184,20 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
         )}
       </div>
 
-      <div className="grid lg:grid-cols-[250px_1fr] gap-6">
+      <div className="grid lg:grid-cols-[250px_1fr] gap-4 lg:gap-6">
         <aside>
-          <details className="lg:hidden panel p-4">
-            <summary className="flex items-center gap-2 font-display font-medium cursor-pointer list-none">
-              <LuSlidersHorizontal className="h-4 w-4" /> {t.shop.filters}
-            </summary>
-            {filters}
-          </details>
+          {/* Phones: filters and sorting share one row; open filters take the full width. */}
+          <div className="lg:hidden flex flex-wrap items-start gap-2">
+            <details className="panel px-4 py-2 flex-1 min-w-0 open:basis-full open:order-last">
+              <summary className="flex items-center gap-2 min-h-7 font-display font-medium cursor-pointer list-none">
+                <LuSlidersHorizontal className="h-4 w-4" /> {t.shop.filters}
+              </summary>
+              {filters}
+            </details>
+            <Suspense fallback={null}>
+              <SortSelect />
+            </Suspense>
+          </div>
           <div className="hidden lg:block panel p-4 lg:sticky lg:top-[calc(var(--hdr,164px)+12px)] lg:transition-[top] lg:duration-300">
             <p className="flex items-center gap-2 font-display font-medium">
               <LuSlidersHorizontal className="h-4 w-4" /> {t.shop.filters}
@@ -201,7 +207,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
         </aside>
 
         <section>
-          <div className="flex items-center justify-end mb-4">
+          <div className="hidden lg:flex items-center justify-end mb-4">
             <Suspense fallback={null}>
               <SortSelect />
             </Suspense>

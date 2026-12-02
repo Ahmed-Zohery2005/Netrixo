@@ -28,7 +28,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
     <div>
       <div className="flex items-center justify-between gap-4 mb-4">
         <h1 className="font-display text-2xl font-semibold">{t.dashboard.users}</h1>
-        <form action="/admin/users"><input name="q" defaultValue={q} placeholder={t.common.search} className="field h-9 text-sm w-56" /></form>
+        <form action="/admin/users"><input name="q" type="search" aria-label={t.common.search} defaultValue={q} placeholder={t.common.search} className="field h-9 text-sm w-56" /></form>
       </div>
       <div className="panel overflow-x-auto">
         <table className="w-full text-[15px]">

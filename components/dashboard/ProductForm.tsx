@@ -135,7 +135,7 @@ export default function ProductForm({
           </div>
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => upload(e.target.files)} />
           <div className="mt-4 flex gap-2">
-            <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder={f.imageUrl} dir="ltr" className="field h-10 text-sm flex-1" />
+            <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder={f.imageUrl} aria-label={f.imageUrl} dir="ltr" className="field h-10 text-sm flex-1" />
             <button
               type="button"
               className="btn-ghost btn-sm"
@@ -157,8 +157,8 @@ export default function ProductForm({
           <div className="space-y-2">
             {specs.map((s, i) => (
               <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-2">
-                <input value={s.key} onChange={(e) => setSpecs(specs.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))} placeholder={f.specKey} className="field h-10 text-sm" />
-                <input value={s.value} onChange={(e) => setSpecs(specs.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} placeholder={f.specValue} className="field h-10 text-sm" />
+                <input value={s.key} onChange={(e) => setSpecs(specs.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))} placeholder={f.specKey} aria-label={f.specKey} className="field h-10 text-sm" />
+                <input value={s.value} onChange={(e) => setSpecs(specs.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} placeholder={f.specValue} aria-label={f.specValue} className="field h-10 text-sm" />
                 <button type="button" onClick={() => setSpecs(specs.filter((_, j) => j !== i))} className="h-10 w-10 grid place-items-center rounded-[10px] border border-line text-ink-mute hover:text-sale" aria-label={t.common.delete}>
                   <LuTrash2 className="h-4 w-4" />
                 </button>

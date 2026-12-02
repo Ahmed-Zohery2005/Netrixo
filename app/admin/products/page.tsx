@@ -55,7 +55,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
         ))}
         <form className="ms-auto" action="/admin/products">
           {status && <input type="hidden" name="status" value={status} />}
-          <input name="q" defaultValue={q} placeholder={t.common.search} className="field h-9 text-sm w-56" />
+          <input name="q" type="search" aria-label={t.common.search} defaultValue={q} placeholder={t.common.search} className="field h-9 text-sm w-56" />
         </form>
       </div>
       <div className="panel overflow-x-auto">

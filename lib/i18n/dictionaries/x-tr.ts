@@ -76,6 +76,7 @@ export const xTr: DeepPartial<XDictionary> = {
   },
   whatsapp: { contact: "Bize WhatsApp'tan yaz", askTemplate: "Merhaba Netrixo, {number} numaralı sipariş hakkında bir sorum var." },
   orderx: {
+    freeFrom: "{amount} ve üzeri siparişlerde ücretsiz teslimat",
     shipTo: "Teslimat yeri", shipEstimate: "Kesin teslimat ücretini görmek için ilini seç.",
     codBlocked: "Bu numara için kapıda ödeme kullanılamıyor, çünkü önceki siparişler kapıda reddedildi. Havale ile öde, siparişin hemen işleme alınsın.",
     payWindowOver: "Bu siparişin ödeme süresi doldu. Lütfen yeniden sipariş ver.",

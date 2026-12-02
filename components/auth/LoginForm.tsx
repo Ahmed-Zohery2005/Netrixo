@@ -58,7 +58,7 @@ export default function LoginForm() {
           <div>
             <div className="flex items-baseline justify-between gap-2">
               <label htmlFor="password" className="label">{t.auth.password}</label>
-              <Link href="/forgot-password" className="text-sm link">{t.x.reset.forgot}</Link>
+              <Link href="/forgot-password" className="inline-block py-2 -my-2 text-sm link">{t.x.reset.forgot}</Link>
             </div>
             <input id="password" name="password" type="password" dir="ltr" autoComplete="current-password" required className="field h-11 text-start" />
           </div>

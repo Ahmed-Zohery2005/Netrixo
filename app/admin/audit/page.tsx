@@ -24,7 +24,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           <h1 className="font-display text-2xl font-semibold">{t.team.auditTitle}</h1>
           <p className="text-ink-soft text-sm mt-1">{t.team.auditText}</p>
         </div>
-        <form action="/admin/audit"><input name="q" defaultValue={q} placeholder={t.common.search} className="field h-9 text-sm w-56" /></form>
+        <form action="/admin/audit"><input name="q" type="search" aria-label={t.common.search} defaultValue={q} placeholder={t.common.search} className="field h-9 text-sm w-56" /></form>
       </div>
       <div className="panel overflow-x-auto">
         <table className="w-full text-sm">

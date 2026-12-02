@@ -16,7 +16,7 @@ export default function SortSelect() {
     <label className="flex items-center gap-2 text-sm text-ink-soft">
       <span className="hidden sm:inline">{t.shop.sort}</span>
       <select
-        className="field h-10 w-auto py-0 text-sm"
+        className="field h-11 lg:h-10 w-auto py-0 text-sm"
         value={value}
         onChange={(e) => {
           const next = new URLSearchParams(params.toString());

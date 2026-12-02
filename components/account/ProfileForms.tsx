@@ -22,7 +22,7 @@ export default function ProfileForms({ name, email, phone }: { name: string; ema
         <h2 className="font-display text-lg font-medium">{t.account.profile}</h2>
         <div>
           <label className="label" htmlFor="pf-name">{t.auth.name}</label>
-          <input id="pf-name" name="name" defaultValue={name} className="field h-11" required />
+          <input id="pf-name" name="name" defaultValue={name} autoComplete="name" className="field h-11" required />
         </div>
         <div>
           <label className="label" htmlFor="pf-email">{t.auth.email}</label>
@@ -30,7 +30,7 @@ export default function ProfileForms({ name, email, phone }: { name: string; ema
         </div>
         <div>
           <label className="label" htmlFor="pf-phone">{t.auth.phone}</label>
-          <input id="pf-phone" name="phone" defaultValue={phone} dir="ltr" inputMode="tel" className="field h-11 text-start" />
+          <input id="pf-phone" name="phone" type="tel" defaultValue={phone} dir="ltr" inputMode="tel" autoComplete="tel" className="field h-11 text-start" />
         </div>
         {p.error && <p className="text-sm text-sale">{p.error}</p>}
         {p.ok && <p className="text-sm text-ok">{t.account.profileSaved}</p>}

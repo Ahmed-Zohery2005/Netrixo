@@ -77,7 +77,7 @@ export default function CartView({
                     <LuPlus className="h-4 w-4" />
                   </button>
                 </div>
-                <button type="button" onClick={() => remove(l.id)} className="inline-flex items-center gap-1.5 text-sm text-ink-mute hover:text-sale">
+                <button type="button" onClick={() => remove(l.id)} className="inline-flex items-center gap-1.5 min-h-10 px-2 -mx-2 rounded-lg text-sm text-ink-mute hover:text-sale">
                   <LuTrash2 className="h-4 w-4" /> {t.cart.remove}
                 </button>
               </div>

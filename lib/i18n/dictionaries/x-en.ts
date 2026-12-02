@@ -143,6 +143,7 @@ export const xEn = {
   orderx: {
     shipTo: "Deliver to",
     shipEstimate: "Pick your governorate to see the exact delivery fee.",
+    freeFrom: "Free delivery on orders from {amount}",
     codBlocked: "Cash on delivery is not available for this number because earlier orders were refused at the door. Please pay by transfer and your order will go through right away.",
     payWindowOver: "The payment window for this order has passed. Please place it again.",
     payWindowLeft: "{hours}h {mins}m left to pay",

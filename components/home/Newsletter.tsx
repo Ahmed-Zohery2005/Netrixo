@@ -17,7 +17,7 @@ export default function Newsletter() {
         </div>
         <form action={action} className="flex flex-col sm:flex-row gap-2 w-full md:w-[440px]">
           <label htmlFor="nl-email" className="sr-only">{t.home.newsletterPlaceholder}</label>
-          <input id="nl-email" name="email" type="email" required placeholder={t.home.newsletterPlaceholder} className="field h-11 flex-1" />
+          <input id="nl-email" name="email" type="email" autoComplete="email" required placeholder={t.home.newsletterPlaceholder} className="field h-11 flex-1" />
           <button className="btn-dark" disabled={pending}>{t.home.newsletterCta}</button>
           <p className="sr-only" aria-live="polite">{state.status}</p>
         </form>

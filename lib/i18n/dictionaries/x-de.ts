@@ -76,6 +76,7 @@ export const xDe: DeepPartial<XDictionary> = {
   },
   whatsapp: { contact: "Schreib uns auf WhatsApp", askTemplate: "Hallo Netrixo, ich habe eine Frage zur Bestellung {number}." },
   orderx: {
+    freeFrom: "Kostenlose Lieferung ab {amount}",
     shipTo: "Liefern nach", shipEstimate: "Wähle dein Gouvernement, um die genauen Lieferkosten zu sehen.",
     codBlocked: "Nachnahme ist für diese Nummer nicht verfügbar, weil frühere Bestellungen an der Tür abgelehnt wurden. Bezahle per Überweisung, dann geht deine Bestellung sofort durch.",
     payWindowOver: "Die Zahlungsfrist für diese Bestellung ist abgelaufen. Bitte bestelle erneut.",

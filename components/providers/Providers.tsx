@@ -24,6 +24,8 @@ export default function Providers({
         {children}
         <Toaster
           position="bottom-center"
+          // Lifts above the product page buy bar when it is showing (see BuyBox).
+          containerStyle={{ bottom: "calc(16px + var(--buybar, 0px))" }}
           toastOptions={{
             style: { fontFamily: "inherit", borderRadius: 10, background: "#141A24", color: "#fff", fontSize: 14 },
           }}

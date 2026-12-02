@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LuBanknote, LuRotateCcw, LuStore, LuTruck } from "react-icons/lu";
+import { LuBanknote, LuRotateCcw, LuStore } from "react-icons/lu";
+import DeliveryEstimate from "@/components/product/DeliveryEstimate";
 import BuyBox from "@/components/product/BuyBox";
 import Gallery from "@/components/product/Gallery";
 import Price from "@/components/product/Price";
@@ -124,7 +125,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <ul className="mt-6 panel divide-y divide-line">
-            <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuTruck className="h-5 w-5 text-copper" /> {t.product.delivery}</li>
+            <DeliveryEstimate shippingFee={settings.shippingFee} freeThreshold={settings.freeShippingThreshold} rates={settings.shippingRates as Record<string, number>} />
             <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuBanknote className="h-5 w-5 text-copper" /> {t.product.cod}</li>
             <li className="flex items-center gap-3 p-3.5 text-[15px]"><LuRotateCcw className="h-5 w-5 text-copper" /> {t.product.returns.replace("14", String(settings.returnWindowDays))}</li>
             <li className="flex items-center gap-3 p-3.5 text-[15px]">

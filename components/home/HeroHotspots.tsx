@@ -49,7 +49,7 @@ export default function HeroHotspots({ image, alt, spots, hint }: { image: strin
                   toast.success(t.common.added);
                 }}
                 aria-label={`${t.common.addToCart}: ${s.title}`}
-                className="h-6 w-6 rounded-[6px] bg-copper text-[#1A0F05] grid place-items-center hover:bg-copper-light disabled:opacity-40"
+                className="h-8 w-8 rounded-[6px] bg-copper text-[#1A0F05] grid place-items-center hover:bg-copper-light disabled:opacity-40"
               >
                 <LuPlus className="h-4 w-4" />
               </button>

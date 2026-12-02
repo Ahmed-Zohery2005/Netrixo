@@ -13,7 +13,7 @@ export default function CartButton() {
   const count = ready ? cartCount(lines) : 0;
 
   return (
-    <Link href="/cart" className="relative flex flex-col items-center gap-0.5 text-ink hover:text-brand px-2" aria-label={t.nav.cart}>
+    <Link href="/cart" className="relative flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 text-ink hover:text-brand px-2" aria-label={t.nav.cart}>
       <LuShoppingCart className="h-6 w-6" />
       <span className="text-[11px] font-medium hidden sm:block">{t.nav.cart}</span>
       {count > 0 && (

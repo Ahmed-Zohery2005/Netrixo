@@ -28,7 +28,7 @@ export default function LocaleSwitcher({ className, tone = "light" }: { classNam
           });
         }}
         className={cn(
-          "appearance-none bg-transparent border-0 p-0 pe-1 text-sm cursor-pointer focus:ring-0",
+          "appearance-none bg-transparent border-0 p-0 pe-1 h-9 min-w-[64px] text-sm cursor-pointer focus:ring-0",
           tone === "light" ? "text-white" : "text-ink"
         )}
       >

@@ -85,7 +85,9 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
   const rate = gov ? rates[gov] : undefined;
   const shipping = freeThreshold > 0 && subtotal >= freeThreshold ? 0 : typeof rate === "number" ? rate : shippingFee;
   const discount = coupon ? Math.min(coupon.discount, subtotal) : 0;
-  const total = Math.max(0, subtotal - discount) + shipping;
+  // Until a governorate is picked the delivery fee is unknown, so it stays out of the total.
+  const shippingKnown = !!gov || shipping === 0;
+  const total = Math.max(0, subtotal - discount) + (shippingKnown ? shipping : 0);
   const err = state.fieldErrors ?? {};
   const field = (name: keyof NonNullable<PlaceOrderState["fieldErrors"]>) =>
     err[name] ? <p className="mt-1 text-sm text-sale">{err[name]}</p> : null;
@@ -297,7 +299,7 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
             <dt className="text-ink-soft">{t.cart.shipping}</dt>
             <dd>{!gov && shipping > 0 ? <span className="text-ink-mute text-sm">{t.checkout.chooseGovernorate}</span> : shipping === 0 ? t.cart.free : formatPrice(shipping, locale)}</dd>
           </div>
-          <div className="flex justify-between pt-2 text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(total, locale)}</dd></div>
+          <div className="flex justify-between pt-2 text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(total, locale)}{!shippingKnown && <span className="ms-1 text-sm font-normal text-ink-mute">+ {t.cart.shipping}</span>}</dd></div>
         </dl>
         {state.error && <p className="mt-4 text-sm text-sale rounded-lg bg-sale/5 p-3">{state.error}</p>}
         <button className="btn-primary w-full h-12 mt-4 text-base" disabled={pending || methods.length === 0}>

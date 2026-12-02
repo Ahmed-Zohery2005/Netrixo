@@ -76,6 +76,7 @@ export const xEs: DeepPartial<XDictionary> = {
   },
   whatsapp: { contact: "Escríbenos por WhatsApp", askTemplate: "Hola Netrixo, tengo una pregunta sobre el pedido {number}." },
   orderx: {
+    freeFrom: "Envío gratis desde {amount}",
     shipTo: "Enviar a", shipEstimate: "Elige tu gobernación para ver el costo exacto de envío.",
     codBlocked: "El pago contra entrega no está disponible para este número porque pedidos anteriores fueron rechazados en la puerta. Paga por transferencia y tu pedido seguirá de inmediato.",
     payWindowOver: "El plazo de pago de este pedido ha vencido. Vuelve a hacerlo, por favor.",

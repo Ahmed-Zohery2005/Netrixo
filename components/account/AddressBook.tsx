@@ -33,7 +33,7 @@ function AddressForm({ value, onDone }: { value?: Address; onDone: () => void })
       </div>
       <div>
         <label className="label" htmlFor="a-phone">{t.checkout.phone}</label>
-        <input id="a-phone" name="phone" type="tel" dir="ltr" defaultValue={value?.phone} required placeholder="01xxxxxxxxx" className="field h-11 text-start" />
+        <input id="a-phone" name="phone" type="tel" autoComplete="tel" dir="ltr" defaultValue={value?.phone} required placeholder="01xxxxxxxxx" className="field h-11 text-start" />
       </div>
       <div>
         <label className="label" htmlFor="a-gov">{t.checkout.governorate}</label>
@@ -44,7 +44,7 @@ function AddressForm({ value, onDone }: { value?: Address; onDone: () => void })
       </div>
       <div>
         <label className="label" htmlFor="a-city">{t.checkout.city}</label>
-        <input id="a-city" name="city" defaultValue={value?.city} required className="field h-11" />
+        <input id="a-city" name="city" defaultValue={value?.city} required autoComplete="address-level2" className="field h-11" />
       </div>
       <div>
         <label className="label" htmlFor="a-notes">{t.checkout.notes}</label>
@@ -52,7 +52,7 @@ function AddressForm({ value, onDone }: { value?: Address; onDone: () => void })
       </div>
       <div className="sm:col-span-2">
         <label className="label" htmlFor="a-address">{t.checkout.street}</label>
-        <textarea id="a-address" name="address" rows={2} defaultValue={value?.address} required className="field" />
+        <textarea id="a-address" name="address" rows={2} defaultValue={value?.address} required autoComplete="street-address" className="field" />
       </div>
       <label className="sm:col-span-2 flex items-center gap-2 text-sm">
         <input type="checkbox" name="isDefault" defaultChecked={value?.isDefault} className="h-4 w-4 accent-[#0D3A2C]" /> {a.makeDefault}
