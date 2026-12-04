@@ -136,6 +136,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
         if (!p || p.status !== "APPROVED" || (p.seller && p.seller.status !== "APPROVED") || !groupOpen(settings, p.category.group)) {
           throw new OrderError(fmt(t.checkout.errors.unavailable, { title: title || "—" }));
         }
+        if (p.stock <= 0) throw new OrderError(fmt(t.checkout.errors.unavailable, { title }));
         if (p.stock < quantity) throw new OrderError(fmt(t.checkout.errors.stock, { title, count: p.stock }));
         return { p, quantity, title: p.title };
       });
