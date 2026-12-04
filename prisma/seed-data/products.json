@@ -56,11 +56,11 @@
   "brand": "Arduino",
   "featured": true,
   "title": "أردوينو أونو R3 الأصلي (صناعة إيطاليا)",
-  "description": "البوردة الأصلية من Arduino بشريحة ATmega16U2 للـ USB. اختيار المعامل ومشاريع التخرج اللي محتاجة ثبات وضمان.",
+  "description": "البوردة الأصلية من Arduino بشريحة ATmega16U2 للـ USB. اختيار المعامل والمشاريع اللي محتاجة ثبات وضمان.",
   "translations": {
    "en": {
     "title": "Arduino UNO R3 original (made in Italy)",
-    "description": "The original board from Arduino with an ATmega16U2 USB chip. The pick for labs and graduation projects that need reliability."
+    "description": "The original board from Arduino with an ATmega16U2 USB chip. The pick for labs and projects that need reliability."
    }
   },
   "specs": [

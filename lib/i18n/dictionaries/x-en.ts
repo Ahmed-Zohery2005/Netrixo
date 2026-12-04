@@ -10,7 +10,7 @@ export const xEn = {
     partsFrom: "Parts from",
     tapHint: "Tap any part in the photo to add it to your cart",
     kitsTitle: "Start from a ready kit",
-    kitsText: "Each kit has exactly the parts the project needs, with the wiring diagram and code step by step.",
+    kitsText: "Each kit has exactly the parts the project needs.",
     allKits: "All kits",
     pieces: "{count} parts",
     diagram: "Diagram",
@@ -238,6 +238,8 @@ export const xEn = {
     requestReturn: "Request a return",
     remitted: "Cash handed over",
     markRemitted: "Mark cash received from courier",
+    otherGov: "Delivery to your governorate isn't set up yet. Message us on WhatsApp before you order and we'll see if it's possible.",
+    otherGovGroup: "Other governorates (message us first)",
   },
   returns: {
     title: "Returns",

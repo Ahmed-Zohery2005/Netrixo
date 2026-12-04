@@ -98,7 +98,10 @@ export default async function ProductPage({ params }: { params: Params }) {
 
       <div className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-start">
         <div>
-          <Gallery images={images} alt={text.title} />
+          <div className="relative">
+            <Gallery images={images} alt={text.title} />
+            {p.stock <= 0 && <span className="absolute top-3 start-3 z-10 badge bg-copper-tint text-copper-dark">{t.x.soon.title}</span>}
+          </div>
           {photoCredit && (
             <p className="mt-2 text-xs text-ink-mute" dir="ltr">
               Photo:{" "}

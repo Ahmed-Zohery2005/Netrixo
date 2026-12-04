@@ -13,3 +13,11 @@ export function governorateLabel(value: string, localized: readonly string[]) {
 }
 
 export type Governorate = (typeof GOVERNORATES)[number];
+
+/**
+ * Where delivery actually happens today: Aswan, plus Cairo through the train handover.
+ * Every other governorate is future; it stays selectable (the owner may agree a delivery on WhatsApp)
+ * but is never presented as covered.
+ */
+export const SERVED_GOVERNORATES = ["Aswan", "Cairo"] as const satisfies readonly Governorate[];
+export const isServed = (g: string) => (SERVED_GOVERNORATES as readonly string[]).includes(g);

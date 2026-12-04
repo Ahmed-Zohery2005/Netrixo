@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LuMinus, LuPlus, LuShoppingCart, LuTrash2 } from "react-icons/lu";
+import GovernorateOptions from "@/components/GovernorateOptions";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useHydrated } from "@/lib/hooks";
 import { fmt } from "@/lib/i18n/format";
 import { formatPrice } from "@/lib/money";
 import { cartSubtotal, useCart } from "@/lib/stores/cart";
-import { GOVERNORATES, SHIP_GOV_KEY } from "@/lib/governorates";
+import { GOVERNORATES, isServed, SHIP_GOV_KEY } from "@/lib/governorates";
 
 export default function CartView({
   shippingFee, freeThreshold, rates,
@@ -99,10 +100,9 @@ export default function CartView({
             <label className="label text-xs" htmlFor="cart-gov">{t.x.orderx.shipTo}</label>
             <select id="cart-gov" value={gov} onChange={(e) => pickGov(e.target.value)} className="field h-10">
               <option value="">{t.checkout.chooseGovernorate}</option>
-              {GOVERNORATES.map((g, i) => (
-                <option key={g} value={g}>{t.governorates[i] ?? g}</option>
-              ))}
+              <GovernorateOptions />
             </select>
+            {gov && !isServed(gov) && <p className="text-xs text-copper-dark mt-1">{t.x.orderx.otherGov}</p>}
           </div>
           <div className="flex justify-between pt-3 border-t border-line text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(subtotal + (shipKnown ? shipping : 0), locale)}{!shipKnown && <span className="ms-1 text-sm font-normal text-ink-mute">+ {t.cart.shipping}</span>}</dd></div>
         </dl>

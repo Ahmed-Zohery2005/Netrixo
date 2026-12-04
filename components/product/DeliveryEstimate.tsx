@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { LuTruck } from "react-icons/lu";
+import GovernorateOptions from "@/components/GovernorateOptions";
 import { useI18n } from "@/components/providers/I18nProvider";
-import { GOVERNORATES, SHIP_GOV_KEY } from "@/lib/governorates";
+import { GOVERNORATES, isServed, SHIP_GOV_KEY } from "@/lib/governorates";
 import { formatPrice } from "@/lib/money";
 import { fmt } from "@/lib/i18n/format";
 
@@ -44,15 +45,13 @@ export default function DeliveryEstimate({ shippingFee, freeThreshold, rates }: 
             className="field h-10 w-auto py-0 text-sm"
           >
             <option value="">{t.checkout.chooseGovernorate}</option>
-            {GOVERNORATES.map((g, i) => (
-              <option key={g} value={g}>{t.governorates[i] ?? g}</option>
-            ))}
+            <GovernorateOptions />
           </select>
-          {gov && <b className="font-display font-semibold">{fee === 0 ? t.cart.free : formatPrice(fee, locale)}</b>}
+          {gov && isServed(gov) && <b className="font-display font-semibold">{fee === 0 ? t.cart.free : formatPrice(fee, locale)}</b>}
         </div>
         <p className="mt-1 text-sm text-ink-mute">
-          {gov ? null : t.product.delivery}
-          {freeThreshold > 0 && <>{gov ? "" : " · "}{fmt(t.x.orderx.freeFrom, { amount: formatPrice(freeThreshold, locale) })}</>}
+          {gov && !isServed(gov) ? <span className="text-copper-dark">{t.x.orderx.otherGov}</span> : t.product.delivery}
+          {freeThreshold > 0 && (!gov || isServed(gov)) && <> · {fmt(t.x.orderx.freeFrom, { amount: formatPrice(freeThreshold, locale) })}</>}
         </p>
       </div>
     </li>

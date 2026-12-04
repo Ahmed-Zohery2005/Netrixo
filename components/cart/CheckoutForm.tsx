@@ -6,8 +6,9 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 import { LuBanknote, LuCheck, LuMapPin, LuMessageCircle, LuPlus, LuSmartphone, LuTicket, LuX, LuZap } from "react-icons/lu";
 import CopyField from "@/components/CopyField";
 import { placeOrder, previewCoupon, type PlaceOrderState } from "@/app/actions/orders";
+import GovernorateOptions from "@/components/GovernorateOptions";
 import { useI18n } from "@/components/providers/I18nProvider";
-import { GOVERNORATES, SHIP_GOV_KEY } from "@/lib/governorates";
+import { GOVERNORATES, isServed, SHIP_GOV_KEY } from "@/lib/governorates";
 import { useHydrated } from "@/lib/hooks";
 import { fmt } from "@/lib/i18n/format";
 import { formatPrice } from "@/lib/money";
@@ -189,10 +190,9 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
                 <label className="label" htmlFor="governorate">{t.checkout.governorate}</label>
                 <select id="governorate" name="governorate" className="field h-11" value={gov} onChange={(e) => setGov(e.target.value)} required>
                   <option value="" disabled>{t.checkout.chooseGovernorate}</option>
-                  {GOVERNORATES.map((g, i) => (
-                    <option key={g} value={g}>{t.governorates[i] ?? g}</option>
-                  ))}
+                  <GovernorateOptions />
                 </select>
+                {gov && !isServed(gov) && <p className="mt-1 text-xs text-copper-dark">{x.orderx.otherGov}</p>}
                 {field("governorate")}
               </div>
               <div>
