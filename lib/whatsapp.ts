@@ -30,3 +30,10 @@ export type WaTemplates = {
   payment: string;
   missed: string;
 };
+
+/** The store's own chat link (support number from settings), or null when no number is configured, so callers hide the button. */
+export function supportLink(number: string | null | undefined, message?: string) {
+  const digits = (number ?? "").replace(/\D/g, "");
+  if (!digits) return null;
+  return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}

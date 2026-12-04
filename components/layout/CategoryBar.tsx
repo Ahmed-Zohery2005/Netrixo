@@ -65,7 +65,7 @@ export default function CategoryBar({ categories, services = false, traders = tr
           </li>
           {byGroup("HARDWARE")
             .filter((c) => c.slug !== "kits")
-            .slice(0, 5)
+            .slice(0, services ? 4 : 5)
             .map((c) => (
               <li key={c.slug} className="hidden xl:flex">
                 <Link href={`/shop?category=${c.slug}`} className="inline-flex items-center whitespace-nowrap text-ink hover:text-brand">{c.name}</Link>
