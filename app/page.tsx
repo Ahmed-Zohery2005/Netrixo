@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { LuArrowLeft, LuArrowRight, LuBackpack, LuCheck, LuCpu, LuGraduationCap, LuWrench } from "react-icons/lu";
 import HeroHotspots, { type Spot } from "@/components/home/HeroHotspots";
 import Newsletter from "@/components/home/Newsletter";
@@ -14,6 +15,10 @@ import { getCards, getCategories, liveProduct } from "@/lib/queries";
 import { groupOpen } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
+import { LdJson, siteLd } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Parts that appear in the hero photo, placed by percentage of the image. */
 const HERO_SPOTS = [
@@ -72,41 +77,6 @@ export default async function HomePage() {
   const ar = locale === "ar";
   const settings = await getSettings();
   const open = { hw: groupOpen(settings, "HARDWARE"), study: groupOpen(settings, "STUDY"), style: groupOpen(settings, "STYLE") };
-  const categories = (await getCategories()).filter((c) => !c.parentId && groupOpen(settings, c.group));
-  const hw = categories.filter((c) => c.group === "HARDWARE");
-  const study = categories.filter((c) => c.group === "STUDY");
-  const style = categories.filter((c) => c.group === "STYLE");
-  const popular = [{ featured: "desc" as const }, { soldCount: "desc" as const }, { createdAt: "desc" as const }];
-  const none = Promise.resolve([]);
-
-  const [spotRows, kits, parts, studyCards, styleCards, guideRows] = await Promise.all([
-    open.hw
-      ? prisma.product.findMany({
-          where: { AND: [liveProduct, { slug: { in: HERO_SPOTS.map((s) => s.slug) } }] },
-          select: { id: true, slug: true, title: true, translations: true, price: true, mainImage: true, stock: true, description: true },
-        })
-      : none,
-    open.hw
-      ? prisma.product.findMany({
-          where: { AND: [liveProduct, { category: { slug: "kits" } }] },
-          orderBy: popular,
-          take: 4,
-          select: { id: true, slug: true, title: true, translations: true, description: true, price: true, compareAtPrice: true, mainImage: true, stock: true, specs: true },
-        })
-      : none,
-    open.hw ? getCards(locale, { category: { group: "HARDWARE", slug: { not: "kits" } } }, popular, 6) : none,
-    open.study ? getCards(locale, { category: { group: "STUDY" } }, popular, 6) : none,
-    open.style ? getCards(locale, { category: { group: "STYLE" } }, popular, 6) : none,
-    open.hw
-      ? prisma.product.findMany({ where: { AND: [liveProduct, { slug: { in: h.guideRows.map((r) => r.slug) } }] }, select: { slug: true, price: true } })
-      : none,
-  ]);
-  const priceOf = new Map(guideRows.map((g) => [g.slug, g.price]));
-  const spots: Spot[] = HERO_SPOTS.flatMap((s) => {
-    const p = spotRows.find((r) => r.slug === s.slug);
-    return p ? [{ x: s.x, y: s.y, id: p.id, slug: p.slug, title: productText(p, locale).title, label: s.label, price: p.price, image: p.mainImage, stock: p.stock }] : [];
-  });
-
   // The four doors, in the owner's order. Services comes first and is the largest.
   const doors = [
     open.hw && { href: "/shop?group=HARDWARE", title: t.nav.hardware, text: h.doorHardware, Icon: LuCpu },
@@ -115,19 +85,10 @@ export default async function HomePage() {
   ].filter((d): d is { href: string; title: string; text: string; Icon: typeof LuCpu } => !!d);
   const Arrow = ar ? LuArrowLeft : LuArrowRight;
 
-  const chips = (cats: typeof categories, group: string) => (
-    <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0" aria-label={h.browseTitle}>
-      <Link href={`/shop?group=${group}`} className="shrink-0 rounded-full border border-ink bg-ink px-4 py-2 text-sm font-medium text-white">{h.all}</Link>
-      {cats.map((c) => (
-        <Link key={c.id} href={`/shop?category=${c.slug}`} className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium hover:border-brand/40">
-          {categoryName(c, locale)}
-        </Link>
-      ))}
-    </nav>
-  );
 
   return (
     <>
+      <LdJson data={siteLd(settings, t.meta.title.split(" — ")[0], t.meta.description)} />
       {/* What this is, then the four doors: all of it inside the first phone screen */}
       <section className="bg-brand text-white">
         <div className="container py-5 sm:py-10 lg:py-14">
@@ -169,6 +130,78 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* The product sections need the catalogue; they stream in after the doors so the first screen is not kept waiting. */}
+      <Suspense fallback={<div className="min-h-[70vh]" aria-hidden />}>
+        <HomeSections />
+      </Suspense>
+
+      <section className="bg-paper border-y border-line">
+        <ul className="container flex flex-wrap justify-center gap-x-8 gap-y-2 py-5 text-sm text-ink-soft">
+          {h.trust.map((x) => (
+            <li key={x} className="inline-flex items-center gap-2"><LuCheck className="h-4 w-4 text-ok" />{fmt(x, { days: settings.returnWindowDays })}</li>
+          ))}
+        </ul>
+      </section>
+
+      <Newsletter />
+    </>
+  );
+}
+
+async function HomeSections() {
+  const { t, locale } = await getDictionary();
+  const h = t.x.home;
+  const ar = locale === "ar";
+  const settings = await getSettings();
+  const open = { hw: groupOpen(settings, "HARDWARE"), study: groupOpen(settings, "STUDY"), style: groupOpen(settings, "STYLE") };
+  const categories = (await getCategories()).filter((c) => !c.parentId && groupOpen(settings, c.group));
+  const hw = categories.filter((c) => c.group === "HARDWARE");
+  const study = categories.filter((c) => c.group === "STUDY");
+  const style = categories.filter((c) => c.group === "STYLE");
+  const popular = [{ featured: "desc" as const }, { soldCount: "desc" as const }, { createdAt: "desc" as const }];
+  const none = Promise.resolve([]);
+
+  const [spotRows, kits, parts, studyCards, styleCards, guideRows] = await Promise.all([
+    open.hw
+      ? prisma.product.findMany({
+          where: { AND: [liveProduct, { slug: { in: HERO_SPOTS.map((s) => s.slug) } }] },
+          select: { id: true, slug: true, title: true, translations: true, price: true, mainImage: true, stock: true, description: true },
+        })
+      : none,
+    open.hw
+      ? prisma.product.findMany({
+          where: { AND: [liveProduct, { category: { slug: "kits" } }] },
+          orderBy: popular,
+          take: 4,
+          select: { id: true, slug: true, title: true, translations: true, description: true, price: true, compareAtPrice: true, mainImage: true, stock: true, specs: true },
+        })
+      : none,
+    open.hw ? getCards(locale, { category: { group: "HARDWARE", slug: { not: "kits" } } }, popular, 6) : none,
+    open.study ? getCards(locale, { category: { group: "STUDY" } }, popular, 6) : none,
+    open.style ? getCards(locale, { category: { group: "STYLE" } }, popular, 6) : none,
+    open.hw
+      ? prisma.product.findMany({ where: { AND: [liveProduct, { slug: { in: h.guideRows.map((r) => r.slug) } }] }, select: { slug: true, price: true } })
+      : none,
+  ]);
+  const priceOf = new Map(guideRows.map((g) => [g.slug, g.price]));
+  const spots: Spot[] = HERO_SPOTS.flatMap((s) => {
+    const p = spotRows.find((r) => r.slug === s.slug);
+    return p ? [{ x: s.x, y: s.y, id: p.id, slug: p.slug, title: productText(p, locale).title, label: s.label, price: p.price, image: p.mainImage, stock: p.stock }] : [];
+  });
+
+  const chips = (cats: typeof categories, group: string) => (
+    <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0" aria-label={h.browseTitle}>
+      <Link href={`/shop?group=${group}`} className="shrink-0 rounded-full border border-ink bg-ink px-4 py-2 text-sm font-medium text-white">{h.all}</Link>
+      {cats.map((c) => (
+        <Link key={c.id} href={`/shop?category=${c.slug}`} className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium hover:border-brand/40">
+          {categoryName(c, locale)}
+        </Link>
+      ))}
+    </nav>
+  );
+
+  return (
+    <>
       {/* Electronics lab: labelled bench photo, ready kits, the most ordered parts, and the first-board guide */}
       {open.hw && (
         <section className="py-10 lg:py-16" aria-labelledby="lab">
@@ -252,7 +285,7 @@ export default async function HomePage() {
                     {h.guideRows.map((r, i) => (
                       <td key={r.slug} className={cn("p-4", i === 1 && "bg-white/[.06]")}>
                         <Link href={`/product/${r.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-white/10 hover:bg-white/20 px-4 text-sm font-medium">
-                          {h.view}{priceOf.has(r.slug) && <b className="text-copper-light font-semibold">{formatPrice(priceOf.get(r.slug)!, locale)}</b>}
+                          {h.view}{priceOf.has(r.slug) && <b className="text-copper-tint font-semibold">{formatPrice(priceOf.get(r.slug)!, locale)}</b>}
                         </Link>
                       </td>
                     ))}
@@ -308,15 +341,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="bg-paper border-y border-line">
-        <ul className="container flex flex-wrap justify-center gap-x-8 gap-y-2 py-5 text-sm text-ink-soft">
-          {h.trust.map((x) => (
-            <li key={x} className="inline-flex items-center gap-2"><LuCheck className="h-4 w-4 text-ok" />{fmt(x, { days: settings.returnWindowDays })}</li>
-          ))}
-        </ul>
-      </section>
-
-      <Newsletter />
     </>
   );
 }

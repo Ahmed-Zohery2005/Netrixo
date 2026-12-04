@@ -70,7 +70,7 @@ export default function CartView({
             <div className="flex-1 min-w-0">
               <Link href={`/product/${l.slug}`} className="font-medium leading-snug line-clamp-2 hover:text-brand">{l.title}</Link>
               <p className="mt-1 font-display font-semibold">{formatPrice(l.price, locale)}</p>
-              <div className="mt-3 flex items-center justify-between gap-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <div className="inline-flex items-center rounded-[10px] border border-line">
                   <button type="button" className="h-9 w-9 grid place-items-center disabled:opacity-40" disabled={l.quantity <= 1} onClick={() => setQuantity(l.id, l.quantity - 1)} aria-label={`${t.x.home.less}: ${l.title}`}>
                     <LuMinus className="h-4 w-4" />
@@ -80,7 +80,7 @@ export default function CartView({
                     <LuPlus className="h-4 w-4" />
                   </button>
                 </div>
-                <button type="button" onClick={() => remove(l.id)} className="inline-flex items-center gap-1.5 min-h-10 px-2 -mx-2 rounded-lg text-sm text-ink-mute hover:text-sale">
+                <button type="button" onClick={() => remove(l.id)} className="inline-flex items-center gap-1.5 min-h-10 px-2 -me-2 rounded-lg text-sm text-ink-mute hover:text-sale">
                   <LuTrash2 className="h-4 w-4" /> {t.cart.remove}
                 </button>
               </div>

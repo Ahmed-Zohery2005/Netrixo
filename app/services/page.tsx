@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { supportLink } from "@/lib/whatsapp";
+import { abs, LdJson } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [{ t }, s] = await Promise.all([getDictionary(), getSettings()]);
@@ -38,8 +39,22 @@ export default async function ServicesPage() {
   ];
   const ask = supportLink(s.supportWhatsapp, x.prefillGeneral);
 
+  // Service entries for the open services only, with no price (there is none) and no address.
+  const ld = cards
+    .filter((c) => c.open)
+    .map((c) => ({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: x.items[c.key].title,
+      description: x.items[c.key].text,
+      provider: { "@type": "Organization", name: "Netrixo", url: abs("/") },
+      areaServed: { "@type": "City", name: "Aswan" },
+      url: abs("/services"),
+    }));
+
   return (
     <>
+      <LdJson data={ld} />
       <section className="bg-brand text-white">
         <div className="container py-12 sm:py-16 lg:py-20">
           <h1 className="font-display font-semibold text-[30px] sm:text-[42px] lg:text-[50px] leading-[1.25] max-w-[22ch]">
@@ -73,7 +88,7 @@ export default async function ServicesPage() {
                   <span
                     className={cn(
                       "shrink-0 rounded-full px-3 py-1 text-[13px] font-medium",
-                      open ? (lead ? "bg-white/15 text-white" : "bg-ok/10 text-ok") : "bg-copper-tint text-copper-dark"
+                      open ? (lead ? "bg-white/15 text-white" : "bg-brand-tint text-brand") : "bg-copper-tint text-copper-dark"
                     )}
                   >
                     {open ? x.open : x.soon}
@@ -85,7 +100,7 @@ export default async function ServicesPage() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn("mt-auto pt-6 self-start", "inline-flex items-center gap-2 font-medium", lead ? "text-copper-light hover:text-white" : "text-brand hover:text-copper")}
+                    className={cn("mt-auto pt-6 self-start", "inline-flex items-center gap-2 font-medium", lead ? "text-copper-tint underline decoration-copper-light underline-offset-4 hover:text-white" : "text-brand hover:text-copper")}
                   >
                     <LuMessageCircle className="h-[18px] w-[18px]" /> {x.ask}
                   </a>

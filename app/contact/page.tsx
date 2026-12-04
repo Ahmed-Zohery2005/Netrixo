@@ -6,7 +6,7 @@ import { getSettings, telHref } from "@/lib/settings";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
-  return { title: t.pages.contactTitle };
+  return { title: t.pages.contactTitle, alternates: { canonical: "/contact" } };
 }
 
 export default async function ContactPage() {

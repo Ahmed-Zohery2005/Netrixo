@@ -28,10 +28,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const owner = (!!user && receipt.order.userId === user.id) || guest === receipt.order.number;
   if (!team && !owner) return notFound();
 
+  const pdf = receipt.mime === "application/pdf";
   return new NextResponse(new Uint8Array(receipt.data), {
     headers: {
       "Content-Type": receipt.mime,
-      "Content-Disposition": `inline; filename="receipt-${receipt.order.number}.${receipt.mime === "application/pdf" ? "pdf" : receipt.mime.split("/")[1]}"`,
+      // Images open in the tab; a PDF downloads, so no document from a customer ever runs inside the site.
+      "Content-Disposition": `${pdf ? "attachment" : "inline"}; filename="receipt-${receipt.order.number}.${pdf ? "pdf" : receipt.mime.split("/")[1]}"`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
       "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",

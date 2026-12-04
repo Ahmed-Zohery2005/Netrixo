@@ -190,6 +190,7 @@ export const xEn = {
     text: "This section isn't open yet. When it opens, it will be here.",
     ask: "Ask us on WhatsApp",
     home: "Back to the homepage",
+    crumbs: "Breadcrumb",
   },
   condition: {
     label: "Condition",

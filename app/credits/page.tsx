@@ -8,7 +8,7 @@ import { getDictionary } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
-  return { title: t.pages.creditsTitle };
+  return { title: t.pages.creditsTitle, alternates: { canonical: "/credits" } };
 }
 
 export default async function CreditsPage() {

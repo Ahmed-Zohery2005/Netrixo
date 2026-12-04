@@ -12,7 +12,7 @@ import { getDictionary } from "@/lib/i18n/server";
 export async function generateMetadata(): Promise<Metadata> {
   const [{ t }, st] = await Promise.all([getDictionary(), getSettings()]);
   if (!st.tradersEnabled) return { title: t.x.soon.title, robots: { index: false } };
-  return { title: t.nav.sellOnNetrixo, description: t.sell.heroText };
+  return { title: t.nav.sellOnNetrixo, description: t.sell.heroText, alternates: { canonical: "/sell" } };
 }
 
 export default async function SellPage() {

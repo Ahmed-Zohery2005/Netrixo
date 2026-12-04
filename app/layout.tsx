@@ -1,4 +1,4 @@
-import "@fontsource-variable/readex-pro";
+import { preload } from "react-dom";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
@@ -31,6 +31,9 @@ export const viewport: Viewport = { themeColor: "#0D3A2C", width: "device-width"
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [{ locale, t }, session] = await Promise.all([getDictionary(), getServerSession(authOptions)]);
+  // The first screen is Arabic text in Readex Pro; fetch it with the HTML instead of after the CSS.
+  preload("/fonts/readex-pro-arabic-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/readex-pro-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
     <html lang={locale} dir={localeMeta[locale].dir}>

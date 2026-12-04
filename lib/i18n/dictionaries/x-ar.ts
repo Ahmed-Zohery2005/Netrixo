@@ -191,6 +191,7 @@ export const xAr: XDictionary = {
     text: "القسم ده لسه مش متاح. أول ما يفتح هتلاقيه هنا.",
     ask: "اسألنا على واتساب",
     home: "ارجع للرئيسية",
+    crumbs: "مسار الصفحة",
   },
   condition: {
     label: "حالة القطعة",

@@ -15,6 +15,7 @@ import { cardSelect, getCategories, liveProduct, toCard } from "@/lib/queries";
 import { groupOpen, openProductWhere } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import ComingSoon from "@/components/ComingSoon";
+import { breadcrumbLd, LdJson } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 20;
@@ -30,15 +31,16 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const sp = await searchParams;
   const { t, locale } = await getDictionary();
   const q = one(sp.q);
-  if (q) return { title: fmt(t.shop.resultsFor, { q }) };
+  // Search results are not indexed; categories and groups have one canonical URL each.
+  if (q) return { title: fmt(t.shop.resultsFor, { q }), robots: { index: false } };
   const slug = one(sp.category);
   if (slug) {
     const c = (await getCategories()).find((x) => x.slug === slug);
-    if (c) return { title: categoryName(c, locale) };
+    if (c) return { title: categoryName(c, locale), alternates: { canonical: `/shop?category=${c.slug}` } };
   }
   const g = one(sp.group) as Group | undefined;
-  if (g && GROUPS.includes(g)) return { title: g === "HARDWARE" ? t.nav.hardware : t.groups[g] };
-  return { title: t.shop.title };
+  if (g && GROUPS.includes(g)) return { title: g === "HARDWARE" ? t.nav.hardware : t.groups[g], alternates: { canonical: `/shop?group=${g}` } };
+  return { title: t.shop.title, alternates: { canonical: "/shop" } };
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: SP }) {
@@ -163,7 +165,15 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
 
   return (
     <div className="container pt-6">
-      <nav className="text-sm text-ink-mute mb-3" aria-label="breadcrumb">
+      <LdJson
+        data={breadcrumbLd([
+          { name: t.common.home, path: "/" },
+          { name: t.shop.title, path: "/shop" },
+          ...(group ? [{ name: group === "HARDWARE" ? t.nav.hardware : t.groups[group], path: `/shop?group=${group}` }] : []),
+          ...(category ? [{ name: categoryName(category, locale), path: `/shop?category=${category.slug}` }] : []),
+        ])}
+      />
+      <nav className="text-sm text-ink-mute mb-3" aria-label={t.x.soon.crumbs}>
         <Link href="/" className="hover:text-ink">{t.common.home}</Link>
         <span className="mx-2">/</span>
         <Link href="/shop" className="hover:text-ink">{t.shop.title}</Link>

@@ -37,6 +37,10 @@ const nextConfig = {
         ],
       },
       {
+        source: "/fonts/(.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/(admin|seller|courier|account|order|notifications)(.*)",
         headers: [{ key: "Cache-Control", value: "no-store" }],
       },

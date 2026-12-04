@@ -23,7 +23,7 @@ export default function UserMenu({ user, unread, traders = true }: { user: MenuU
 
   if (!user) {
     return (
-      <Link href="/login" className="flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 text-ink hover:text-brand px-2">
+      <Link href="/login" aria-label={t.nav.login} className="flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 text-ink hover:text-brand px-2">
         <LuUser className="h-6 w-6" />
         <span className="text-[11px] font-medium hidden sm:block">{t.nav.login}</span>
       </Link>

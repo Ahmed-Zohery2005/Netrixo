@@ -19,6 +19,7 @@ import { getSettings } from "@/lib/settings";
 import { formatDate } from "@/lib/money";
 import { getCards, liveProduct } from "@/lib/queries";
 import { groupOpen } from "@/lib/sections";
+import { breadcrumbLd, LdJson } from "@/lib/seo";
 import ComingSoon from "@/components/ComingSoon";
 import { siteUrl } from "@/lib/site";
 import { discountPercent } from "@/lib/utils";
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: text.title,
     description: text.description.slice(0, 160),
+    alternates: { canonical: `/product/${p.slug}` },
     openGraph: { title: text.title, description: text.description.slice(0, 160), images: [p.mainImage] },
   };
 }
@@ -77,6 +79,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       "@type": "Offer",
       priceCurrency: "EGP",
       price: p.price,
+      url: `${base}/product/${p.slug}`,
       availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: p.condition === "USED" ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
     },
@@ -85,8 +88,13 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   return (
     <div className="container pt-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav className="text-sm text-ink-mute mb-4 truncate" aria-label="breadcrumb">
+      <LdJson data={[jsonLd, breadcrumbLd([
+        { name: t.common.home, path: "/" },
+        { name: p.category.group === "HARDWARE" ? t.nav.hardware : t.groups[p.category.group], path: `/shop?group=${p.category.group}` },
+        { name: categoryName(p.category, locale), path: `/shop?category=${p.category.slug}` },
+        { name: text.title, path: `/product/${p.slug}` },
+      ])]} />
+      <nav className="text-sm text-ink-mute mb-4 truncate" aria-label={t.x.soon.crumbs}>
         <Link href="/" className="hover:text-ink">{t.common.home}</Link>
         <span className="mx-2">/</span>
         <Link href={`/shop?group=${p.category.group}`} className="hover:text-ink">

@@ -59,12 +59,13 @@ export default async function Header() {
           <CartButton />
         </div>
       </div>
-      <Suspense fallback={null}>
+      {/* Fallbacks keep the same height, so the page below does not jump when these hydrate. */}
+      <Suspense fallback={<div className="container md:hidden pb-3"><div className="h-12 rounded-[10px] bg-paper" /></div>}>
         <div className="container md:hidden pb-3">
           <SearchBar />
         </div>
       </Suspense>
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="h-[54px] bg-paper border-y border-line" />}>
         <CategoryBar categories={nav} services={storeConfig.servicesEnabled} traders={storeConfig.tradersEnabled} />
       </Suspense>
     </HeaderShell>

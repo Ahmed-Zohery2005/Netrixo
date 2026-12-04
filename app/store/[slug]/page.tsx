@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   if (!(await getSettings()).tradersEnabled) return { robots: { index: false } };
   const s = await prisma.seller.findFirst({ where: { slug, status: "APPROVED" } });
-  return s ? { title: s.storeName, description: s.description ?? undefined } : {};
+  return s ? { title: s.storeName, description: s.description ?? undefined, alternates: { canonical: `/store/${s.slug}` } } : {};
 }
 
 export default async function StorePage({ params }: { params: Params }) {

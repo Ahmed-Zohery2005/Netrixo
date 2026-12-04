@@ -7,7 +7,7 @@ import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
-  return { title: t.pages.aboutTitle };
+  return { title: t.pages.aboutTitle, alternates: { canonical: "/about" } };
 }
 
 export default async function Page() {
