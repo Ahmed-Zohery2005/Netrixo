@@ -4,7 +4,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 import type { Locale } from "@/lib/i18n/config";
 import type { CardProduct } from "@/lib/queries";
 import { cn, discountPercent } from "@/lib/utils";
-import AddToCartButton from "./AddToCartButton";
+import CardCartControl from "./CardCartControl";
 import Price from "./Price";
 import Stars from "./Stars";
 
@@ -58,16 +58,14 @@ export default function ProductCard({ p, locale, t }: { p: CardProduct; locale: 
           </div>
         )}
         {hardware && <StockLine stock={p.stock} t={t} />}
-        <div className="mt-auto pt-2 flex items-end justify-between gap-2">
-          <Price price={p.price} compareAt={p.compareAtPrice} locale={locale} />
-          <div className="relative z-10">
-            <AddToCartButton
-              item={{ id: p.id, slug: p.slug, title: p.title, price: p.price, image: p.image, stock: p.stock }}
-              className="h-9 w-9 rounded-[8px] bg-paper text-brand border border-line hover:bg-brand hover:text-white"
-            />
-          </div>
-        </div>
         {p.store && <p className="text-xs text-ink-mute truncate">{fmt(t.common.soldBy, { store: p.store })}</p>}
+        <div className="mt-auto pt-2">
+          <Price price={p.price} compareAt={p.compareAtPrice} locale={locale} />
+        </div>
+        <CardCartControl
+          item={{ id: p.id, slug: p.slug, title: p.title, price: p.price, image: p.image, stock: p.stock }}
+          className="relative z-10 mt-2 w-full"
+        />
       </div>
     </article>
   );

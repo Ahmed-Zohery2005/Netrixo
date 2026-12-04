@@ -5,6 +5,7 @@ import Logo from "@/components/Logo";
 import { getCurrentUser } from "@/lib/auth";
 import { categoryName } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
+import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
 import { getCategories } from "@/lib/queries";
 import { groupOpen } from "@/lib/sections";
@@ -24,7 +25,7 @@ export default async function Header() {
     .filter((c) => !c.parentId && groupOpen(storeConfig, c.group))
     .map((c) => ({ slug: c.slug, name: categoryName(c, locale), group: c.group }));
 
-  const trust = storeConfig.announcement ? [storeConfig.announcement] : t.x.home.trust;
+  const trust = storeConfig.announcement ? [storeConfig.announcement] : t.x.home.trust.map((x) => fmt(x, { days: storeConfig.returnWindowDays }));
   return (
     <HeaderShell>
       <div className="bg-solder-deep text-white/85 text-[13px]">
