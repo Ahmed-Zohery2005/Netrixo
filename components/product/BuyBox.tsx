@@ -54,11 +54,11 @@ export default function BuyBox({ item, wished }: { item: Item; wished: boolean }
         <div className="flex items-center gap-3">
           <span className="text-sm text-ink-soft">{t.product.quantity}</span>
           <div className="inline-flex items-center rounded-[10px] border border-line bg-white">
-            <button type="button" className="h-11 w-11 grid place-items-center disabled:opacity-40" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="-">
+            <button type="button" className="h-11 w-11 grid place-items-center disabled:opacity-40" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label={t.x.home.less}>
               <LuMinus className="h-4 w-4" />
             </button>
             <span className="w-10 text-center font-display font-medium" aria-live="polite">{qty}</span>
-            <button type="button" className="h-11 w-11 grid place-items-center disabled:opacity-40" onClick={() => setQty((q) => Math.min(item.stock, q + 1))} disabled={qty >= item.stock} aria-label="+">
+            <button type="button" className="h-11 w-11 grid place-items-center disabled:opacity-40" onClick={() => setQty((q) => Math.min(item.stock, q + 1))} disabled={qty >= item.stock} aria-label={t.x.home.more}>
               <LuPlus className="h-4 w-4" />
             </button>
           </div>

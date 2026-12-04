@@ -205,6 +205,9 @@ export const xEn = {
   },
   orderx: {
     shipTo: "Deliver to",
+    shipAfterGov: "Shipping is calculated after you choose a governorate",
+    agreeOnWhatsapp: "Or arrange it with us directly on WhatsApp.",
+    refLater: "If you've transferred already, enter the reference here. If not, you can add it from the order page.",
     shipEstimate: "Pick your governorate to see the exact delivery fee.",
     freeFrom: "Free delivery on orders from {amount}",
     codBlocked: "Cash on delivery is not available for this number because earlier orders were refused at the door. Please pay by transfer and your order will go through right away.",

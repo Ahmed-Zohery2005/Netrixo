@@ -28,6 +28,7 @@ export default async function CheckoutPage() {
         payments={enabledPayments(settings)}
         instapay={settings.instapayHandle}
         wallet={settings.walletNumber}
+        whatsapp={settings.supportWhatsapp}
         signedIn={!!user}
         addresses={addresses.map((a) => ({ id: a.id, label: a.label, fullName: a.fullName, phone: a.phone, governorate: a.governorate, city: a.city, address: a.address, notes: a.notes ?? "" }))}
         defaults={{ fullName: profile?.name ?? "", email: profile?.email ?? "", phone: profile?.phone ?? "" }}

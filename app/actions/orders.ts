@@ -68,6 +68,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
     address: z.string().trim().min(8, t.checkout.errors.address).max(500),
     notes: z.string().trim().max(500).optional(),
     paymentMethod: z.enum(["COD", "INSTAPAY", "WALLET"]),
+    paymentRef: z.string().trim().max(60).optional(),
     coupon: z.string().trim().max(40).optional(),
     saveAddress: z.boolean(),
     items: z.array(z.object({ id: z.string().min(1), quantity: z.number().int().min(1).max(50) })).min(1).max(50),
@@ -94,6 +95,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
     address: formData.get("address") ?? "",
     notes: (formData.get("notes") as string) || undefined,
     paymentMethod: formData.get("paymentMethod") ?? "COD",
+    paymentRef: (formData.get("paymentRef") as string) || undefined,
     coupon: (formData.get("coupon") as string) || undefined,
     saveAddress: formData.get("saveAddress") === "on",
     items,
@@ -171,6 +173,8 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
           notes: data.notes,
           paymentMethod: data.paymentMethod,
           paymentDueAt: data.paymentMethod === "COD" ? null : paymentDeadline(settings),
+          // A transfer entered with its reference waits for the team (never auto-cancelled); without one it stays UNPAID.
+          ...(data.paymentMethod !== "COD" && (data.paymentRef?.length ?? 0) >= 4 ? { paymentRef: data.paymentRef, paymentStatus: "PENDING_REVIEW" as const } : {}),
           subtotal,
           discount,
           couponCode: coupon?.code,
@@ -213,6 +217,7 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
       user ? notify(user.id, "orderPlaced", { number: created.number }, `/order/${created.number}`) : Promise.resolve(),
       notify(sellerUsers, "newOrderSeller", { number: created.number }, "/seller/orders"),
       notifyTeam("ORDERS", "newOrderAdmin", { number: created.number, name: created.fullName, total: `${created.total} EGP` }, `/admin/orders/${created.id}`),
+      created.paymentRef ? notifyTeam("ORDERS", "paymentSubmitted", { number: created.number, ref: created.paymentRef }, `/admin/orders/${created.id}`) : Promise.resolve(),
       sendMail(
         created.email,
         fmt(t.x.mail.placedSubject, { number: created.number }),

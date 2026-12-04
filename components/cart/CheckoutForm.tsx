@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState, useTransition } from "react";
-import { LuBanknote, LuCheck, LuMapPin, LuPlus, LuSmartphone, LuTicket, LuX, LuZap } from "react-icons/lu";
+import { LuBanknote, LuCheck, LuMapPin, LuMessageCircle, LuPlus, LuSmartphone, LuTicket, LuX, LuZap } from "react-icons/lu";
+import CopyField from "@/components/CopyField";
 import { placeOrder, previewCoupon, type PlaceOrderState } from "@/app/actions/orders";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { GOVERNORATES, SHIP_GOV_KEY } from "@/lib/governorates";
@@ -23,12 +24,14 @@ type Props = {
   payments: readonly Method[];
   instapay: string;
   wallet: string;
+  /** Support WhatsApp in international form; empty hides the "agree with us on WhatsApp" link. */
+  whatsapp: string;
   signedIn: boolean;
   addresses: SavedAddress[];
   defaults: { fullName: string; email: string; phone: string };
 };
 
-export default function CheckoutForm({ shippingFee, freeThreshold, rates, payments, instapay, wallet, signedIn, addresses, defaults }: Props) {
+export default function CheckoutForm({ shippingFee, freeThreshold, rates, payments, instapay, wallet, whatsapp, signedIn, addresses, defaults }: Props) {
   const { t, locale } = useI18n();
   const x = t.x;
   const ready = useHydrated();
@@ -242,6 +245,29 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
               </button>
             ))}
           </div>
+          {payment !== "COD" && (
+            <div className="mt-4 grid gap-3 rounded-[12px] bg-copper-tint/60 p-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <CopyField label={x.orderx.sendTo} value={payment === "INSTAPAY" ? instapay : wallet} copy={x.orderx.copy} copied={x.orderx.copied} ltr />
+                {shippingKnown && <CopyField label={x.orderx.amount} value={String(total)} copy={x.orderx.copy} copied={x.orderx.copied} ltr />}
+              </div>
+              <div>
+                <label className="label" htmlFor="co-ref">{x.payment.ref}</label>
+                <input id="co-ref" name="paymentRef" maxLength={60} dir="ltr" className="field h-11" aria-describedby="co-ref-hint" autoComplete="off" />
+                <p id="co-ref-hint" className="mt-1 text-xs text-ink-mute">{x.orderx.refLater}</p>
+              </div>
+            </div>
+          )}
+          {whatsapp && (
+            <a
+              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(x.services.prefillGeneral)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand hover:text-copper"
+            >
+              <LuMessageCircle className="h-4 w-4" /> {x.orderx.agreeOnWhatsapp}
+            </a>
+          )}
         </section>
       </div>
 
@@ -297,7 +323,7 @@ export default function CheckoutForm({ shippingFee, freeThreshold, rates, paymen
           )}
           <div className="flex justify-between">
             <dt className="text-ink-soft">{t.cart.shipping}</dt>
-            <dd>{!gov && shipping > 0 ? <span className="text-ink-mute text-sm">{t.checkout.chooseGovernorate}</span> : shipping === 0 ? t.cart.free : formatPrice(shipping, locale)}</dd>
+            <dd>{!shippingKnown ? <span className="text-ink-mute text-sm">{x.orderx.shipAfterGov}</span> : shipping === 0 ? t.cart.free : formatPrice(shipping, locale)}</dd>
           </div>
           <div className="flex justify-between pt-2 text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(total, locale)}{!shippingKnown && <span className="ms-1 text-sm font-normal text-ink-mute">+ {t.cart.shipping}</span>}</dd></div>
         </dl>

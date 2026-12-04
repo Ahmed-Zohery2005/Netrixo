@@ -2,35 +2,11 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { LuCheck, LuCopy, LuPaperclip, LuTimer } from "react-icons/lu";
+import { LuCheck, LuPaperclip, LuTimer } from "react-icons/lu";
 import { submitPaymentRef } from "@/app/actions/orders";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { fmt } from "@/lib/i18n/format";
-
-function CopyField({ label, value, copy, copied, ltr = false }: { label: string; value: string; copy: string; copied: string; ltr?: boolean }) {
-  const [done, setDone] = useState(false);
-  return (
-    <div className="rounded-[10px] border border-copper/35 bg-white/70 px-3 py-2.5">
-      <p className="text-xs text-ink-mute">{label}</p>
-      <div className="mt-1 flex items-center gap-2">
-        <span dir={ltr ? "ltr" : undefined} className={`${ltr ? "mono " : ""}text-[15px] font-medium truncate flex-1`}>{value}</span>
-        <button
-          type="button"
-          className="btn-ghost btn-sm shrink-0 gap-1"
-          onClick={() => {
-            navigator.clipboard?.writeText(value).then(() => {
-              setDone(true);
-              setTimeout(() => setDone(false), 1800);
-            }).catch(() => {});
-          }}
-        >
-          {done ? <LuCheck className="h-3.5 w-3.5 text-ok" /> : <LuCopy className="h-3.5 w-3.5" />}
-          {done ? copied : copy}
-        </button>
-      </div>
-    </div>
-  );
-}
+import CopyField from "@/components/CopyField";
 
 /** Live countdown so the customer can see the window closing, not just read about it. */
 function Countdown({ dueAt, template }: { dueAt: string; template: string }) {

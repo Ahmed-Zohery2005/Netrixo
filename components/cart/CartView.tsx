@@ -55,6 +55,8 @@ export default function CartView({
   const freeNow = freeThreshold > 0 && subtotal >= freeThreshold;
   const shipping = subtotal <= 0 ? 0 : freeNow ? 0 : rate;
   const remaining = freeThreshold - subtotal;
+  // The fee is only shown once a governorate is chosen (or the order already ships free).
+  const shipKnown = !!gov || shipping === 0;
 
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
@@ -69,11 +71,11 @@ export default function CartView({
               <p className="mt-1 font-display font-semibold">{formatPrice(l.price, locale)}</p>
               <div className="mt-3 flex items-center justify-between gap-3">
                 <div className="inline-flex items-center rounded-[10px] border border-line">
-                  <button type="button" className="h-9 w-9 grid place-items-center disabled:opacity-40" disabled={l.quantity <= 1} onClick={() => setQuantity(l.id, l.quantity - 1)} aria-label="-">
+                  <button type="button" className="h-9 w-9 grid place-items-center disabled:opacity-40" disabled={l.quantity <= 1} onClick={() => setQuantity(l.id, l.quantity - 1)} aria-label={`${t.x.home.less}: ${l.title}`}>
                     <LuMinus className="h-4 w-4" />
                   </button>
-                  <span className="w-9 text-center font-medium">{l.quantity}</span>
-                  <button type="button" className="h-9 w-9 grid place-items-center disabled:opacity-40" disabled={l.quantity >= l.stock} onClick={() => setQuantity(l.id, l.quantity + 1)} aria-label="+">
+                  <span className="w-9 text-center font-medium" aria-live="polite">{l.quantity}</span>
+                  <button type="button" className="h-9 w-9 grid place-items-center disabled:opacity-40" disabled={l.quantity >= l.stock} onClick={() => setQuantity(l.id, l.quantity + 1)} aria-label={`${t.x.home.more}: ${l.title}`}>
                     <LuPlus className="h-4 w-4" />
                   </button>
                 </div>
@@ -91,7 +93,7 @@ export default function CartView({
           <div className="flex justify-between"><dt className="text-ink-soft">{t.cart.subtotal}</dt><dd className="font-medium">{formatPrice(subtotal, locale)}</dd></div>
           <div className="flex justify-between">
             <dt className="text-ink-soft">{t.cart.shipping}</dt>
-            <dd className="font-medium">{shipping === 0 ? t.cart.free : formatPrice(shipping, locale)}</dd>
+            <dd className="font-medium">{shipKnown ? (shipping === 0 ? t.cart.free : formatPrice(shipping, locale)) : <span className="text-sm font-normal text-ink-mute">{t.x.orderx.shipAfterGov}</span>}</dd>
           </div>
           <div className="pt-1">
             <label className="label text-xs" htmlFor="cart-gov">{t.x.orderx.shipTo}</label>
@@ -101,9 +103,8 @@ export default function CartView({
                 <option key={g} value={g}>{t.governorates[i] ?? g}</option>
               ))}
             </select>
-            {!gov && !freeNow && <p className="text-xs text-ink-mute mt-1">{t.x.orderx.shipEstimate}</p>}
           </div>
-          <div className="flex justify-between pt-3 border-t border-line text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(subtotal + shipping, locale)}</dd></div>
+          <div className="flex justify-between pt-3 border-t border-line text-lg"><dt className="font-display font-medium">{t.cart.total}</dt><dd className="font-display font-semibold">{formatPrice(subtotal + (shipKnown ? shipping : 0), locale)}{!shipKnown && <span className="ms-1 text-sm font-normal text-ink-mute">+ {t.cart.shipping}</span>}</dd></div>
         </dl>
         <p className="mt-4 text-sm rounded-[10px] bg-paper p-3 text-ink-soft">
           {remaining > 0 ? fmt(t.cart.freeShippingHint, { amount: formatPrice(remaining, locale) }) : t.cart.freeShippingReached}
