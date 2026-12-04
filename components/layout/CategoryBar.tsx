@@ -12,7 +12,7 @@ export type NavCategory = { slug: string; name: string; group: "HARDWARE" | "STU
 
 const GROUPS = ["HARDWARE", "STUDY", "STYLE"] as const;
 
-export default function CategoryBar({ categories }: { categories: NavCategory[] }) {
+export default function CategoryBar({ categories, services = false, traders = true }: { categories: NavCategory[]; services?: boolean; traders?: boolean }) {
   const { t } = useI18n();
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
@@ -20,6 +20,9 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
   useEffect(() => setDrawer(false), [pathname]);
 
   const byGroup = (g: (typeof GROUPS)[number]) => categories.filter((c) => c.group === g);
+  // Categories arrive already filtered by the section switches; a group with nothing left is a closed section.
+  const groups = GROUPS.filter((g) => byGroup(g).length > 0);
+  const hasHardware = groups.includes("HARDWARE");
   const search = useSearchParams();
   const active = (g: (typeof GROUPS)[number]) =>
     pathname === "/shop" && (search.get("group") === g || byGroup(g).some((c) => c.slug === search.get("category")));
@@ -36,6 +39,17 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
         </button>
 
         <ul className="hidden lg:flex items-stretch gap-6 h-full min-w-0 text-[14px]">
+          {services && (
+            <li className="flex">
+              <Link
+                href="/services"
+                className={cn("inline-flex items-center whitespace-nowrap font-semibold text-copper border-b-[3px] pt-[3px]", pathname === "/services" ? "border-copper" : "border-transparent hover:border-copper/60")}
+              >
+                {t.x.services.nav}
+              </Link>
+            </li>
+          )}
+          {hasHardware && (<>
           <li className="relative group/menu flex">
             <Link
               href="/shop?group=HARDWARE"
@@ -57,8 +71,9 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
                 <Link href={`/shop?category=${c.slug}`} className="inline-flex items-center whitespace-nowrap text-ink hover:text-brand">{c.name}</Link>
               </li>
             ))}
-          <li className="flex items-center" aria-hidden><span className="h-[18px] w-px bg-line" /></li>
-          {(["STUDY", "STYLE"] as const).map((g) => (
+          </>)}
+          {(hasHardware || services) && groups.some((g) => g !== "HARDWARE") && <li className="flex items-center" aria-hidden><span className="h-[18px] w-px bg-line" /></li>}
+          {(["STUDY", "STYLE"] as const).filter((g) => groups.includes(g)).map((g) => (
             <li key={g} className="relative group/menu flex">
               <Link
                 href={`/shop?group=${g}`}
@@ -72,10 +87,10 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
           ))}
         </ul>
 
-        <Link href="/shop?category=kits" className="ms-auto hidden md:inline-flex shrink-0 whitespace-nowrap items-center gap-2 h-9 px-3 rounded-lg text-sm font-medium bg-brand text-white hover:bg-brand-dark">
+        {hasHardware && <Link href="/shop?category=kits" className="ms-auto hidden md:inline-flex shrink-0 whitespace-nowrap items-center gap-2 h-9 px-3 rounded-lg text-sm font-medium bg-brand text-white hover:bg-brand-dark">
           <span className="h-2 w-2 rounded-full bg-copper-light" aria-hidden />
           {t.x.home.buildKit}
-        </Link>
+        </Link>}
       </div>
 
       {drawer && (
@@ -88,7 +103,12 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
                 <LuX className="h-5 w-5" />
               </button>
             </div>
-            {GROUPS.map((g) => (
+            {services && (
+              <div className="p-4 border-b border-line">
+                <Link href="/services" className="font-display font-semibold text-copper">{t.x.services.nav}</Link>
+              </div>
+            )}
+            {groups.map((g) => (
               <div key={g} className="p-4 border-b border-line">
                 <Link href={`/shop?group=${g}`} className={`font-display font-semibold ${g === "HARDWARE" ? "text-brand" : ""}`}>
                   {g === "HARDWARE" ? t.nav.hardware : t.groups[g]}
@@ -105,7 +125,7 @@ export default function CategoryBar({ categories }: { categories: NavCategory[] 
               </div>
             ))}
             <div className="p-4 flex flex-col gap-3">
-              <Link href="/sell" className="font-medium text-copper">{t.nav.sellOnNetrixo}</Link>
+              {traders && <Link href="/sell" className="font-medium text-copper">{t.nav.sellOnNetrixo}</Link>}
               <Link href="/help" className="text-ink-soft">{t.nav.help}</Link>
               <LocaleSwitcher tone="dark" />
             </div>

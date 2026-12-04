@@ -141,6 +141,15 @@ export const xAr: XDictionary = {
     reference: "رقم العملية",
     codNote: "هتدفع للمندوب كاش لما الطلب يوصلك.",
   },
+  services: {
+    nav: "خدمات المشاريع",
+  },
+  soon: {
+    title: "قريب",
+    text: "القسم ده لسه مش متاح. أول ما يفتح هتلاقيه هنا.",
+    ask: "اسألنا على واتساب",
+    home: "ارجع للرئيسية",
+  },
   condition: {
     label: "حالة القطعة",
     NEW: "جديد",
@@ -317,6 +326,14 @@ export const xAr: XDictionary = {
     warehouse: "عنوان المخزن اللي المندوب يستلم منه منتجات نتريسكو",
     announcement: "رسالة الشريط العلوي (اختياري)",
     save: "حفظ الإعدادات",
+    sections: "الأقسام",
+    sectionsHint: "القسم المقفول بيختفي من القائمة والصفحة الرئيسية، ولينكاته بتفتح صفحة \"قريب\". مفيش حاجة بتتمسح، ولما تفتحه تاني كل حاجة بترجع.",
+    servicesEnabled: "خدمات المشاريع",
+    maintenanceServiceEnabled: "خدمة الصيانة والبرمجة",
+    tradersEnabled: "برنامج البائعين والمناديب",
+    hardwareEnabled: "معمل الإلكترونيات",
+    studyEnabled: "مستلزمات الدراسة",
+    styleEnabled: "ستايل الطالب",
   },
   reset: {
     forgot: "نسيت كلمة السر؟",

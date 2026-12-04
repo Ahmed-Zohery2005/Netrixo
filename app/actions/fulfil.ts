@@ -1,5 +1,6 @@
 "use server";
 
+import { tradersOpen } from "@/lib/sections";
 import { revalidatePath } from "next/cache";
 import { audit } from "@/lib/audit";
 import { getFreshUser } from "@/lib/auth";
@@ -23,7 +24,7 @@ export async function setItemStatus(itemId: string, status: "PREPARING" | "READY
     include: { order: true, seller: { select: { id: true, userId: true, storeName: true, status: true } } },
   });
   if (!item) return { ok: false };
-  const isSeller = !!item.seller && item.seller.userId === user.id && item.seller.status === "APPROVED";
+  const isSeller = !!item.seller && item.seller.userId === user.id && item.seller.status === "APPROVED" && (await tradersOpen());
   // Same bar as assertPermission: a team member without 2FA has no admin powers.
   const isTeam = user.totpEnabled && can(user, "ORDERS");
   if (!isSeller && !isTeam) return { ok: false };

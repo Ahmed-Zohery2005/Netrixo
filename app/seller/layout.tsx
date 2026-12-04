@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ComingSoon from "@/components/ComingSoon";
+import { getSettings } from "@/lib/settings";
 import { LuClipboardList, LuLayoutDashboard, LuPackage, LuPlus, LuSettings, LuWallet } from "react-icons/lu";
 import { prisma } from "@/lib/db";
 import DashboardShell from "@/components/dashboard/DashboardShell";
@@ -8,6 +10,7 @@ import { getDictionary } from "@/lib/i18n/server";
 export const metadata: Metadata = { robots: { index: false } };
 
 export default async function SellerLayout({ children }: { children: React.ReactNode }) {
+  if (!(await getSettings()).tradersEnabled) return <ComingSoon />;
   const { seller } = await requireApprovedSeller();
   const { t } = await getDictionary();
   const toPrepare = await prisma.orderItem.count({ where: { sellerId: seller.id, status: { in: ["PENDING", "PREPARING"] }, order: { status: { in: ["PENDING", "CONFIRMED"] } } } });

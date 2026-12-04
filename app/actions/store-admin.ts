@@ -8,7 +8,7 @@ import { prisma } from "@/lib/db";
 import { GOVERNORATES } from "@/lib/governorates";
 import { getDictionary } from "@/lib/i18n/server";
 import { notify } from "@/lib/notify";
-import { SETTINGS_KEY, type StoreSettings } from "@/lib/settings";
+import { getSettings, SETTINGS_KEY, type StoreSettings } from "@/lib/settings";
 import { courierBalance, sellerBalance } from "@/lib/finance";
 
 export type FormState = { ok?: boolean; error?: string };
@@ -61,6 +61,8 @@ export async function toggleCoupon(id: string) {
 
 /* ---------- store settings (owner only) ---------- */
 
+const SWITCHES = ["servicesEnabled", "maintenanceServiceEnabled", "tradersEnabled", "hardwareEnabled", "studyEnabled", "styleEnabled"] as const;
+
 export async function saveSettings(_: FormState, formData: FormData): Promise<FormState> {
   const me = await assertOwner();
   const { t } = await getDictionary();
@@ -85,12 +87,19 @@ export async function saveSettings(_: FormState, formData: FormData): Promise<Fo
       supportEmail: z.string().trim().email().max(120),
       warehouseAddress: z.string().trim().max(300),
       announcement: z.string().trim().max(160),
+      servicesEnabled: z.boolean(),
+      maintenanceServiceEnabled: z.boolean(),
+      tradersEnabled: z.boolean(),
+      hardwareEnabled: z.boolean(),
+      studyEnabled: z.boolean(),
+      styleEnabled: z.boolean(),
     })
     .safeParse({
       ...Object.fromEntries(formData),
       codEnabled: formData.get("codEnabled") === "on",
       instapayEnabled: formData.get("instapayEnabled") === "on",
       walletEnabled: formData.get("walletEnabled") === "on",
+      ...Object.fromEntries(SWITCHES.map((k) => [k, formData.get(k) === "on"])),
     });
   if (!parsed.success) return { error: `${t.common.somethingWrong} (${parsed.error.issues[0].path.join(".")})` };
   if (!parsed.data.codEnabled && !parsed.data.instapayEnabled && !parsed.data.walletEnabled) return { error: t.common.somethingWrong };
@@ -104,8 +113,15 @@ export async function saveSettings(_: FormState, formData: FormData): Promise<Fo
     if (Number.isInteger(n) && n >= 0 && n <= 10_000) rates[g] = n;
   }
   const value: StoreSettings = { ...parsed.data, shippingRates: rates };
+  const before = await getSettings();
   await prisma.setting.upsert({ where: { key: SETTINGS_KEY }, update: { value }, create: { key: SETTINGS_KEY, value } });
-  await audit(me.id, "settings.update", SETTINGS_KEY, { shippingFee: value.shippingFee, freeShippingThreshold: value.freeShippingThreshold, returnWindowDays: value.returnWindowDays });
+  // Record what actually changed, before and after, so a switch flipped or a fee changed can be traced.
+  const changed = Object.fromEntries(
+    (Object.keys(value) as (keyof StoreSettings)[])
+      .filter((k) => JSON.stringify(before[k]) !== JSON.stringify(value[k]))
+      .map((k) => [k, { from: before[k], to: value[k] }])
+  );
+  await audit(me.id, "settings.update", SETTINGS_KEY, changed);
   revalidatePath("/", "layout");
   return { ok: true };
 }

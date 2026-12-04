@@ -11,6 +11,7 @@ import { fmt } from "@/lib/i18n/format";
 import { notify, notifyTeam } from "@/lib/notify";
 import { productText } from "@/lib/catalog";
 import { rateLimit } from "@/lib/rate-limit";
+import { groupOpen } from "@/lib/sections";
 import { enabledPayments, getSettings, paymentDeadline, shippingFor } from "@/lib/settings";
 import { sweepQuietly } from "@/lib/order-maintenance";
 import { orderNumber } from "@/lib/utils";
@@ -124,12 +125,13 @@ export async function placeOrder(_: PlaceOrderState, formData: FormData): Promis
     const result = await prisma.$transaction(async (tx) => {
       const products = await tx.product.findMany({
         where: { id: { in: [...merged.keys()] } },
-        include: { seller: { select: { id: true, status: true, userId: true, commissionRate: true } } },
+        include: { seller: { select: { id: true, status: true, userId: true, commissionRate: true } }, category: { select: { group: true } } },
       });
       const lines = [...merged.entries()].map(([id, quantity]) => {
         const p = products.find((x) => x.id === id);
         const title = p ? productText(p, locale).title : "";
-        if (!p || p.status !== "APPROVED" || (p.seller && p.seller.status !== "APPROVED")) {
+        // A product in a closed section can't be bought, even from a cart filled before it closed.
+        if (!p || p.status !== "APPROVED" || (p.seller && p.seller.status !== "APPROVED") || !groupOpen(settings, p.category.group)) {
           throw new OrderError(fmt(t.checkout.errors.unavailable, { title: title || "—" }));
         }
         if (p.stock < quantity) throw new OrderError(fmt(t.checkout.errors.stock, { title, count: p.stock }));

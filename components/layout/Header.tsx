@@ -7,6 +7,7 @@ import { categoryName } from "@/lib/catalog";
 import { prisma } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n/server";
 import { getCategories } from "@/lib/queries";
+import { groupOpen } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import CartButton from "./CartButton";
 import CategoryBar from "./CategoryBar";
@@ -20,7 +21,7 @@ export default async function Header() {
   const [{ t, locale }, user, categories] = await Promise.all([getDictionary(), getCurrentUser(), getCategories()]);
   const unread = user ? await prisma.notification.count({ where: { userId: user.id, isRead: false } }) : 0;
   const nav = categories
-    .filter((c) => !c.parentId)
+    .filter((c) => !c.parentId && groupOpen(storeConfig, c.group))
     .map((c) => ({ slug: c.slug, name: categoryName(c, locale), group: c.group }));
 
   const trust = storeConfig.announcement ? [storeConfig.announcement] : t.x.home.trust;
@@ -35,7 +36,7 @@ export default async function Header() {
           </ul>
           <div className="flex items-center gap-5 shrink-0">
             <Link href="/track" className="hidden sm:inline hover:text-white">{t.nav.trackOrder}</Link>
-            <Link href="/sell" className="hidden md:inline hover:text-white">{t.nav.sellOnNetrixo}</Link>
+            {storeConfig.tradersEnabled && <Link href="/sell" className="hidden md:inline hover:text-white">{t.nav.sellOnNetrixo}</Link>}
             <LocaleSwitcher />
           </div>
         </div>
@@ -49,7 +50,7 @@ export default async function Header() {
           <SearchBar className="hidden md:block flex-1 max-w-2xl" />
         </Suspense>
         <div className="ms-auto flex items-center gap-1 sm:gap-3">
-          <UserMenu user={user ? { name: user.name, role: user.role } : null} unread={unread} />
+          <UserMenu user={user ? { name: user.name, role: user.role } : null} unread={unread} traders={storeConfig.tradersEnabled} />
           <Link href="/wishlist" className="hidden sm:flex flex-col items-center gap-0.5 text-ink hover:text-brand px-2">
             <LuHeart className="h-[22px] w-[22px]" strokeWidth={1.75} />
             <span className="text-[11px] text-ink-mute">{t.nav.wishlist}</span>
@@ -63,7 +64,7 @@ export default async function Header() {
         </div>
       </Suspense>
       <Suspense fallback={null}>
-        <CategoryBar categories={nav} />
+        <CategoryBar categories={nav} services={storeConfig.servicesEnabled} traders={storeConfig.tradersEnabled} />
       </Suspense>
     </HeaderShell>
   );

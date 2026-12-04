@@ -1,5 +1,6 @@
 "use server";
 
+import { tradersOpen } from "@/lib/sections";
 import { revalidatePath } from "next/cache";
 import type { ProductActionState } from "@/components/dashboard/ProductForm";
 import { assertPermission, getCurrentUser } from "@/lib/auth";
@@ -32,7 +33,7 @@ function revalidateCatalog(slug?: string) {
 export async function saveSellerProduct(_: ProductActionState, formData: FormData): Promise<ProductActionState> {
   const { t } = await getDictionary();
   const user = await getCurrentUser();
-  if (!user) return { error: t.errors.unauthorized };
+  if (!user || !(await tradersOpen())) return { error: t.errors.unauthorized };
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   if (!seller || seller.status !== "APPROVED") return { error: t.errors.unauthorized };
 
@@ -70,7 +71,7 @@ export async function saveSellerProduct(_: ProductActionState, formData: FormDat
 
 export async function deleteSellerProduct(id: string) {
   const user = await getCurrentUser();
-  if (!user) return { ok: false };
+  if (!user || !(await tradersOpen())) return { ok: false };
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   if (!seller) return { ok: false };
   const product = await prisma.product.findFirst({ where: { id, sellerId: seller.id } });

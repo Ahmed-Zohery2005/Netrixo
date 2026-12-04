@@ -8,7 +8,7 @@ import { useI18n } from "@/components/providers/I18nProvider";
 
 type MenuUser = { name?: string | null; role: "CUSTOMER" | "SELLER" | "COURIER" | "STAFF" | "OWNER" } | null;
 
-export default function UserMenu({ user, unread }: { user: MenuUser; unread: number }) {
+export default function UserMenu({ user, unread, traders = true }: { user: MenuUser; unread: number; traders?: boolean }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -65,7 +65,7 @@ export default function UserMenu({ user, unread }: { user: MenuUser; unread: num
               <LuBike className="h-[18px] w-[18px]" /> {t.nav.courierDashboard}
             </Link>
           )}
-          {(user.role === "SELLER" || user.role === "OWNER") && (
+          {traders && (user.role === "SELLER" || user.role === "OWNER") && (
             <Link href="/seller" className={item}>
               <LuStore className="h-[18px] w-[18px]" /> {t.nav.sellerDashboard}
             </Link>

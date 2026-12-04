@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ComingSoon from "@/components/ComingSoon";
+import { getSettings } from "@/lib/settings";
 import { notFound } from "next/navigation";
 import { LuMapPin, LuStore } from "react-icons/lu";
 import ProductCard from "@/components/product/ProductCard";
@@ -12,11 +14,13 @@ type Params = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
+  if (!(await getSettings()).tradersEnabled) return { robots: { index: false } };
   const s = await prisma.seller.findFirst({ where: { slug, status: "APPROVED" } });
   return s ? { title: s.storeName, description: s.description ?? undefined } : {};
 }
 
 export default async function StorePage({ params }: { params: Params }) {
+  if (!(await getSettings()).tradersEnabled) return <ComingSoon />;
   const { slug } = await params;
   const { t, locale } = await getDictionary();
   const seller = await prisma.seller.findFirst({ where: { slug, status: "APPROVED" } });

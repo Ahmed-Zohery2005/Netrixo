@@ -18,6 +18,8 @@ import { getDictionary } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/settings";
 import { formatDate } from "@/lib/money";
 import { getCards, liveProduct } from "@/lib/queries";
+import { groupOpen } from "@/lib/sections";
+import ComingSoon from "@/components/ComingSoon";
 import { siteUrl } from "@/lib/site";
 import { discountPercent } from "@/lib/utils";
 
@@ -32,9 +34,10 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const { locale } = await getDictionary();
+  const [{ t, locale }, settings] = await Promise.all([getDictionary(), getSettings()]);
   const p = await load(slug);
   if (!p) return {};
+  if (!groupOpen(settings, p.category.group)) return { title: t.x.soon.title, robots: { index: false } };
   const text = productText(p, locale);
   return {
     title: text.title,
@@ -48,6 +51,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const [{ t, locale }, user, settings] = await Promise.all([getDictionary(), getCurrentUser(), getSettings()]);
   const p = await load(slug);
   if (!p) notFound();
+  if (!groupOpen(settings, p.category.group)) return <ComingSoon />;
 
   const text = productText(p, locale);
   const images = productImages(p);
@@ -143,8 +147,13 @@ export default async function ProductPage({ params }: { params: Params }) {
               <LuStore className="h-5 w-5 text-copper" />
               {p.seller ? (
                 <span>
-                  {fmt(t.common.soldBy, { store: p.seller.storeName })} ·{" "}
-                  <Link href={`/store/${p.seller.slug}`} className="link">{t.product.visitStore}</Link>
+                  {fmt(t.common.soldBy, { store: p.seller.storeName })}
+                  {settings.tradersEnabled && (
+                    <>
+                      {" · "}
+                      <Link href={`/store/${p.seller.slug}`} className="link">{t.product.visitStore}</Link>
+                    </>
+                  )}
                 </span>
               ) : (
                 t.common.soldByNetrixo

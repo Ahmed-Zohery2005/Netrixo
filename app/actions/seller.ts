@@ -1,5 +1,6 @@
 "use server";
 
+import { tradersOpen } from "@/lib/sections";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getSettings } from "@/lib/settings";
@@ -18,6 +19,7 @@ export async function applySeller(_: SellerFormState, formData: FormData): Promi
   const { t } = await getDictionary();
   const user = await getCurrentUser();
   if (!user) return { error: t.sell.loginFirst };
+  if (!(await tradersOpen())) return { error: t.x.soon.title };
   if (!(await rateLimit(`apply-seller:${user.id}`, 5, 60 * 60_000))) return { error: t.checkout.errors.rate };
 
   const parsed = z
@@ -63,7 +65,7 @@ export async function applySeller(_: SellerFormState, formData: FormData): Promi
 export async function updateStore(_: SellerFormState, formData: FormData): Promise<SellerFormState> {
   const { t } = await getDictionary();
   const user = await getCurrentUser();
-  if (!user) return { error: t.errors.unauthorized };
+  if (!user || !(await tradersOpen())) return { error: t.errors.unauthorized };
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   if (!seller || seller.status !== "APPROVED") return { error: t.errors.unauthorized };
   const parsed = z

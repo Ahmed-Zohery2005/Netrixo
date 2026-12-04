@@ -12,6 +12,9 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
 import { cardSelect, getCategories, liveProduct, toCard } from "@/lib/queries";
+import { groupOpen, openProductWhere } from "@/lib/sections";
+import { getSettings } from "@/lib/settings";
+import ComingSoon from "@/components/ComingSoon";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 20;
@@ -41,7 +44,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
 export default async function ShopPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const { t, locale } = await getDictionary();
-  const categories = await getCategories();
+  const settings = await getSettings();
+  const categories = (await getCategories()).filter((c) => groupOpen(settings, c.group));
 
   const q = (one(sp.q) ?? "").trim().slice(0, 100);
   const categorySlug = one(sp.category);
@@ -54,9 +58,12 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
   const conditionParam = one(sp.condition);
   const condition = conditionParam === "new" ? "NEW" : conditionParam === "used" ? "USED" : undefined;
   const sort = one(sp.sort) ?? "featured";
+  // A closed section's URL shows "coming soon", whether reached by group or by one of its categories.
+  const askedGroup = (await getCategories()).find((c) => c.slug === categorySlug)?.group ?? groupParam;
+  if (askedGroup && GROUPS.includes(askedGroup as Group) && !groupOpen(settings, askedGroup)) return <ComingSoon />;
   const page = Math.max(1, Number(one(sp.page)) || 1);
 
-  const where: Prisma.ProductWhereInput = { AND: [liveProduct] };
+  const where: Prisma.ProductWhereInput = { AND: [liveProduct, openProductWhere(settings)] };
   const and = where.AND as Prisma.ProductWhereInput[];
   if (category) and.push({ categoryId: category.id });
   else if (group) and.push({ category: { group } });
@@ -117,7 +124,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
         <legend className="label">{t.shop.category}</legend>
         <select name="category" aria-label={t.shop.category} defaultValue={category?.slug ?? ""} className="field h-10 text-sm">
           <option value="">{t.common.all}</option>
-          {GROUPS.map((g) => (
+          {GROUPS.filter((g) => groupOpen(settings, g)).map((g) => (
             <optgroup key={g} label={t.groups[g]}>
               {sideCats.filter((c) => c.group === g).map((c) => (
                 <option key={c.id} value={c.slug}>{categoryName(c, locale)}</option>

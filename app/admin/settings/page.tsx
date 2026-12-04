@@ -6,6 +6,8 @@ import { GOVERNORATES } from "@/lib/governorates";
 import { getDictionary } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/settings";
 
+const SWITCHES = ["servicesEnabled", "maintenanceServiceEnabled", "hardwareEnabled", "studyEnabled", "styleEnabled", "tradersEnabled"] as const;
+
 export default async function AdminSettings() {
   const user = await requireTeam();
   if (user.role !== "OWNER") redirect("/admin");
@@ -17,7 +19,7 @@ export default async function AdminSettings() {
       <input id={`s-${name}`} name={name} defaultValue={String(s[name] ?? "")} className="field h-10" {...props} />
     </div>
   );
-  const check = (name: "codEnabled" | "instapayEnabled" | "walletEnabled", label: string) => (
+  const check = (name: (typeof SWITCHES)[number] | "codEnabled" | "instapayEnabled" | "walletEnabled", label: string) => (
     <label className="flex items-center gap-2 rounded-[10px] border border-line px-3 h-10">
       <input type="checkbox" name={name} defaultChecked={s[name]} className="h-4 w-4 accent-[#0D3A2C]" /> {label}
     </label>
@@ -26,6 +28,13 @@ export default async function AdminSettings() {
     <div>
       <h1 className="font-display text-2xl font-semibold mb-5">{x.title}</h1>
       <ActionForm action={saveSettings} success={x.saved} reset={false} className="space-y-5">
+        <section className="panel p-5">
+          <h2 className="font-display text-lg font-medium mb-1">{x.sections}</h2>
+          <p className="text-sm text-ink-mute mb-4">{x.sectionsHint}</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {SWITCHES.map((k) => <div key={k}>{check(k, x[k])}</div>)}
+          </div>
+        </section>
         <section className="panel p-5">
           <h2 className="font-display text-lg font-medium mb-1">{x.policies}</h2>
           <p className="text-sm text-ink-mute mb-4">{x.policiesHint}</p>

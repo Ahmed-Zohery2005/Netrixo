@@ -105,4 +105,6 @@ export const xTr: DeepPartial<XDictionary> = {
   invoice: { title: "Fatura", billTo: "Fatura adresi", date: "Tarih", item: "Ürün", qty: "Adet", unit: "Birim fiyat", total: "Toplam", paymentMethod: "Ödeme yöntemi", thanks: "Netrixo'dan alışveriş yaptığın için teşekkürler." },
   legal: { photoCredits: "Fotoğraflar", photoCreditsText: "Ürün ve banner fotoğrafları Unsplash'tendir ve Unsplash Lisansı ile kullanılır. Satıcılar kendi fotoğraflarını yükler." },
   nav: { addresses: "Adresler" },
+  services: { nav: "Proje hizmetleri" },
+  soon: { title: "Yakında", text: "Bu bölüm henüz açık değil. Açıldığında burada olacak.", ask: "WhatsApp'tan bize yazın", home: "Ana sayfaya dön" },
 };

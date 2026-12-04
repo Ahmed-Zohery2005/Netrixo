@@ -10,6 +10,8 @@ import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
 import { formatPrice } from "@/lib/money";
 import { getCards, getCategories, liveProduct } from "@/lib/queries";
+import { groupOpen } from "@/lib/sections";
+import { getSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 /** Parts that appear in the hero photo, placed by percentage of the image. */
@@ -53,7 +55,9 @@ export default async function HomePage() {
   const { t, locale } = await getDictionary();
   const h = t.x.home;
   const ar = locale === "ar";
-  const categories = (await getCategories()).filter((c) => !c.parentId);
+  const settings = await getSettings();
+  const open = { hw: groupOpen(settings, "HARDWARE"), study: groupOpen(settings, "STUDY"), style: groupOpen(settings, "STYLE") };
+  const categories = (await getCategories()).filter((c) => !c.parentId && groupOpen(settings, c.group));
   const hw = categories.filter((c) => c.group === "HARDWARE");
   const study = categories.filter((c) => c.group === "STUDY");
   const style = categories.filter((c) => c.group === "STYLE");
@@ -88,7 +92,7 @@ export default async function HomePage() {
   const banners = [
     { group: "STUDY", title: h.studyBanner, text: h.studyBannerText, image: "/img/photos/scene-desk.webp", cats: study },
     { group: "STYLE", title: h.styleBanner, text: h.styleBannerText, image: "/img/photos/canvas-backpack.webp", cats: style },
-  ];
+  ].filter((b) => groupOpen(settings, b.group));
 
   return (
     <>
@@ -106,22 +110,22 @@ export default async function HomePage() {
               {h.heroB}
             </h1>
             <p className="text-[17px] sm:text-lg leading-8 text-white/80 max-w-[540px]">{h.heroText}</p>
-            <div className="flex flex-wrap gap-3">
+            {open.hw && <div className="flex flex-wrap gap-3">
               <Link href="/shop?group=HARDWARE" className="btn-copper h-12 px-7 text-base">{h.shopHardware}</Link>
               <Link href="/shop?category=kits" className="btn-outline-light h-12 px-7 text-base font-medium">{h.buildKit}</Link>
-            </div>
+            </div>}
             <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
               {h.trust.map((x) => (
                 <li key={x} className="inline-flex items-center gap-2"><LuCheck className="h-4 w-4 text-copper-light" />{x}</li>
               ))}
             </ul>
           </div>
-          <HeroHotspots image="/img/photos/starter-kit.webp" alt={t.x.home.kitsTitle} spots={spots} hint={h.tapHint} />
+          {open.hw && <HeroHotspots image="/img/photos/starter-kit.webp" alt={t.x.home.kitsTitle} spots={spots} hint={h.tapHint} />}
         </div>
       </section>
 
       {/* Ready kits */}
-      {kits.length > 0 && (
+      {open.hw && kits.length > 0 && (
         <section className="bg-paper py-16 lg:py-[88px]">
           <div className="container flex flex-col gap-9">
             <Head title={h.kitsTitle} text={h.kitsText} href="/shop?category=kits" link={h.allKits} />
@@ -163,7 +167,7 @@ export default async function HomePage() {
       )}
 
       {/* Most ordered parts, then browse by type */}
-      <section className="py-16 lg:py-[88px]">
+      {open.hw && <section className="py-16 lg:py-[88px]">
         <div className="container flex flex-col gap-8">
           <Head title={h.bestTitle} text={h.bestText} href="/shop?group=HARDWARE" link={h.allParts} />
           <nav className="flex flex-wrap gap-2" aria-label={h.browseTitle}>
@@ -191,10 +195,10 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </section>}
 
       {/* First-board guide */}
-      <section className="bg-brand text-white py-16 lg:py-[88px]">
+      {open.hw && <section className="bg-brand text-white py-16 lg:py-[88px]">
         <div className="container">
           <h2 className="font-display text-[28px] sm:text-[34px] font-semibold leading-tight">{h.guideTitle}</h2>
           <p className="mt-2 text-white/70 max-w-2xl">{h.guideText}</p>
@@ -234,10 +238,10 @@ export default async function HomePage() {
             </table>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Study and style */}
-      <section className="bg-paper py-16 lg:py-[88px]">
+      {banners.length > 0 && <section className="bg-paper py-16 lg:py-[88px]">
         <div className="container grid md:grid-cols-2 gap-5">
           {banners.map((b) => (
             <div key={b.group} className="relative h-[340px] sm:h-[380px] overflow-hidden rounded-[16px] text-white">
@@ -256,16 +260,18 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* Study picks and partner calls */}
       <section className="py-16 lg:py-[88px]">
         <div className="container flex flex-col gap-8">
+          {open.study && <>
           <Head title={h.studyTitle} text={h.studyText} href="/shop?group=STUDY" link={h.allStudy} />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {studyCards.map((p) => <ProductCard key={p.id} p={p} locale={locale} t={t} />)}
           </div>
-          <div className="mt-8 grid lg:grid-cols-2 gap-5">
+          </>}
+          {settings.tradersEnabled && <div className="mt-8 grid lg:grid-cols-2 gap-5">
             <div className="flex overflow-hidden rounded-[18px] bg-brand text-white">
               <div className="flex-1 flex flex-col items-start gap-3.5 p-7 sm:p-10">
                 <b className="font-display text-2xl sm:text-[26px] font-semibold leading-snug">{h.sellTitle}</b>
@@ -288,7 +294,7 @@ export default async function HomePage() {
               </div>
               <img src="/img/photos/scene-bench.webp" alt="" loading="lazy" className="hidden sm:block w-[34%] object-cover" />
             </div>
-          </div>
+          </div>}
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 "use server";
 
+import { tradersOpen } from "@/lib/sections";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { audit } from "@/lib/audit";
@@ -40,6 +41,7 @@ export async function applyCourier(_: CourierFormState, formData: FormData): Pro
   const user = await getCurrentUser();
   if (!user) return { error: t.sell.loginFirst };
   if (user.role === "OWNER" || user.role === "STAFF" || user.role === "SELLER") return { error: t.common.somethingWrong };
+  if (!(await tradersOpen())) return { error: t.x.soon.title };
   if (!(await rateLimit(`apply-courier:${user.id}`, 5, 60 * 60_000))) return { error: t.checkout.errors.rate };
 
   const parsed = z
@@ -270,6 +272,8 @@ async function currentCourier() {
   if (!user) return null;
   const courier = await prisma.courier.findUnique({ where: { userId: user.id } });
   if (!courier || courier.status !== "APPROVED") return null;
+  // Same rule as the courier layout: outside couriers stop when the programme is closed; in-house couriers carry on.
+  if (!courier.inHouse && user.role === "COURIER" && !(await tradersOpen())) return null;
   return { user, courier };
 }
 

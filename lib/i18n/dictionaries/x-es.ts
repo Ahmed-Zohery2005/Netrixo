@@ -105,4 +105,6 @@ export const xEs: DeepPartial<XDictionary> = {
   invoice: { title: "Factura", billTo: "Facturar a", date: "Fecha", item: "Artículo", qty: "Cant.", unit: "Precio unitario", total: "Total", paymentMethod: "Método de pago", thanks: "Gracias por comprar en Netrixo." },
   legal: { photoCredits: "Fotos", photoCreditsText: "Las fotos de productos y banners son de Unsplash y se usan bajo la Licencia de Unsplash. Los vendedores suben sus propias fotos." },
   nav: { addresses: "Direcciones" },
+  services: { nav: "Servicios de proyectos" },
+  soon: { title: "Próximamente", text: "Esta sección aún no está abierta. Cuando abra, estará aquí.", ask: "Escríbenos por WhatsApp", home: "Volver al inicio" },
 };

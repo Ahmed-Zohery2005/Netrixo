@@ -28,6 +28,13 @@ export type StoreSettings = {
   supportEmail: string;
   warehouseAddress: string;
   announcement: string;
+  /** Section switches. Closing one hides it everywhere and its URLs show a "coming soon" page; nothing is deleted. */
+  servicesEnabled: boolean;
+  maintenanceServiceEnabled: boolean;
+  tradersEnabled: boolean;
+  hardwareEnabled: boolean;
+  studyEnabled: boolean;
+  styleEnabled: boolean;
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
@@ -51,6 +58,12 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "support@netrixo.com",
   warehouseAddress: process.env.WAREHOUSE_ADDRESS ?? "",
   announcement: "",
+  servicesEnabled: true,
+  maintenanceServiceEnabled: false,
+  tradersEnabled: true,
+  hardwareEnabled: true,
+  studyEnabled: true,
+  styleEnabled: true,
 };
 
 export const SETTINGS_KEY = "store";

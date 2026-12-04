@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ComingSoon from "@/components/ComingSoon";
+import { getSettings } from "@/lib/settings";
 import Link from "next/link";
 import { LuCircleAlert, LuCircleCheck, LuClock } from "react-icons/lu";
 import CourierApplyForm from "@/components/courier/CourierApplyForm";
@@ -8,11 +10,13 @@ import { fmt } from "@/lib/i18n/format";
 import { getDictionary } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getDictionary();
+  const [{ t }, st] = await Promise.all([getDictionary(), getSettings()]);
+  if (!st.tradersEnabled) return { title: t.x.soon.title, robots: { index: false } };
   return { title: t.nav.deliverWithUs, description: t.courier.heroText };
 }
 
 export default async function DeliverPage() {
+  if (!(await getSettings()).tradersEnabled) return <ComingSoon />;
   const [{ t }, user] = await Promise.all([getDictionary(), getCurrentUser()]);
   const c = t.courier;
   const courier = user ? await prisma.courier.findUnique({ where: { userId: user.id } }) : null;

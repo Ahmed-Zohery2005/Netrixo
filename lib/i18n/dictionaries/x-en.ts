@@ -140,6 +140,15 @@ export const xEn = {
     reference: "Reference",
     codNote: "You pay the courier in cash when the order arrives.",
   },
+  services: {
+    nav: "Project services",
+  },
+  soon: {
+    title: "Coming soon",
+    text: "This section isn't open yet. When it opens, it will be here.",
+    ask: "Ask us on WhatsApp",
+    home: "Back to the homepage",
+  },
   condition: {
     label: "Condition",
     NEW: "New",
@@ -316,6 +325,14 @@ export const xEn = {
     warehouse: "Warehouse / pickup address for Netrixo's own items",
     announcement: "Top bar message (optional)",
     save: "Save settings",
+    sections: "Sections",
+    sectionsHint: "A closed section disappears from the menu and the homepage, and its links show a \"coming soon\" page. Nothing is deleted; opening it again brings everything back.",
+    servicesEnabled: "Project services",
+    maintenanceServiceEnabled: "Repair and programming service",
+    tradersEnabled: "Sellers and couriers programme",
+    hardwareEnabled: "Electronics lab",
+    studyEnabled: "Study essentials",
+    styleEnabled: "Student style",
   },
   reset: {
     forgot: "Forgot your password?",
