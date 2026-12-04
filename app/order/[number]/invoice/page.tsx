@@ -33,10 +33,10 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           <div>
             <Logo />
             <p className="mt-3 text-sm text-ink-soft leading-6">
-              {settings.warehouseAddress}
-              <br />
-              <span dir="ltr">{settings.supportPhone}</span>
-              {settings.supportEmail && <> — <span dir="ltr">{settings.supportEmail}</span></>}
+              {/* No address on the invoice: the owner does not publish one. Contact lines only when configured. */}
+              {settings.supportPhone && <span dir="ltr">{settings.supportPhone}</span>}
+              {settings.supportPhone && settings.supportEmail && " — "}
+              {settings.supportEmail && <span dir="ltr">{settings.supportEmail}</span>}
             </p>
           </div>
           <div className="text-end">

@@ -4,7 +4,7 @@ import ActionForm from "@/components/dashboard/ActionForm";
 import { requireTeam } from "@/lib/auth";
 import { GOVERNORATES } from "@/lib/governorates";
 import { getDictionary } from "@/lib/i18n/server";
-import { getSettings } from "@/lib/settings";
+import { ENV_CONTACT, getSettings, type ContactKey } from "@/lib/settings";
 
 const SWITCHES = ["servicesEnabled", "maintenanceServiceEnabled", "hardwareEnabled", "studyEnabled", "styleEnabled", "tradersEnabled"] as const;
 
@@ -19,6 +19,16 @@ export default async function AdminSettings() {
       <input id={`s-${name}`} name={name} defaultValue={String(s[name] ?? "")} className="field h-10" {...props} />
     </div>
   );
+  // A contact value set in the environment wins over this form, so it is shown locked.
+  const contact = (name: ContactKey, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) =>
+    ENV_CONTACT[name] ? (
+      <div>
+        <label className="label" htmlFor={`s-${name}`}>{label}</label>
+        <input id={`s-${name}`} value={ENV_CONTACT[name]} disabled readOnly className="field h-10 bg-paper text-ink-mute" dir="ltr" aria-describedby="env-hint" />
+      </div>
+    ) : (
+      text(name, label, props)
+    );
   const check = (name: (typeof SWITCHES)[number] | "codEnabled" | "instapayEnabled" | "walletEnabled", label: string) => (
     <label className="flex items-center gap-2 rounded-[10px] border border-line px-3 h-10">
       <input type="checkbox" name={name} defaultChecked={s[name]} className="h-4 w-4 accent-[#0D3A2C]" /> {label}
@@ -74,17 +84,18 @@ export default async function AdminSettings() {
             {check("walletEnabled", x.wallet)}
           </div>
           <div className="grid sm:grid-cols-2 gap-4 mt-4">
-            {text("instapayHandle", x.instapayHandle, { dir: "ltr" })}
-            {text("walletNumber", x.walletNumber, { dir: "ltr" })}
+            {contact("instapayHandle", x.instapayHandle, { dir: "ltr" })}
+            {contact("walletNumber", x.walletNumber, { dir: "ltr" })}
           </div>
         </section>
         <section className="panel p-5">
           <h2 className="font-display text-lg font-medium mb-4">{x.contact}</h2>
           <div className="grid sm:grid-cols-3 gap-4">
-            {text("supportPhone", x.phone, { dir: "ltr" })}
-            {text("supportWhatsapp", x.whatsapp, { dir: "ltr", pattern: "\\d{8,15}", required: true })}
-            {text("supportEmail", x.email, { type: "email", dir: "ltr", required: true })}
+            {contact("supportPhone", x.phone, { dir: "ltr" })}
+            {contact("supportWhatsapp", x.whatsapp, { dir: "ltr", pattern: "\\d{8,15}" })}
+            {contact("supportEmail", x.email, { type: "email", dir: "ltr" })}
           </div>
+          {Object.values(ENV_CONTACT).some(Boolean) && <p id="env-hint" className="mt-3 text-sm text-ink-mute">{x.envLocked}</p>}
           <div className="grid gap-4 mt-4">
             {text("warehouseAddress", x.warehouse)}
             {text("announcement", x.announcement, { maxLength: 160 })}

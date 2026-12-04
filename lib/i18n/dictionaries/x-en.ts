@@ -367,6 +367,7 @@ export const xEn = {
     warehouse: "Warehouse / pickup address for Netrixo's own items",
     announcement: "Top bar message (optional)",
     save: "Save settings",
+    envLocked: "Contact and transfer details shown locked come from the environment variables on Vercel; that is the one place to change them.",
     sections: "Sections",
     sectionsHint: "A closed section disappears from the menu and the homepage, and its links show a \"coming soon\" page. Nothing is deleted; opening it again brings everything back.",
     servicesEnabled: "Project services",

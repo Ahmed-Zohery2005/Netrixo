@@ -11,7 +11,10 @@ export async function sendMail(to: string, subject: string, text: string) {
   try {
     const nodemailer = await import("nodemailer");
     const transport = nodemailer.createTransport(url);
-    await transport.sendMail({ from: process.env.MAIL_FROM || "Netrixo <no-reply@netrixo.com>", to, subject, text });
+    // Sender comes from MAIL_FROM (or the SMTP account itself); replies go to the support address.
+    const from = process.env.MAIL_FROM || decodeURIComponent(new URL(url).username) || undefined;
+    const replyTo = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || undefined;
+    await transport.sendMail({ from, replyTo, to, subject, text });
     return true;
   } catch (e) {
     console.error("sendMail failed", e);

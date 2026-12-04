@@ -60,9 +60,9 @@ async function main() {
   let demoSellerId: string | null = null;
   if (process.env.SEED_DEMO_SELLER === "true") {
     const sellerUser = await prisma.user.upsert({
-      where: { email: "seller@netrixo.com" },
+      where: { email: "seller@netrixo.test" },
       update: {},
-      create: { email: "seller@netrixo.com", name: "Demo Seller", password: await bcrypt.hash("Seller12345", 12), role: "SELLER" },
+      create: { email: "seller@netrixo.test", name: "Demo Seller", password: await bcrypt.hash("Seller12345", 12), role: "SELLER" },
     });
     const seller = await prisma.seller.upsert({
       where: { userId: sellerUser.id },
@@ -73,7 +73,7 @@ async function main() {
       },
     });
     demoSellerId = seller.id;
-    console.log("Demo seller: seller@netrixo.com / Seller12345");
+    console.log("Demo seller: seller@netrixo.test / Seller12345");
   }
 
   const demoSlugs = new Set(["arduino-sensors-kit", "bme680-environment-sensor", "arcade-buttons-8", "stepper-motor-geared", "phone-case-carbon"]);

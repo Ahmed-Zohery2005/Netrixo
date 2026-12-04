@@ -8,7 +8,7 @@ import { prisma } from "@/lib/db";
 import { GOVERNORATES } from "@/lib/governorates";
 import { getDictionary } from "@/lib/i18n/server";
 import { notify } from "@/lib/notify";
-import { getSettings, SETTINGS_KEY, type StoreSettings } from "@/lib/settings";
+import { CONTACT_KEYS, ENV_CONTACT, getSettings, SETTINGS_KEY, type StoreSettings } from "@/lib/settings";
 import { courierBalance, sellerBalance } from "@/lib/finance";
 
 export type FormState = { ok?: boolean; error?: string };
@@ -83,8 +83,8 @@ export async function saveSettings(_: FormState, formData: FormData): Promise<Fo
       instapayHandle: z.string().trim().max(80),
       walletNumber: z.string().trim().max(30),
       supportPhone: z.string().trim().max(30),
-      supportWhatsapp: z.string().trim().regex(/^\d{8,15}$/),
-      supportEmail: z.string().trim().email().max(120),
+      supportWhatsapp: z.union([z.literal(""), z.string().trim().regex(/^\d{8,15}$/)]),
+      supportEmail: z.union([z.literal(""), z.string().trim().email().max(120)]),
       warehouseAddress: z.string().trim().max(300),
       announcement: z.string().trim().max(160),
       servicesEnabled: z.boolean(),
@@ -96,6 +96,8 @@ export async function saveSettings(_: FormState, formData: FormData): Promise<Fo
     })
     .safeParse({
       ...Object.fromEntries(formData),
+      // Locked (environment) contact fields are not posted; fill them so validation sees the real value.
+      ...Object.fromEntries(CONTACT_KEYS.map((k) => [k, ENV_CONTACT[k] || String(formData.get(k) ?? "")])),
       codEnabled: formData.get("codEnabled") === "on",
       instapayEnabled: formData.get("instapayEnabled") === "on",
       walletEnabled: formData.get("walletEnabled") === "on",
@@ -103,6 +105,7 @@ export async function saveSettings(_: FormState, formData: FormData): Promise<Fo
     });
   if (!parsed.success) return { error: `${t.common.somethingWrong} (${parsed.error.issues[0].path.join(".")})` };
   if (!parsed.data.codEnabled && !parsed.data.instapayEnabled && !parsed.data.walletEnabled) return { error: t.common.somethingWrong };
+  if (/@netrixo\.com$/i.test(parsed.data.supportEmail)) return { error: `${t.common.somethingWrong} (${t.x.settings.email})` };
   if (parsed.data.instapayEnabled && parsed.data.instapayHandle.length < 3) return { error: `${t.common.somethingWrong} (${t.x.settings.instapayHandle})` };
   if (parsed.data.walletEnabled && parsed.data.walletNumber.length < 8) return { error: `${t.common.somethingWrong} (${t.x.settings.walletNumber})` };
   const rates: StoreSettings["shippingRates"] = {};

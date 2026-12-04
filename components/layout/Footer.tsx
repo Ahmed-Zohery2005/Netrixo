@@ -6,7 +6,7 @@ import { categoryName } from "@/lib/catalog";
 import { getDictionary } from "@/lib/i18n/server";
 import { getCategories } from "@/lib/queries";
 import { groupOpen } from "@/lib/sections";
-import { getSettings } from "@/lib/settings";
+import { getSettings, telHref } from "@/lib/settings";
 
 export default async function Footer() {
   const storeConfig = await getSettings();
@@ -24,23 +24,31 @@ export default async function Footer() {
         <div className="max-w-sm pb-6 md:pb-0">
           <Logo tone="light" />
           <p className="mt-4 text-white/70 text-[15px] leading-7">{t.footer.about}</p>
-          <ul className="mt-6 space-y-2.5 text-[15px]">
-            <li>
-              <a href={`https://wa.me/${storeConfig.supportWhatsapp}`} className="inline-flex items-center gap-2 py-1.5 text-white/80 hover:text-white" target="_blank" rel="noopener noreferrer">
-                <LuMessageCircle className="h-4 w-4 text-copper-light" /> {t.pages.whatsapp}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${storeConfig.supportPhone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 py-1.5 text-white/80 hover:text-white" dir="ltr">
-                <LuPhone className="h-4 w-4 text-copper-light" /> {storeConfig.supportPhone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${storeConfig.supportEmail}`} className="inline-flex items-center gap-2 py-1.5 text-white/80 hover:text-white">
-                <LuMail className="h-4 w-4 text-copper-light" /> {storeConfig.supportEmail}
-              </a>
-            </li>
-          </ul>
+          {(storeConfig.supportWhatsapp || storeConfig.supportPhone || storeConfig.supportEmail) && (
+            <ul className="mt-6 space-y-2.5 text-[15px]">
+              {storeConfig.supportWhatsapp && (
+                <li>
+                  <a href={`https://wa.me/${storeConfig.supportWhatsapp}`} className="inline-flex items-center gap-2 py-1.5 text-white/80 hover:text-white" target="_blank" rel="noopener noreferrer">
+                    <LuMessageCircle className="h-4 w-4 text-copper-light" /> {t.pages.whatsapp}
+                  </a>
+                </li>
+              )}
+              {storeConfig.supportPhone && (
+                <li>
+                  <a href={telHref(storeConfig.supportPhone)} className="inline-flex items-center gap-2 py-1.5 text-white/80 hover:text-white" dir="ltr">
+                    <LuPhone className="h-4 w-4 text-copper-light" /> {storeConfig.supportPhone}
+                  </a>
+                </li>
+              )}
+              {storeConfig.supportEmail && (
+                <li>
+                  <a href={`mailto:${storeConfig.supportEmail}`} className="inline-flex items-center gap-2 py-1.5 text-white/80 hover:text-white break-all">
+                    <LuMail className="h-4 w-4 shrink-0 text-copper-light" /> {storeConfig.supportEmail}
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
         </div>
 
         {hwLinks.length > 0 && <FooterGroup title={t.nav.hardware}>
