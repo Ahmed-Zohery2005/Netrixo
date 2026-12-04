@@ -15,19 +15,3 @@ export const localeMeta: Record<Locale, { label: string; dir: "rtl" | "ltr"; int
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (locales as readonly string[]).includes(value);
 }
-
-export function matchLocale(acceptLanguage: string | null | undefined): Locale {
-  if (!acceptLanguage) return defaultLocale;
-  const parts = acceptLanguage
-    .split(",")
-    .map((p) => {
-      const [tag, q] = p.trim().split(";q=");
-      return { tag: tag.toLowerCase(), q: q ? Number(q) : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-  for (const { tag } of parts) {
-    const base = tag.split("-")[0];
-    if (isLocale(base)) return base;
-  }
-  return defaultLocale;
-}

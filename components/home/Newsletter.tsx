@@ -19,13 +19,10 @@ export default function Newsletter() {
           <label htmlFor="nl-email" className="sr-only">{t.home.newsletterPlaceholder}</label>
           <input id="nl-email" name="email" type="email" autoComplete="email" required placeholder={t.home.newsletterPlaceholder} className="field h-11 flex-1" />
           <button className="btn-dark" disabled={pending}>{t.home.newsletterCta}</button>
-          <p className="sr-only" aria-live="polite">{state.status}</p>
         </form>
-        {state.status !== "idle" && (
-          <p className={`md:col-span-2 text-sm ${state.status === "ok" ? "text-ok" : "text-sale"}`}>
-            {state.status === "ok" ? t.home.newsletterDone : t.home.newsletterInvalid}
-          </p>
-        )}
+        <p className={`md:col-span-2 text-sm empty:hidden ${state.status === "ok" ? "text-ok" : "text-sale"}`} aria-live="polite">
+          {state.status === "ok" ? t.home.newsletterDone : state.status === "invalid" ? t.home.newsletterInvalid : ""}
+        </p>
       </div>
     </section>
   );

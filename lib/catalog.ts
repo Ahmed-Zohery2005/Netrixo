@@ -36,5 +36,11 @@ export function productSpecs(p: { specs?: unknown }, locale: Locale) {
   return (p.specs as unknown[])
     .map((s) => asObject<{ key?: string; keyEn?: string; value?: string }>(s))
     .filter((s): s is { key: string; keyEn?: string; value: string } => !!s && !!s.key && !!s.value)
-    .map((s) => ({ key: locale === "ar" ? s.key : s.keyEn || s.key, value: s.value }));
+    .map((s) => ({ key: locale === "ar" ? s.key : s.keyEn || s.key, value: specValue(s.value, locale) }));
+}
+
+/** Values stored as "عربي / English" show the half for the locale; anything else is shown as is. */
+export function specValue(v: string, locale: Locale) {
+  const parts = v.split(" / ");
+  return parts.length === 2 && /[\u0600-\u06FF]/.test(parts[0]) ? parts[locale === "ar" ? 0 : 1] : v;
 }

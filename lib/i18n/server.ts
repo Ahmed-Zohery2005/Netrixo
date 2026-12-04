@@ -1,15 +1,14 @@
 import "server-only";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { cache } from "react";
-import { defaultLocale, isLocale, LOCALE_COOKIE, matchLocale, type Locale } from "./config";
+import { defaultLocale, isLocale, LOCALE_COOKIE, type Locale } from "./config";
 import { dictionaries } from "./dictionaries";
 
 export const getLocale = cache(async (): Promise<Locale> => {
   const store = await cookies();
   const fromCookie = store.get(LOCALE_COOKIE)?.value;
-  if (isLocale(fromCookie)) return fromCookie;
-  const h = await headers();
-  return matchLocale(h.get("accept-language")) ?? defaultLocale;
+  // An explicit choice (the language control) wins; otherwise Arabic, whatever language the browser asks for.
+  return isLocale(fromCookie) ? fromCookie : defaultLocale;
 });
 
 export const getDictionary = cache(async () => {

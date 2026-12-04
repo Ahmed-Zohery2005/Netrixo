@@ -3,7 +3,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import type { CategoryGroup } from "@/lib/generated/prisma/enums";
-import { categoryName, productText } from "@/lib/catalog";
+import { categoryName, specValue, productText } from "@/lib/catalog";
 import type { Locale } from "@/lib/i18n/config";
 
 export const cardSelect = {
@@ -56,7 +56,7 @@ export function toCard(p: CardRow, locale: Locale): CardProduct {
     image: p.mainImage,
     stock: p.stock,
     sku: p.sku,
-    spec: specLine(p.specs),
+    spec: specLine(p.specs, locale),
     used: p.condition === "USED",
     rating: p.rating,
     ratingCount: p.ratingCount,
@@ -66,11 +66,12 @@ export function toCard(p: CardRow, locale: Locale): CardProduct {
   };
 }
 
-function specLine(specs: unknown): string[] {
+function specLine(specs: unknown, locale: Locale): string[] {
   if (!Array.isArray(specs)) return [];
   return specs
     .slice(0, 2)
     .map((s) => (s && typeof s === "object" && "value" in s ? String((s as { value: unknown }).value) : ""))
+    .map((v) => specValue(v, locale))
     .filter(Boolean);
 }
 
