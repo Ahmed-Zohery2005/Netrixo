@@ -70,7 +70,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
           <span className="font-medium">{x.payment.title}: {x.payment.statuses[order.paymentStatus]}</span>
           {order.paymentRef && <span className="text-sm">{x.payment.reference}: <span className="mono" dir="ltr">{order.paymentRef}</span></span>}
           {order.paymentProof && (
-            <a href={order.paymentProof} target="_blank" rel="noopener noreferrer" className="link text-sm">{x.payment.proof}</a>
+            <a href={order.paymentProof.startsWith("receipt:") ? `/api/receipt/${order.paymentProof.slice(8)}` : order.paymentProof} target="_blank" rel="noopener noreferrer" className="link text-sm">{x.payment.proof}</a>
           )}
           <span className="text-sm text-ink-soft">{t.cart.total}: {formatPrice(order.total, locale)}</span>
           <span className="flex gap-2 ms-auto">

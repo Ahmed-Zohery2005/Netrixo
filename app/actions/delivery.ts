@@ -167,7 +167,13 @@ export async function assignCourier(orderId: string, formData: FormData): Promis
     await notify(order.courierId, "offerRejected", { number: order.number }, "/courier/deliveries");
   }
   await notify(courier.userId, "deliveryAssigned", { number: order.number, price: `${parsed.data.courierFee} EGP` }, "/courier/deliveries");
-  await audit(me.id, "delivery.assign", orderId, { number: order.number, courier: courier.userId, ...parsed.data });
+  await audit(me.id, "delivery.assign", orderId, {
+    number: order.number,
+    courier: courier.userId,
+    courierFee: { from: order.courierFee, to: parsed.data.courierFee },
+    shipping: { from: order.shipping, to: parsed.data.customerFee },
+    total: { from: order.total, to: orderTotal(order.subtotal, order.discount, parsed.data.customerFee) },
+  });
   refresh(orderId, order.number);
   return { ok: true };
 }
@@ -206,7 +212,11 @@ export async function approveOffer(offerId: string, formData: FormData): Promise
   } else {
     await notify(offer.courierId, "offerAccepted", { number: order.number }, "/courier/deliveries");
   }
-  await audit(me.id, "delivery.approve_offer", order.id, { number: order.number, offer: offer.price, customerFee: customerFee.data });
+  await audit(me.id, "delivery.approve_offer", order.id, {
+    number: order.number,
+    courierFee: { from: order.courierFee, to: offer.price },
+    shipping: needsCustomer ? { from: order.shipping, proposed: customerFee.data } : { from: order.shipping, to: customerFee.data },
+  });
   refresh(order.id, order.number);
   return { ok: true };
 }

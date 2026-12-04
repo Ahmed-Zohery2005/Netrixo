@@ -4,13 +4,13 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { guestOrderNumber } from "@/lib/order-access";
 import { rateLimit } from "@/lib/rate-limit";
-import { storeImage } from "@/lib/storage";
-import { MAX_UPLOAD_BYTES, sniffImage } from "@/lib/uploads";
+import { MAX_UPLOAD_BYTES, RECEIPT_PREFIX, sniffReceipt } from "@/lib/uploads";
 
 export const runtime = "nodejs";
 
 /**
- * Transfer receipts.
+ * Transfer receipts (image or PDF, size-capped). Stored privately in the database
+ * and served only through /api/receipt/[id] to the order's customer and the team.
  *
  * The product upload route is for the team and approved sellers; a customer
  * paying by transfer is usually neither, and is often not signed in at all.
@@ -47,9 +47,12 @@ export async function POST(req: Request) {
 
   if (file.size > MAX_UPLOAD_BYTES) return NextResponse.json({ error: "too large" }, { status: 413 });
   const buf = Buffer.from(await file.arrayBuffer());
-  const kind = sniffImage(buf);
+  if (buf.length > MAX_UPLOAD_BYTES) return NextResponse.json({ error: "too large" }, { status: 413 });
+  // Type comes from the file's bytes, never from its name or the browser's claim.
+  const kind = sniffReceipt(buf);
   if (!kind) return NextResponse.json({ error: "unsupported type" }, { status: 415 });
+  if ((await prisma.paymentReceipt.count({ where: { orderId: order.id } })) >= 5) return NextResponse.json({ error: "limit" }, { status: 429 });
 
-  const url = await storeImage(buf, kind.ext, kind.mime);
-  return NextResponse.json({ url });
+  const saved = await prisma.paymentReceipt.create({ data: { orderId: order.id, mime: kind.mime, size: buf.length, data: buf }, select: { id: true } });
+  return NextResponse.json({ url: `${RECEIPT_PREFIX}${saved.id}` });
 }

@@ -43,8 +43,10 @@ export async function setCommission(id: string, value?: string) {
   const me = await assertPermission("SELLERS");
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0 || n > 90) return { ok: false };
+  const before = await prisma.seller.findUnique({ where: { id }, select: { commissionRate: true } });
+  if (!before) return { ok: false };
   await prisma.seller.update({ where: { id }, data: { commissionRate: Math.round(n) } });
-  await audit(me.id, "seller.commission", id, { value: Math.round(n) });
+  await audit(me.id, "seller.commission", id, { commissionRate: { from: before.commissionRate, to: Math.round(n) } });
   revalidatePath("/admin/sellers");
   return { ok: true };
 }

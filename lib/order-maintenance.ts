@@ -35,12 +35,17 @@ export async function releaseExpiredOrders(limit = 25): Promise<number> {
   if (due.length === 0) return 0;
 
   let released = 0;
+  const notifyIds: string[] = [];
   for (const order of due) {
     try {
       await prisma.$transaction(async (tx) => {
-        // Re-check inside the transaction: the customer may have just paid.
-        const fresh = await tx.order.findUnique({ where: { id: order.id }, select: { status: true, paymentStatus: true } });
-        if (!fresh || fresh.status !== "PENDING" || fresh.paymentStatus !== "UNPAID") return;
+        // Claim the order first with a conditional update. Two runs at once (a double cron fire, or the cron
+        // and a page sweep) both try this; the row lock lets exactly one win, so stock is returned once.
+        const claimed = await tx.order.updateMany({
+          where: { id: order.id, status: "PENDING", paymentStatus: "UNPAID" },
+          data: { status: "CANCELLED", cancelledAt: new Date(), cancelReason: "PAYMENT_WINDOW_PASSED" },
+        });
+        if (claimed.count !== 1) return;
         await restock(tx, order.items);
         await releaseCoupon(tx, order.id);
         await tx.orderItem.updateMany({ where: { orderId: order.id }, data: { status: "CANCELLED" } });
@@ -48,9 +53,6 @@ export async function releaseExpiredOrders(limit = 25): Promise<number> {
         await tx.order.update({
           where: { id: order.id },
           data: {
-            status: "CANCELLED",
-            cancelledAt: new Date(),
-            cancelReason: "PAYMENT_WINDOW_PASSED",
             deliveryStage: "UNASSIGNED",
             courierId: null,
             courierFee: null,
@@ -58,11 +60,13 @@ export async function releaseExpiredOrders(limit = 25): Promise<number> {
           },
         });
         released++;
+        notifyIds.push(order.id);
       });
     } catch (e) {
       console.error(`releaseExpiredOrders: ${order.number} failed`, e);
       continue;
     }
+    if (!notifyIds.includes(order.id)) continue; // another run released it; it sends the notices
     await Promise.allSettled([
       order.userId ? notify(order.userId, "paymentExpired", { number: order.number }, `/order/${order.number}`) : Promise.resolve(),
       notifyTeam("ORDERS", "paymentExpired", { number: order.number }, `/admin/orders/${order.id}`),

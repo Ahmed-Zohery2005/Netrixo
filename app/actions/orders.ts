@@ -20,7 +20,7 @@ import { checkCoupon, EG_PHONE, normalizePhone, orderTotal, releaseCoupon, resto
 import { grantOrderAccess, guestOrderNumber } from "@/lib/order-access";
 import type { Locale } from "@/lib/i18n/config";
 import { formatPrice } from "@/lib/money";
-import { isStoredImageUrl } from "@/lib/uploads";
+import { RECEIPT_PREFIX } from "@/lib/uploads";
 import { sendMail, siteUrl } from "@/lib/mail";
 
 class OrderError extends Error {}
@@ -284,7 +284,9 @@ export async function submitPaymentRef(number: string, ref: string, proof?: stri
   const { order } = own;
   if (clean.length < 4 || order.paymentMethod === "COD" || !["UNPAID", "PENDING_REVIEW"].includes(order.paymentStatus) || order.status === "CANCELLED") return { ok: false };
   if (order.paymentDueAt && order.paymentDueAt.getTime() < Date.now()) return { ok: false, error: t.x.orderx.payWindowOver };
-  const image = proof && isStoredImageUrl(proof) ? proof.slice(0, 190) : undefined;
+  // Only a receipt uploaded for this very order can be attached to it.
+  const receiptId = proof?.startsWith(RECEIPT_PREFIX) ? proof.slice(RECEIPT_PREFIX.length, RECEIPT_PREFIX.length + 40) : null;
+  const image = receiptId && (await prisma.paymentReceipt.count({ where: { id: receiptId, orderId: order.id } })) > 0 ? `${RECEIPT_PREFIX}${receiptId}` : undefined;
   await prisma.order.update({
     where: { id: order.id },
     data: { paymentRef: clean, paymentStatus: "PENDING_REVIEW", ...(image ? { paymentProof: image } : {}) },
@@ -314,7 +316,12 @@ export async function reviewPayment(orderId: string, decision: "PAID" | "UNPAID"
     },
   });
   if (decision === "PAID" && order.userId) await notify(order.userId, "paymentConfirmed", { number: order.number }, `/order/${order.number}`);
-  await audit(me.id, `payment.${decision.toLowerCase()}`, orderId, { number: order.number, ref: order.paymentRef });
+  await audit(me.id, `payment.${decision.toLowerCase()}`, orderId, {
+    number: order.number,
+    ref: order.paymentRef,
+    total: order.total,
+    paymentStatus: { from: order.paymentStatus, to: decision },
+  });
   revalidatePath(`/admin/orders/${orderId}`);
   revalidatePath(`/order/${order.number}`);
   return { ok: true };

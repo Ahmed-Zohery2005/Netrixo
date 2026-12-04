@@ -150,6 +150,7 @@ export async function recordPayout(_: FormState, formData: FormData): Promise<Fo
   // Read-then-write let two quick submissions both see the same balance and pay
   // it out twice, so the row is locked for the length of the transaction.
   let notifyUser: string | null = null;
+  let balanceBefore = 0;
   let p: { id: string };
   try {
     p = await prisma.$transaction(async (tx) => {
@@ -166,6 +167,7 @@ export async function recordPayout(_: FormState, formData: FormData): Promise<Fo
         available = (await courierBalance(d.targetId, tx)).available;
       }
       if (d.amount > available) throw new PayoutError(t.x.finance.exceeds);
+      balanceBefore = available;
       return tx.payout.create({
         data: {
           target: d.target,
@@ -185,7 +187,14 @@ export async function recordPayout(_: FormState, formData: FormData): Promise<Fo
     throw e;
   }
   if (notifyUser) await notify(notifyUser, "payoutSent", { amount: `${d.amount} EGP`, method: d.method, ref: d.reference ?? "" }, d.target === "SELLER" ? "/seller/earnings" : "/courier/earnings");
-  await audit(me.id, "finance.payout", p.id, { target: d.target, targetId: d.targetId, amount: d.amount, method: d.method });
+  await audit(me.id, "finance.payout", p.id, {
+    target: d.target,
+    targetId: d.targetId,
+    amount: d.amount,
+    method: d.method,
+    reference: d.reference || null,
+    available: { from: balanceBefore, to: balanceBefore - d.amount },
+  });
   revalidatePath("/admin/finance");
   return { ok: true };
 }

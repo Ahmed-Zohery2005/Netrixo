@@ -102,7 +102,7 @@ export default function PaymentPanel({
 
         <div>
           <input
-            ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp"
+            ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,application/pdf"
             className="sr-only" id="pay-proof"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) void pickFile(f); }}
           />

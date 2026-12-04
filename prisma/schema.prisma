@@ -308,6 +308,7 @@ model Order {
   @@index([deliveryStage])
   @@index([courierId])
   @@index([phone])
+  receipts          PaymentReceipt[]
 }
 
 model OrderItem {
@@ -507,4 +508,18 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([actorId])
+}
+
+/// A transfer receipt. Kept in the database, never in the public image bucket,
+/// and served only to the customer who placed the order and to the team.
+model PaymentReceipt {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  mime      String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
 }

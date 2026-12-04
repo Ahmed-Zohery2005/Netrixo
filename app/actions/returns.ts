@@ -71,6 +71,7 @@ export async function reviewReturn(id: string, next: "APPROVED" | "REJECTED" | "
   const maxRefund = r.orderItem.price * r.quantity;
   const amount = next === "REFUNDED" ? Math.max(0, Math.min(maxRefund, Math.round(Number(formData.get("amount") ?? maxRefund)) || 0)) : null;
 
+  const money = { refunded: { from: r.order.refunded, to: r.order.refunded }, paymentStatus: { from: r.order.paymentStatus as string, to: r.order.paymentStatus as string } };
   await prisma.$transaction(async (tx) => {
     await tx.returnRequest.update({ where: { id }, data: { status: next, staffNote: note ?? r.staffNote, ...(amount != null ? { refundAmount: amount } : {}) } });
     if (next === "REFUNDED") {
@@ -79,7 +80,11 @@ export async function reviewReturn(id: string, next: "APPROVED" | "REJECTED" | "
         await tx.product.updateMany({ where: { id: r.orderItem.productId }, data: { stock: { increment: r.quantity }, soldCount: { decrement: r.quantity } } });
       }
       const order = await tx.order.update({ where: { id: r.orderId }, data: { refunded: { increment: amount ?? 0 } } });
-      if (order.refunded >= order.total - order.shipping) await tx.order.update({ where: { id: r.orderId }, data: { paymentStatus: "REFUNDED" } });
+      money.refunded.to = order.refunded;
+      if (order.refunded >= order.total - order.shipping) {
+        await tx.order.update({ where: { id: r.orderId }, data: { paymentStatus: "REFUNDED" } });
+        money.paymentStatus.to = "REFUNDED";
+      }
     }
   });
 
@@ -88,7 +93,7 @@ export async function reviewReturn(id: string, next: "APPROVED" | "REJECTED" | "
     const seller = await prisma.seller.findUnique({ where: { id: r.orderItem.sellerId }, select: { userId: true } });
     if (seller) await notify(seller.userId, "returnUpdated", { number: r.order.number, status: next, note: r.orderItem.title }, "/seller/earnings");
   }
-  await audit(me.id, `return.${next.toLowerCase()}`, id, { number: r.order.number, amount });
+  await audit(me.id, `return.${next.toLowerCase()}`, id, { number: r.order.number, amount, ...(next === "REFUNDED" ? money : {}) });
   revalidatePath("/admin/returns");
   revalidatePath(`/order/${r.order.number}`);
   return { ok: true };

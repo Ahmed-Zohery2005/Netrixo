@@ -12,6 +12,16 @@ export function sniffImage(buf: Buffer): { ext: string; mime: string } | null {
   return null;
 }
 
+/** Receipts may also be a PDF (a bank or wallet app export). */
+export function sniffReceipt(buf: Buffer): { ext: string; mime: string } | null {
+  if (buf.length >= 5 && buf.subarray(0, 5).toString("ascii") === "%PDF-") return { ext: "pdf", mime: "application/pdf" };
+  const img = sniffImage(buf);
+  return img && img.mime !== "image/gif" ? img : null;
+}
+
+/** Receipts are referenced as receipt:<id> on the order, never by a public URL. */
+export const RECEIPT_PREFIX = "receipt:";
+
 export const MIME_BY_EXT: Record<string, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
 
 /**
