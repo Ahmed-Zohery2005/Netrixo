@@ -24,8 +24,8 @@ add("arduino-uno-r3-compatible", "boards", "uno-compatible", 450, 520, 140, "UNO
     S(("المتحكم", "Microcontroller", "ATmega328P"), ("جهد التشغيل", "Operating voltage", "5V"), ("مداخل ومخارج رقمية", "Digital I/O", "14 / 6 PWM"), ("مداخل تناظرية", "Analog inputs", "6"), ("شريحة USB", "USB chip", "CH340")),
     "arduino,uno,اردوينو,أردوينو,board", True)
 add("arduino-uno-r3-original", "boards", "uno-original", 1650, None, 18, "A000066", "Arduino",
-    "أردوينو أونو R3 الأصلي (صناعة إيطاليا)", "البوردة الأصلية من Arduino بشريحة ATmega16U2 للـ USB. اختيار المعامل ومشاريع التخرج اللي محتاجة ثبات وضمان.",
-    "Arduino UNO R3 original (made in Italy)", "The original board from Arduino with an ATmega16U2 USB chip. The pick for labs and graduation projects that need reliability.",
+    "أردوينو أونو R3 الأصلي (صناعة إيطاليا)", "البوردة الأصلية من Arduino بشريحة ATmega16U2 للـ USB. اختيار المعامل والمشاريع اللي محتاجة ثبات وضمان.",
+    "Arduino UNO R3 original (made in Italy)", "The original board from Arduino with an ATmega16U2 USB chip. The pick for labs and projects that need reliability.",
     S(("المتحكم", "Microcontroller", "ATmega328P"), ("جهد التشغيل", "Operating voltage", "5V"), ("ذاكرة الفلاش", "Flash", "32 KB"), ("سرعة الساعة", "Clock", "16 MHz"), ("شريحة USB", "USB chip", "ATmega16U2")),
     "arduino,uno,original,اصلي", True)
 add("arduino-mega-2560", "boards", "mega-2560", 950, 1100, 46, "MEGA-2560-R3", None,
